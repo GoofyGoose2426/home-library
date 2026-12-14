@@ -2,6 +2,12 @@
 
 What's been built, in plain language. Newest first.
 
+## 2026-12-14 · Security update
+
+- **Next.js, the framework the app is built on, is updated** from 16.4.2 to 16.5.1, which fixes seven moderate security problems. From what we could tell, none of them affected your library: the app doesn't use the features involved.
+- **Fixed:** nine book pages, including the Roald Dahl collections, scrolled sideways on a phone because of long web links in their descriptions. Those links now wrap.
+- Nothing else looks or works differently, and there's no database change.
+
 ## 2026-12-14 · Stories in your collections
 
 - **237 stories added to 13 collections**, with their authors, from your photos of the contents pages (and your list for *Switch Bitch*). Stories in books you've marked Read start ticked.
