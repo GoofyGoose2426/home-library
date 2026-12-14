@@ -1,16 +1,18 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import Link from "next/link";
+import { Fragment, useState, useTransition } from "react";
 import { addPieces, removePiece, setPieceRead, setPieceReview, type PieceInput } from "@/app/edit-actions";
 import { StarPicker } from "@/components/quick-edit";
+import { useViewMode } from "@/components/view-mode";
+import type { BookPiece as Piece } from "@/lib/book";
 import { STARS, find, starText } from "@/lib/ratings";
 
 // A collection's contents: its stories, essays or poems in order, each with a
 // read tick and an optional short review. The collection's overall review is
 // the book's Review section. The book is Read when every piece is ticked,
-// Partly read when some are.
-
-type Piece = { id: string; title: string; kind: string; isRead: boolean; authors: string[]; rating: number | null; note: string | null };
+// Partly read when some are. Where a collection shares stories with another one
+// she owns, each story says which, or that it's only in this one.
 
 const KINDS: [PieceInput["kind"], string, string][] = [
   ["story", "Story", "stories"],
@@ -40,6 +42,7 @@ export function BookContents({ titleId, pieces, readOnly = false }: { titleId: s
   const [adding, setAdding] = useState(false);
   if (readOnly && !pieces.length) return null;
   const read = pieces.filter((p) => p.isRead).length;
+  const shared = pieces.filter((p) => p.alsoIn.length).length;
 
   return (
     <div>
@@ -47,10 +50,11 @@ export function BookContents({ titleId, pieces, readOnly = false }: { titleId: s
         <>
           <p className="mb-2 text-sm text-muted">
             {read} of {pieces.length} read
+            {shared > 0 && ` · ${shared} also in ${readOnly ? "other" : "your other"} collections · ${pieces.length - shared} only in this one`}
           </p>
           <ol className="divide-y divide-border rounded-2xl border border-border bg-surface">
             {pieces.map((p, i) => (
-              <PieceRow key={p.id} piece={p} index={i + 1} readOnly={readOnly} />
+              <PieceRow key={p.id} piece={p} index={i + 1} readOnly={readOnly} compare={shared > 0} />
             ))}
           </ol>
         </>
@@ -74,7 +78,8 @@ export function BookContents({ titleId, pieces, readOnly = false }: { titleId: s
   );
 }
 
-function PieceRow({ piece, index, readOnly }: { piece: Piece; index: number; readOnly: boolean }) {
+function PieceRow({ piece, index, readOnly, compare }: { piece: Piece; index: number; readOnly: boolean; compare: boolean }) {
+  const { base } = useViewMode();
   const [open, setOpen] = useState(false);
   const [isRead, setIsRead] = useState(piece.isRead);
   const [rating, setRating] = useState(piece.rating);
@@ -125,10 +130,36 @@ function PieceRow({ piece, index, readOnly }: { piece: Piece; index: number; rea
         <div className="min-w-0 flex-1">
           <p className="text-sm font-medium">{piece.title}</p>
           <p className="text-xs text-muted">
-            {piece.authors.join(", ")}
+            {piece.authors.map((a, i) => (
+              <Fragment key={a.id}>
+                {i > 0 && ", "}
+                <Link href={`${base}/authors/${a.id}`} className="underline-offset-4 hover:underline">
+                  {a.name}
+                </Link>
+              </Fragment>
+            ))}
             {piece.authors.length > 0 && piece.kind !== "story" && " · "}
             {piece.kind !== "story" && KINDS.find((k) => k[0] === piece.kind)?.[1]}
           </p>
+          {compare && (
+            <p className="mt-0.5 text-xs text-muted">
+              {piece.alsoIn.length ? (
+                <>
+                  Also in{" "}
+                  {piece.alsoIn.map((b, i) => (
+                    <Fragment key={b.id}>
+                      {i > 0 && (i === piece.alsoIn.length - 1 ? " and " : ", ")}
+                      <Link href={`${base}/books/${b.id}`} className="italic underline underline-offset-2">
+                        {b.title}
+                      </Link>
+                    </Fragment>
+                  ))}
+                </>
+              ) : (
+                <span className="font-medium text-accent">Only in this collection</span>
+              )}
+            </p>
+          )}
           {stars && (
             <p className="mt-0.5 text-xs">
               <span className="text-accent">★</span> {starText(stars.value)} · {stars.label}

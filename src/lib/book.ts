@@ -55,6 +55,19 @@ export type TitleReview = {
   confirmedSpice: string | null;
 };
 
+// One story, essay or poem in a collection. alsoIn: her other collections
+// with the same piece.
+export type BookPiece = {
+  id: string;
+  title: string;
+  kind: string;
+  isRead: boolean;
+  authors: { id: string; name: string }[];
+  alsoIn: { id: string; title: string }[];
+  rating: number | null;
+  note: string | null;
+};
+
 export type Book = {
   id: string;
   title: string;
@@ -85,7 +98,7 @@ export type Book = {
   // Her written review (Phase 3). Stars, writing and recommendation are above.
   review: TitleReview;
   // A collection's contents, in order, each with its own optional review.
-  pieces: { id: string; title: string; kind: string; isRead: boolean; authors: string[]; rating: number | null; note: string | null }[];
+  pieces: BookPiece[];
   // Every list value on the book (genres, subgenres, tropes…), with its source.
   tags: { id: string; name: string; kind: TagKind; source: string; confirmed: boolean }[];
   audience: Audience | null;
@@ -103,12 +116,59 @@ export type Book = {
 const FORMAT_ORDER: CopyFormat[] = ["hardcover", "trade_paperback", "mass_market", "print_unknown", "ebook", "audiobook"];
 
 type Person = { name: string } | null;
+type PieceRow = {
+  id: string;
+  position: number;
+  piece_title: string;
+  kind: string;
+  is_read: boolean;
+  credits: { position: number; people: { id: string; name: string } | null }[];
+  reviews: { rating: number | null; body: string | null }[];
+};
 type CreditPerson = {
   id: string;
   name: string;
   identity_checked_at: string | null;
   author_identities: { category: IdentityCategory; value: string; confirmed: boolean }[];
 } | null;
+
+// "Mr Hoddy" and "Mr. Hoddy" are the same story.
+const pieceKey = (title: string) =>
+  title
+    .toLowerCase()
+    .replace(/&/g, " and ")
+    .replace(/['\u2018\u2019]/g, "")
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim();
+
+// Which other collections she owns hold the same stories: same title, and at
+// least one author in common.
+async function otherCollections(supabase: SupabaseClient, titleId: string, pieces: PieceRow[]) {
+  const found = new Map<string, { id: string; title: string }[]>();
+  const people = [...new Set(pieces.flatMap((p) => p.credits.flatMap((c) => (c.people ? [c.people.id] : []))))];
+  if (!people.length) return found;
+  const { data, error } = await supabase
+    .from("credits")
+    .select("person_id, pieces!inner(piece_title, title_id, titles(id, title, copies(gone_at)))")
+    .in("person_id", people)
+    .neq("pieces.title_id", titleId);
+  if (error) throw new Error(error.message);
+  const others = new Map<string, Map<string, { id: string; title: string }>>();
+  for (const row of data as unknown as {
+    person_id: string;
+    pieces: { piece_title: string; titles: { id: string; title: string; copies: { gone_at: string | null }[] } | null };
+  }[]) {
+    const book = row.pieces.titles;
+    if (!book || !book.copies.some((c) => !c.gone_at)) continue;
+    const key = `${row.person_id} ${pieceKey(row.pieces.piece_title)}`;
+    others.set(key, (others.get(key) ?? new Map()).set(book.id, { id: book.id, title: book.title }));
+  }
+  for (const p of pieces) {
+    const books = new Map(p.credits.flatMap((c) => (c.people ? [...(others.get(`${c.people.id} ${pieceKey(p.piece_title)}`) ?? [])] : [])));
+    if (books.size) found.set(p.id, [...books.values()].sort((a, b) => alphaCompare(a.title, b.title)));
+  }
+  return found;
+}
 
 export async function namesOf(supabase: SupabaseClient, table: "series" | "people") {
   const names: string[] = [];
@@ -152,7 +212,7 @@ export async function loadBook(
        romantic_subplot, spice, story_focus, vibe_main, vibe_second, series_id, series_number,
        series(id, name),
        reviews(rating, writing_quality, recommendation, body, broke_my_brain, mood_reactions, would_reread, favourite_quote, confirmed_spice),
-       pieces(id, position, piece_title, kind, is_read, credits(position, people(name)), reviews(rating, body)),
+       pieces(id, position, piece_title, kind, is_read, credits(position, people(id, name)), reviews(rating, body)),
        credits(role, position, people(id, name, identity_checked_at, author_identities(category, value, confirmed))),
        character_representations(id, category, value, character_name, source, source_url, quote, confirmed),
        title_tags(source, confirmed, tags(id, kind, name)),
@@ -217,7 +277,9 @@ export async function loadBook(
     ).values(),
   ];
 
-  const [seriesNames, peopleNames, lists, signed] = await Promise.all([
+  const pieceRows = (t.pieces as unknown as PieceRow[]).sort((a, b) => a.position - b.position);
+  const [alsoIn, seriesNames, peopleNames, lists, signed] = await Promise.all([
+    otherCollections(supabase, t.id, pieceRows),
     namesOf(supabase, "series"),
     namesOf(supabase, "people"),
     loadLists(supabase),
@@ -339,24 +401,13 @@ export async function loadBook(
       favouriteQuote: review?.favourite_quote ?? null,
       confirmedSpice: review?.confirmed_spice ?? null,
     },
-    pieces: (
-      t.pieces as unknown as {
-        id: string;
-        position: number;
-        piece_title: string;
-        kind: string;
-        is_read: boolean;
-        credits: { position: number; people: Person }[];
-        reviews: { rating: number | null; body: string | null }[];
-      }[]
-    )
-      .sort((a, b) => a.position - b.position)
-      .map((p) => ({
+    pieces: pieceRows.map((p) => ({
         id: p.id,
         title: p.piece_title,
         kind: p.kind,
         isRead: p.is_read,
-        authors: p.credits.sort((a, b) => a.position - b.position).flatMap((c) => (c.people ? [c.people.name] : [])),
+        authors: p.credits.sort((a, b) => a.position - b.position).flatMap((c) => (c.people ? [{ id: c.people.id, name: c.people.name }] : [])),
+        alsoIn: alsoIn.get(p.id) ?? [],
         rating: p.reviews[0]?.rating != null ? Number(p.reviews[0].rating) : null,
         note: p.reviews[0]?.body ?? null,
       })),

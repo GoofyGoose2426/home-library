@@ -2,6 +2,15 @@
 
 What's been built, in plain language. Newest first.
 
+## 2026-12-14 · Stories in your collections
+
+- **237 stories added to 13 collections**, with their authors, from your photos of the contents pages (and your list for *Switch Bitch*). Stories in books you've marked Read start ticked.
+- **Shared stories are labelled.** When two of your collections hold the same story, each one says **Also in…** with a link to the other book, or **Only in this collection**. The app works this out itself, so it stays right as you add more. Your four Roald Dahl collections are the first to use it.
+- **Authors of stories:** their names in a book's contents now link to their page, which has a new **In collections** list.
+- **Editor names tidied** on these books: "Gwen Benaway (ed.)" is now Gwen Benaway, listed as editor. Joshua Whitehead is no longer in twice, and *Africa Risen* names all three editors.
+- **Subtitles** added from the covers of six books.
+- No change to the database's structure.
+
 ## 2026-11-13 · Rate what you've read (Phase 4, step 2)
 
 - **A new rating screen** (Stats → "Rate them", or **Rate what you've read** in the menu). It shows one book you've read with no stars yet: its cover, author, series and format.

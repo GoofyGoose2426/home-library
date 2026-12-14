@@ -25,6 +25,7 @@ export function AuthorDetail({ author: a, readOnly = false, base = "" }: { autho
       <p className="mt-1 text-muted">
         {owner} {a.books.length} {a.books.length === 1 ? "book" : "books"}
         {a.books.length > 0 && ` · ${read} read`}
+        {a.pieces.length > 0 && ` · ${a.pieces.length} ${a.pieces.length === 1 ? "piece" : "pieces"} in collections`}
       </p>
       {a.website && (
         <p className="mt-1 text-sm">
@@ -80,6 +81,25 @@ export function AuthorDetail({ author: a, readOnly = false, base = "" }: { autho
           <p className="text-sm text-muted">No books in the library right now.</p>
         )}
       </section>
+
+      {a.pieces.length > 0 && (
+        <section className="mt-8">
+          <h2 className="mb-3 font-serif text-xl font-semibold">In collections</h2>
+          <ul className="divide-y divide-border rounded-2xl border border-border bg-surface">
+            {a.pieces.map((p) => (
+              <li key={p.id} className="px-3 py-2.5">
+                <p className="text-sm font-medium">{p.title}</p>
+                <p className="text-xs text-muted">
+                  {p.isRead ? "✓ Read" : "Unread"} · in{" "}
+                  <Link href={`${base}/books/${p.book.id}`} className="italic underline underline-offset-2">
+                    {p.book.title}
+                  </Link>
+                </p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </article>
   );
 }

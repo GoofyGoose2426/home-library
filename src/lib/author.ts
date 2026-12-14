@@ -23,6 +23,8 @@ export type Author = {
   checkedAt: string | null;
   identities: IdentityValue[];
   books: AuthorBook[];
+  // Stories, essays and poems of theirs inside collections she owns.
+  pieces: { id: string; title: string; isRead: boolean; book: { id: string; title: string } }[];
 };
 
 type Row = {
@@ -41,6 +43,12 @@ type Row = {
   }[];
   credits: {
     role: string;
+    pieces: {
+      id: string;
+      piece_title: string;
+      is_read: boolean;
+      titles: { id: string; title: string; copies: { gone_at: string | null }[] } | null;
+    } | null;
     titles: {
       id: string;
       title: string;
@@ -68,7 +76,7 @@ export async function loadAuthor(
     .select(
       `id, name, website, identity_checked_at,
        author_identities(id, category, value, source, source_url, quote, confirmed),
-       credits(role, titles(id, title, read_status, series_number, series(name),
+       credits(role, pieces(id, piece_title, is_read, titles(id, title, copies(gone_at))), titles(id, title, read_status, series_number, series(name),
          copies(id, format, source, cover_url, ${shared ? "" : "cover_path,"} gone_at)))`,
     )
     .eq("id", id)
@@ -115,6 +123,13 @@ export async function loadAuthor(
         confirmed: i.confirmed,
       }))
       .sort((a, b) => a.value.localeCompare(b.value)),
+    pieces: data.credits
+      .flatMap(({ pieces: p }) =>
+        p?.titles?.copies.some((k) => !k.gone_at)
+          ? [{ id: p.id, title: p.piece_title, isRead: p.is_read, book: { id: p.titles.id, title: p.titles.title } }]
+          : [],
+      )
+      .sort((a, b) => alphaCompare(a.title, b.title) || alphaCompare(a.book.title, b.book.title)),
     books: books
       .map(({ photo, ...b }) => ({ ...b, coverUrl: photo ? (signed.get(photo) ?? b.coverUrl) : b.coverUrl }))
       .sort(
