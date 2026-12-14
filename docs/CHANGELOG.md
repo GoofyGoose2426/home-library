@@ -2,6 +2,21 @@
 
 What's been built, in plain language. Newest first.
 
+## 2026-12-14 · Clearer contents for omnibus books
+
+- **Novels inside an omnibus say "Novel"** instead of "Other", and you can pick **Novel** when you add contents yourself.
+- **Part headings** show above their stories, like "Memoirs of Sherlock Holmes" or "The House at Pooh Corner". When adding contents, end a line with a colon to make it a heading.
+- **"You also own this separately"** links to the other book when you own something inside an omnibus or collection as its own book too, like *First Test* or *Emma*. The app works this out itself.
+- One small addition to the database's structure: a place for the part heading, and the "Novel" type.
+
+## 2026-12-14 · Contents for 49 more books
+
+- **497 stories, essays, poems and novels added to 49 books**, from your Word document: ebook, audiobook and print collections, essay books and omnibuses. Everything in a book you've marked Read starts ticked.
+- **Left out**, as before: introductions, forewords, afterwords, acknowledgments and notes.
+- **Names tidied:** Roxane Gay is no longer in twice. She is now listed as editor of *Not That Bad*, Jonathan Strahan of *Someone in Time*, and Jordan Peele and John Joseph Adams of *Out There Screaming*.
+- **Not added yet:** *Everything I Know About Love* (the list doesn't match the published contents), *Smut* (not in your library) and *Grimms' Fairy Tales* (ignored for now, as you asked).
+- No change to the app or the database's structure.
+
 ## 2026-12-14 · Security update
 
 - **Next.js, the framework the app is built on, is updated** from 16.4.2 to 16.5.1, which fixes seven moderate security problems. From what we could tell, none of them affected your library: the app doesn't use the features involved.

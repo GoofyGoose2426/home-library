@@ -55,15 +55,18 @@ export type TitleReview = {
   confirmedSpice: string | null;
 };
 
-// One story, essay or poem in a collection. alsoIn: her other collections
-// with the same piece.
+// One story, essay, poem or novel inside a book. part: the part of the book
+// it sits in. alsoIn: her other collections with the same piece. ownBooks:
+// the same thing as a book of its own, when she owns that too.
 export type BookPiece = {
   id: string;
   title: string;
   kind: string;
+  part: string | null;
   isRead: boolean;
   authors: { id: string; name: string }[];
   alsoIn: { id: string; title: string }[];
+  ownBooks: { id: string; title: string }[];
   rating: number | null;
   note: string | null;
 };
@@ -121,6 +124,7 @@ type PieceRow = {
   position: number;
   piece_title: string;
   kind: string;
+  part: string | null;
   is_read: boolean;
   credits: { position: number; people: { id: string; name: string } | null }[];
   reviews: { rating: number | null; body: string | null }[];
@@ -170,6 +174,40 @@ async function otherCollections(supabase: SupabaseClient, titleId: string, piece
   return found;
 }
 
+// Which of the pieces she also owns as a book of its own (First Test inside the
+// Protector of the Small Quartet): same title and an author in common. A book
+// with contents of its own is skipped: the story "Someone Like You" isn't the
+// collection Someone Like You.
+async function separateBooks(supabase: SupabaseClient, titleId: string, pieces: PieceRow[]) {
+  const found = new Map<string, { id: string; title: string }[]>();
+  const people = [...new Set(pieces.flatMap((p) => p.credits.flatMap((c) => (c.people ? [c.people.id] : []))))];
+  if (!people.length) return found;
+  const { data, error } = await supabase
+    .from("credits")
+    .select("person_id, titles!inner(id, title, copies(gone_at), pieces(count))")
+    .in("person_id", people)
+    .neq("title_id", titleId);
+  if (error) throw new Error(error.message);
+  const books = data as unknown as {
+    person_id: string;
+    titles: { id: string; title: string; copies: { gone_at: string | null }[]; pieces: { count: number }[] };
+  }[];
+  for (const p of pieces) {
+    const authors = p.credits.flatMap((c) => (c.people ? [c.people.id] : []));
+    const key = pieceKey(p.piece_title);
+    const matches = new Map(
+      books
+        .filter(
+          ({ person_id, titles: b }) =>
+            authors.includes(person_id) && pieceKey(b.title) === key && !b.pieces[0]?.count && b.copies.some((c) => !c.gone_at),
+        )
+        .map(({ titles: b }) => [b.id, { id: b.id, title: b.title }]),
+    );
+    if (matches.size) found.set(p.id, [...matches.values()]);
+  }
+  return found;
+}
+
 export async function namesOf(supabase: SupabaseClient, table: "series" | "people") {
   const names: string[] = [];
   for (let from = 0; ; from += 1000) {
@@ -212,7 +250,7 @@ export async function loadBook(
        romantic_subplot, spice, story_focus, vibe_main, vibe_second, series_id, series_number,
        series(id, name),
        reviews(rating, writing_quality, recommendation, body, broke_my_brain, mood_reactions, would_reread, favourite_quote, confirmed_spice),
-       pieces(id, position, piece_title, kind, is_read, credits(position, people(id, name)), reviews(rating, body)),
+       pieces(id, position, piece_title, kind, part, is_read, credits(position, people(id, name)), reviews(rating, body)),
        credits(role, position, people(id, name, identity_checked_at, author_identities(category, value, confirmed))),
        character_representations(id, category, value, character_name, source, source_url, quote, confirmed),
        title_tags(source, confirmed, tags(id, kind, name)),
@@ -278,8 +316,9 @@ export async function loadBook(
   ];
 
   const pieceRows = (t.pieces as unknown as PieceRow[]).sort((a, b) => a.position - b.position);
-  const [alsoIn, seriesNames, peopleNames, lists, signed] = await Promise.all([
+  const [alsoIn, ownBooks, seriesNames, peopleNames, lists, signed] = await Promise.all([
     otherCollections(supabase, t.id, pieceRows),
+    separateBooks(supabase, t.id, pieceRows),
     namesOf(supabase, "series"),
     namesOf(supabase, "people"),
     loadLists(supabase),
@@ -405,9 +444,11 @@ export async function loadBook(
         id: p.id,
         title: p.piece_title,
         kind: p.kind,
+        part: p.part,
         isRead: p.is_read,
         authors: p.credits.sort((a, b) => a.position - b.position).flatMap((c) => (c.people ? [{ id: c.people.id, name: c.people.name }] : [])),
         alsoIn: alsoIn.get(p.id) ?? [],
+        ownBooks: ownBooks.get(p.id) ?? [],
         rating: p.reviews[0]?.rating != null ? Number(p.reviews[0].rating) : null,
         note: p.reviews[0]?.body ?? null,
       })),

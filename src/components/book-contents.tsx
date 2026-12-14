@@ -12,12 +12,15 @@ import { STARS, find, starText } from "@/lib/ratings";
 // read tick and an optional short review. The collection's overall review is
 // the book's Review section. The book is Read when every piece is ticked,
 // Partly read when some are. Where a collection shares stories with another one
-// she owns, each story says which, or that it's only in this one.
+// she owns, each story says which, or that it's only in this one. A novel she
+// also owns as a book of its own links to that book. Contents with named parts
+// show each part's heading above its pieces.
 
 const KINDS: [PieceInput["kind"], string, string][] = [
   ["story", "Story", "stories"],
   ["essay", "Essay", "essays"],
   ["poem", "Poem", "poems"],
+  ["novel", "Novel", "novels"],
   ["other", "Other", "pieces"],
 ];
 
@@ -25,16 +28,22 @@ const box = "block w-full rounded-lg border border-border bg-background px-3 py-
 
 // "The Ones Who Walk Away from Omelas — Ursula K. Le Guin". Only a dash with
 // spaces around it splits off the author, so titles like "Stand by Me" stay whole.
+// A line ending in a colon is a part heading for the lines after it.
 function parseLines(text: string, kind: PieceInput["kind"]): PieceInput[] {
+  let part: string | null = null;
   return text
     .split("\n")
     .map((l) => l.replace(/^\s*(\d+[.)]|[-*•])\s*/, "").trim())
     .filter(Boolean)
-    .map((line) => {
+    .flatMap((line) => {
+      if (line.endsWith(":")) {
+        part = line.slice(0, -1).trim() || null;
+        return [];
+      }
       const m = line.match(/^(.+?)\s+(?:[—–]|-{1,2})\s+(.+)$/);
       const title = (m ? m[1] : line).trim();
       const authors = m ? m[2].split(/\s*(?:,|&|\band\b)\s*/i).map((a) => a.trim()).filter(Boolean) : [];
-      return { title, kind, authors };
+      return [{ title, kind, authors, part }];
     });
 }
 
@@ -43,6 +52,13 @@ export function BookContents({ titleId, pieces, readOnly = false }: { titleId: s
   if (readOnly && !pieces.length) return null;
   const read = pieces.filter((p) => p.isRead).length;
   const shared = pieces.filter((p) => p.alsoIn.length).length;
+  // Runs of pieces in the same part, in order.
+  const groups: { part: string | null; start: number; pieces: Piece[] }[] = [];
+  pieces.forEach((p, i) => {
+    const last = groups.at(-1);
+    if (last && last.part === p.part) last.pieces.push(p);
+    else groups.push({ part: p.part, start: i, pieces: [p] });
+  });
 
   return (
     <div>
@@ -52,11 +68,16 @@ export function BookContents({ titleId, pieces, readOnly = false }: { titleId: s
             {read} of {pieces.length} read
             {shared > 0 && ` · ${shared} also in ${readOnly ? "other" : "your other"} collections · ${pieces.length - shared} only in this one`}
           </p>
-          <ol className="divide-y divide-border rounded-2xl border border-border bg-surface">
-            {pieces.map((p, i) => (
-              <PieceRow key={p.id} piece={p} index={i + 1} readOnly={readOnly} compare={shared > 0} />
-            ))}
-          </ol>
+          {groups.map((g) => (
+            <div key={g.start} className="mt-4 first-of-type:mt-0">
+              {g.part && <h3 className="mb-2 text-sm font-semibold">{g.part}</h3>}
+              <ol start={g.start + 1} className="divide-y divide-border rounded-2xl border border-border bg-surface">
+                {g.pieces.map((p, i) => (
+                  <PieceRow key={p.id} piece={p} index={g.start + i + 1} readOnly={readOnly} compare={shared > 0} />
+                ))}
+              </ol>
+            </div>
+          ))}
         </>
       )}
       {!readOnly &&
@@ -66,7 +87,7 @@ export function BookContents({ titleId, pieces, readOnly = false }: { titleId: s
           <div className="mt-3">
             {!pieces.length && (
               <p className="mb-2 text-sm text-muted">
-                Is this a collection or anthology? Add its stories, essays or poems to tick them off one by one and review each.
+                Is this a collection or anthology? Add its stories, essays, poems or novels to tick them off one by one and review each.
               </p>
             )}
             <button type="button" onClick={() => setAdding(true)} className="min-h-10 rounded-full border border-accent px-4 text-sm font-medium text-accent">
@@ -160,6 +181,13 @@ function PieceRow({ piece, index, readOnly, compare }: { piece: Piece; index: nu
               )}
             </p>
           )}
+          {piece.ownBooks.map((b) => (
+            <p key={b.id} className="mt-0.5 text-xs text-muted">
+              <Link href={`${base}/books/${b.id}`} className="underline underline-offset-2">
+                {readOnly ? "Also owned separately" : "You also own this separately"}
+              </Link>
+            </p>
+          ))}
           {stars && (
             <p className="mt-0.5 text-xs">
               <span className="text-accent">★</span> {starText(stars.value)} · {stars.label}
@@ -253,7 +281,7 @@ function AddContents({ titleId, hasPieces, onDone }: { titleId: string; hasPiece
         </label>
         <p className="text-xs text-muted">
           Type or paste them in order. To add an author, put it after a dash, like &ldquo;The Lottery — Shirley
-          Jackson&rdquo;.
+          Jackson&rdquo;. For a part heading, end the line with a colon, like &ldquo;Part One:&rdquo;.
         </p>
         <textarea id="contents" value={text} onChange={(e) => setText(e.target.value)} rows={8} className={`mt-1 ${box}`} />
       </div>

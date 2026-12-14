@@ -1,0 +1,4007 @@
+{
+ "source": "Alexandra's Word document 'collections contents.docx', 2026-12-14",
+ "decisions": [
+  "Introductions, forewords, afterwords, acknowledgments and notes left out, as in batch 1.",
+  "Everything I Know About Love: held. The document's list differs from the publisher's contents; asking Alexandra.",
+  "Smut (Alan Bennett): held. Not in the library; asking Alexandra.",
+  "I Hope We Choose Love: lower-case titles saved as poems.",
+  "Grimms' Fairy Tales: ignore for now (Alexandra).",
+  "H.G. Wells: the document had no contents; taken from the book's own title.",
+  "The Neanderthal Box Set: document said 'Neanderthal Meets Human'; Audible lists books 1 and 1.5, so 'Neanderthal Seeks Human'."
+ ],
+ "books": [
+  {
+   "title_id": "0554510f-3b80-427b-b718-0a2a5778ca06",
+   "title": "How Long 'til Black Future Month?",
+   "stories": [
+    {
+     "title": "The Ones Who Stay and Fight",
+     "authors": [
+      "N.K. Jemisin"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "The City Born Great",
+     "authors": [
+      "N.K. Jemisin"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "Red Dirt Witch",
+     "authors": [
+      "N.K. Jemisin"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "L'Alchimista",
+     "authors": [
+      "N.K. Jemisin"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "The Effluent Engine",
+     "authors": [
+      "N.K. Jemisin"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "Cloud Dragon Skies",
+     "authors": [
+      "N.K. Jemisin"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "The Trojan Girl",
+     "authors": [
+      "N.K. Jemisin"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "Valedictorian",
+     "authors": [
+      "N.K. Jemisin"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "The Storyteller's Replacement",
+     "authors": [
+      "N.K. Jemisin"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "The Brides of Heaven",
+     "authors": [
+      "N.K. Jemisin"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "The Evaluators",
+     "authors": [
+      "N.K. Jemisin"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "Walking Awake",
+     "authors": [
+      "N.K. Jemisin"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "The Elevator Dancer",
+     "authors": [
+      "N.K. Jemisin"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "Cuisine des Mémoires",
+     "authors": [
+      "N.K. Jemisin"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "Stone Hunger",
+     "authors": [
+      "N.K. Jemisin"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "On the Banks of the River Lex",
+     "authors": [
+      "N.K. Jemisin"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "The Narcomancer",
+     "authors": [
+      "N.K. Jemisin"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "Henosis",
+     "authors": [
+      "N.K. Jemisin"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "Too Many Yesterdays, Not Enough Tomorrows",
+     "authors": [
+      "N.K. Jemisin"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "The You Train",
+     "authors": [
+      "N.K. Jemisin"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "Non-Zero Probabilities",
+     "authors": [
+      "N.K. Jemisin"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "Sinners, Saints, Dragons, and Haints, in the City Beneath the Still Waters",
+     "authors": [
+      "N.K. Jemisin"
+     ],
+     "kind": "story"
+    }
+   ]
+  },
+  {
+   "title_id": "618300f8-2bb6-49cf-96b8-a1179025e4f0",
+   "title": "Someone in Time",
+   "stories": [
+    {
+     "title": "Roadside Attraction",
+     "authors": [
+      "Alix E. Harrow"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "The Past Life Reconstruction Service",
+     "authors": [
+      "Zen Cho"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "First Aid",
+     "authors": [
+      "Seanan McGuire"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "I Remember Satellites",
+     "authors": [
+      "Sarah Gailey"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "The Golden Hour",
+     "authors": [
+      "Jeffrey Ford"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "The Lichens",
+     "authors": [
+      "Nina Allan"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "Kronia",
+     "authors": [
+      "Elizabeth Hand"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "Bergamot and Vetiver",
+     "authors": [
+      "Lavanya Lakshminarayan"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "The Difference Between Love and Time",
+     "authors": [
+      "Catherynne M. Valente"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "Unbashed, or: Jackson, Whose Cowardice Tore a Hole in the Chronoverse",
+     "authors": [
+      "Sam J. Miller"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "Romance: Historical",
+     "authors": [
+      "Rowan Coleman"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "The Place of All the Souls",
+     "authors": [
+      "Margo Lanagan"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "Timed Obsolescence",
+     "authors": [
+      "Sameem Siddiqui"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "A Letter to Merlin",
+     "authors": [
+      "Theodora Goss"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "Dead Poets",
+     "authors": [
+      "Carrie Vaughn"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "Time Gypsy",
+     "authors": [
+      "Ellen Klages"
+     ],
+     "kind": "story"
+    }
+   ]
+  },
+  {
+   "title_id": "25fce670-a463-480f-8c0b-4ab7efbc08b1",
+   "title": "The Assassin's Blade",
+   "stories": [
+    {
+     "title": "The Assassin and the Pirate Lord",
+     "authors": [
+      "Sarah J. Maas"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "The Assassin and the Healer",
+     "authors": [
+      "Sarah J. Maas"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "The Assassin and the Desert",
+     "authors": [
+      "Sarah J. Maas"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "The Assassin and the Underworld",
+     "authors": [
+      "Sarah J. Maas"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "The Assassin and the Empire",
+     "authors": [
+      "Sarah J. Maas"
+     ],
+     "kind": "story"
+    }
+   ]
+  },
+  {
+   "title_id": "3b2bc3d7-daa9-435f-ac92-c907c54e5998",
+   "title": "Out There Screaming",
+   "stories": [
+    {
+     "title": "Reckless Eyeballing",
+     "authors": [
+      "N.K. Jemisin"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "Eye & Tooth",
+     "authors": [
+      "Rebecca Roanhorse"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "Wandering Devil",
+     "authors": [
+      "Cadwell Turnbull"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "Invasion of the Baby Snatchers",
+     "authors": [
+      "Lesley Nneka Arimah"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "The Other One",
+     "authors": [
+      "Violet Allen"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "Lasiren",
+     "authors": [
+      "Erin E. Adams"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "The Rider",
+     "authors": [
+      "Tananarive Due"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "The Aesthete",
+     "authors": [
+      "Justin C. Key"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "Pressure",
+     "authors": [
+      "Ezra Claytan Daniels"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "Dark Home",
+     "authors": [
+      "Nnedi Okorafor"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "Flicker",
+     "authors": [
+      "L.D. Lewis"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "The Most Strongest Obeah Woman of the World",
+     "authors": [
+      "Nalo Hopkinson"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "The Norwood Trouble",
+     "authors": [
+      "Maurice Broaddus"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "A Grief of the Dead",
+     "authors": [
+      "Rion Amilcar Scott"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "A Bird Sings by the Etching Tree",
+     "authors": [
+      "Nicole D. Sconiers"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "An American Fable",
+     "authors": [
+      "Chesya Burke"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "Your Happy Place",
+     "authors": [
+      "Terence Taylor"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "Hide & Seek",
+     "authors": [
+      "P. Djèlí Clark"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "Origin Story",
+     "authors": [
+      "Tochi Onyebuchi"
+     ],
+     "kind": "story"
+    }
+   ]
+  },
+  {
+   "title_id": "92c0c576-fc46-4196-825d-10a01a1ba19a",
+   "title": "How the Dukes Stole Christmas",
+   "stories": [
+    {
+     "title": "Meet Me in Mayfair",
+     "authors": [
+      "Tessa Dare"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "The Duke of Christmas Present",
+     "authors": [
+      "Sarah MacLean"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "Heiress Alone",
+     "authors": [
+      "Sophie Jordan"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "Christmas in Central Park",
+     "authors": [
+      "Joanna Shupe"
+     ],
+     "kind": "story"
+    }
+   ]
+  },
+  {
+   "title_id": "c17117bd-681e-453c-90f9-7bc74198fd43",
+   "title": "Bad Feminist",
+   "stories": [
+    {
+     "title": "Feminism (n.): Plural",
+     "authors": [
+      "Roxane Gay"
+     ],
+     "kind": "essay"
+    },
+    {
+     "title": "Feel Me, See Me, Hear Me, Reach Me",
+     "authors": [
+      "Roxane Gay"
+     ],
+     "kind": "essay",
+     "part": "I. Me"
+    },
+    {
+     "title": "Peculiar Benefits",
+     "authors": [
+      "Roxane Gay"
+     ],
+     "kind": "essay",
+     "part": "I. Me"
+    },
+    {
+     "title": "Typical First Year Professor",
+     "authors": [
+      "Roxane Gay"
+     ],
+     "kind": "essay",
+     "part": "I. Me"
+    },
+    {
+     "title": "To Scratch, Claw, or Grope Clumsily or Frantically",
+     "authors": [
+      "Roxane Gay"
+     ],
+     "kind": "essay",
+     "part": "I. Me"
+    },
+    {
+     "title": "How to Be Friends with Another Woman",
+     "authors": [
+      "Roxane Gay"
+     ],
+     "kind": "essay",
+     "part": "II. Gender & Sexuality"
+    },
+    {
+     "title": "Girls, Girls, Girls",
+     "authors": [
+      "Roxane Gay"
+     ],
+     "kind": "essay",
+     "part": "II. Gender & Sexuality"
+    },
+    {
+     "title": "I Once Was Miss America",
+     "authors": [
+      "Roxane Gay"
+     ],
+     "kind": "essay",
+     "part": "II. Gender & Sexuality"
+    },
+    {
+     "title": "Garish, Glorious Spectacles",
+     "authors": [
+      "Roxane Gay"
+     ],
+     "kind": "essay",
+     "part": "II. Gender & Sexuality"
+    },
+    {
+     "title": "Not Here to Make Friends",
+     "authors": [
+      "Roxane Gay"
+     ],
+     "kind": "essay",
+     "part": "II. Gender & Sexuality"
+    },
+    {
+     "title": "How We All Lose",
+     "authors": [
+      "Roxane Gay"
+     ],
+     "kind": "essay",
+     "part": "II. Gender & Sexuality"
+    },
+    {
+     "title": "Reaching for Catharsis: Getting Fat Right (or Wrong) and Diana Spechler's Skinny",
+     "authors": [
+      "Roxane Gay"
+     ],
+     "kind": "essay",
+     "part": "II. Gender & Sexuality"
+    },
+    {
+     "title": "The Smooth Surfaces of Idyll",
+     "authors": [
+      "Roxane Gay"
+     ],
+     "kind": "essay",
+     "part": "II. Gender & Sexuality"
+    },
+    {
+     "title": "The Careless Language of Sexual Violence",
+     "authors": [
+      "Roxane Gay"
+     ],
+     "kind": "essay",
+     "part": "II. Gender & Sexuality"
+    },
+    {
+     "title": "What We Hunger For",
+     "authors": [
+      "Roxane Gay"
+     ],
+     "kind": "essay",
+     "part": "II. Gender & Sexuality"
+    },
+    {
+     "title": "The Illusion of Safety/the Safety of Illusion",
+     "authors": [
+      "Roxane Gay"
+     ],
+     "kind": "essay",
+     "part": "II. Gender & Sexuality"
+    },
+    {
+     "title": "The Spectacle of Broken Men",
+     "authors": [
+      "Roxane Gay"
+     ],
+     "kind": "essay",
+     "part": "II. Gender & Sexuality"
+    },
+    {
+     "title": "A Tale of Three Coming Out Stories",
+     "authors": [
+      "Roxane Gay"
+     ],
+     "kind": "essay",
+     "part": "II. Gender & Sexuality"
+    },
+    {
+     "title": "Beyond the Measure of Men",
+     "authors": [
+      "Roxane Gay"
+     ],
+     "kind": "essay",
+     "part": "II. Gender & Sexuality"
+    },
+    {
+     "title": "Some Jokes Are Funnier Than Others",
+     "authors": [
+      "Roxane Gay"
+     ],
+     "kind": "essay",
+     "part": "II. Gender & Sexuality"
+    },
+    {
+     "title": "Dear Young Ladies Who Love Chris Brown",
+     "authors": [
+      "Roxane Gay"
+     ],
+     "kind": "essay",
+     "part": "II. Gender & Sexuality"
+    },
+    {
+     "title": "Blurred Lines, Indeed",
+     "authors": [
+      "Roxane Gay"
+     ],
+     "kind": "essay",
+     "part": "II. Gender & Sexuality"
+    },
+    {
+     "title": "The Trouble with Prince Charming, or He Who Trespassed Against Us",
+     "authors": [
+      "Roxane Gay"
+     ],
+     "kind": "essay",
+     "part": "II. Gender & Sexuality"
+    },
+    {
+     "title": "The Solace of Preparing Fried Foods and Other Quaint Remembrances from 1960s Mississippi: Thoughts on The Help",
+     "authors": [
+      "Roxane Gay"
+     ],
+     "kind": "essay",
+     "part": "III. Race & Entertainment"
+    },
+    {
+     "title": "Surviving Django",
+     "authors": [
+      "Roxane Gay"
+     ],
+     "kind": "essay",
+     "part": "III. Race & Entertainment"
+    },
+    {
+     "title": "Beyond the Struggle Narrative",
+     "authors": [
+      "Roxane Gay"
+     ],
+     "kind": "essay",
+     "part": "III. Race & Entertainment"
+    },
+    {
+     "title": "The Morality of Tyler Perry",
+     "authors": [
+      "Roxane Gay"
+     ],
+     "kind": "essay",
+     "part": "III. Race & Entertainment"
+    },
+    {
+     "title": "The Last Day of a Young Black Man",
+     "authors": [
+      "Roxane Gay"
+     ],
+     "kind": "essay",
+     "part": "III. Race & Entertainment"
+    },
+    {
+     "title": "When Less Is More",
+     "authors": [
+      "Roxane Gay"
+     ],
+     "kind": "essay",
+     "part": "III. Race & Entertainment"
+    },
+    {
+     "title": "The Politics of Respectability",
+     "authors": [
+      "Roxane Gay"
+     ],
+     "kind": "essay",
+     "part": "IV. Politics, Gender & Race"
+    },
+    {
+     "title": "When Twitter Does What Journalism Can't",
+     "authors": [
+      "Roxane Gay"
+     ],
+     "kind": "essay",
+     "part": "IV. Politics, Gender & Race"
+    },
+    {
+     "title": "The Alienable Rights of Women",
+     "authors": [
+      "Roxane Gay"
+     ],
+     "kind": "essay",
+     "part": "IV. Politics, Gender & Race"
+    },
+    {
+     "title": "Holding Out for a Hero",
+     "authors": [
+      "Roxane Gay"
+     ],
+     "kind": "essay",
+     "part": "IV. Politics, Gender & Race"
+    },
+    {
+     "title": "A Tale of Two Profiles",
+     "authors": [
+      "Roxane Gay"
+     ],
+     "kind": "essay",
+     "part": "IV. Politics, Gender & Race"
+    },
+    {
+     "title": "The Racism We All Carry",
+     "authors": [
+      "Roxane Gay"
+     ],
+     "kind": "essay",
+     "part": "IV. Politics, Gender & Race"
+    },
+    {
+     "title": "Tragedy. Call. Compassion. Response.",
+     "authors": [
+      "Roxane Gay"
+     ],
+     "kind": "essay",
+     "part": "IV. Politics, Gender & Race"
+    },
+    {
+     "title": "Bad Feminist: Take One",
+     "authors": [
+      "Roxane Gay"
+     ],
+     "kind": "essay",
+     "part": "V. Back to Me"
+    },
+    {
+     "title": "Bad Feminist: Take Two",
+     "authors": [
+      "Roxane Gay"
+     ],
+     "kind": "essay",
+     "part": "V. Back to Me"
+    }
+   ]
+  },
+  {
+   "title_id": "bfbe36c9-6779-4a80-bcfb-2c37a8e87f84",
+   "title": "Sister Outsider",
+   "stories": [
+    {
+     "title": "Notes from a Trip to Russia",
+     "authors": [
+      "Audre Lorde"
+     ],
+     "kind": "essay"
+    },
+    {
+     "title": "Poetry Is Not a Luxury",
+     "authors": [
+      "Audre Lorde"
+     ],
+     "kind": "essay"
+    },
+    {
+     "title": "The Transformation of Silence into Language and Action",
+     "authors": [
+      "Audre Lorde"
+     ],
+     "kind": "essay"
+    },
+    {
+     "title": "Scratching the Surface: Some Notes on Barriers to Women and Loving",
+     "authors": [
+      "Audre Lorde"
+     ],
+     "kind": "essay"
+    },
+    {
+     "title": "Uses of the Erotic: The Erotic as Power",
+     "authors": [
+      "Audre Lorde"
+     ],
+     "kind": "essay"
+    },
+    {
+     "title": "Sexism: An American Disease in Blackface",
+     "authors": [
+      "Audre Lorde"
+     ],
+     "kind": "essay"
+    },
+    {
+     "title": "An Open Letter to Mary Daly",
+     "authors": [
+      "Audre Lorde"
+     ],
+     "kind": "essay"
+    },
+    {
+     "title": "Man Child: A Black Lesbian Feminist's Response",
+     "authors": [
+      "Audre Lorde"
+     ],
+     "kind": "essay"
+    },
+    {
+     "title": "An Interview: Audre Lorde and Adrienne Rich",
+     "authors": [
+      "Audre Lorde"
+     ],
+     "kind": "essay"
+    },
+    {
+     "title": "The Master's Tools Will Never Dismantle the Master's House",
+     "authors": [
+      "Audre Lorde"
+     ],
+     "kind": "essay"
+    },
+    {
+     "title": "Age, Race, Class, and Sex: Women Redefining Difference",
+     "authors": [
+      "Audre Lorde"
+     ],
+     "kind": "essay"
+    },
+    {
+     "title": "The Uses of Anger: Women Responding to Racism",
+     "authors": [
+      "Audre Lorde"
+     ],
+     "kind": "essay"
+    },
+    {
+     "title": "Learning from the 60s",
+     "authors": [
+      "Audre Lorde"
+     ],
+     "kind": "essay"
+    },
+    {
+     "title": "Eye to Eye: Black Women, Hatred, and Anger",
+     "authors": [
+      "Audre Lorde"
+     ],
+     "kind": "essay"
+    },
+    {
+     "title": "Grenada Revisited: An Interim Report",
+     "authors": [
+      "Audre Lorde"
+     ],
+     "kind": "essay"
+    }
+   ]
+  },
+  {
+   "title_id": "4b360e1b-9a7f-4aff-b147-41ec6e1ca3dc",
+   "title": "Bridgerton Collection Volume 1",
+   "stories": [
+    {
+     "title": "The Duke and I",
+     "authors": [
+      "Julia Quinn"
+     ],
+     "kind": "novel"
+    },
+    {
+     "title": "The Viscount Who Loved Me",
+     "authors": [
+      "Julia Quinn"
+     ],
+     "kind": "novel"
+    },
+    {
+     "title": "An Offer from a Gentleman",
+     "authors": [
+      "Julia Quinn"
+     ],
+     "kind": "novel"
+    }
+   ]
+  },
+  {
+   "title_id": "ac34f839-0aa7-4c5a-a4fb-1f6f7807a434",
+   "title": "Bridgerton Collection Volume 2",
+   "stories": [
+    {
+     "title": "Romancing Mister Bridgerton",
+     "authors": [
+      "Julia Quinn"
+     ],
+     "kind": "novel"
+    },
+    {
+     "title": "To Sir Phillip, with Love",
+     "authors": [
+      "Julia Quinn"
+     ],
+     "kind": "novel"
+    },
+    {
+     "title": "When He Was Wicked",
+     "authors": [
+      "Julia Quinn"
+     ],
+     "kind": "novel"
+    }
+   ]
+  },
+  {
+   "title_id": "a6a3c7cf-cfc3-47fe-95f1-3afe5b923e9c",
+   "title": "Bridgerton Collection Volume 3",
+   "stories": [
+    {
+     "title": "It's in His Kiss",
+     "authors": [
+      "Julia Quinn"
+     ],
+     "kind": "novel"
+    },
+    {
+     "title": "On the Way to the Wedding",
+     "authors": [
+      "Julia Quinn"
+     ],
+     "kind": "novel"
+    },
+    {
+     "title": "Because of Miss Bridgerton",
+     "authors": [
+      "Julia Quinn"
+     ],
+     "kind": "novel"
+    }
+   ]
+  },
+  {
+   "title_id": "3a350c0d-c6c9-4066-8194-7a7edeb85ebb",
+   "title": "Christmas Ladies",
+   "stories": [
+    {
+     "title": "Lady Sophie's Christmas Wish",
+     "authors": [
+      "Grace Burrowes"
+     ],
+     "kind": "novel"
+    },
+    {
+     "title": "Lady Louisa's Christmas Knight",
+     "authors": [
+      "Grace Burrowes"
+     ],
+     "kind": "novel"
+    },
+    {
+     "title": "Lady Jenny's Christmas Portrait",
+     "authors": [
+      "Grace Burrowes"
+     ],
+     "kind": "novel"
+    }
+   ]
+  },
+  {
+   "title_id": "40253a1d-9359-412b-aee0-48eefabbedfb",
+   "title": "The Classic Works of H.G. Wells: The Time Machine, The Invisible Man & The War of the Worlds",
+   "stories": [
+    {
+     "title": "The Time Machine",
+     "authors": [
+      "H.G. Wells"
+     ],
+     "kind": "novel"
+    },
+    {
+     "title": "The Invisible Man",
+     "authors": [
+      "H.G. Wells"
+     ],
+     "kind": "novel"
+    },
+    {
+     "title": "The War of the Worlds",
+     "authors": [
+      "H.G. Wells"
+     ],
+     "kind": "novel"
+    }
+   ]
+  },
+  {
+   "title_id": "8a567320-287d-475c-96cb-8666a27e9a80",
+   "title": "The Dirty Billionaire Trilogy",
+   "stories": [
+    {
+     "title": "Dirty Billionaire",
+     "authors": [
+      "Meghan March"
+     ],
+     "kind": "novel"
+    },
+    {
+     "title": "Dirty Pleasures",
+     "authors": [
+      "Meghan March"
+     ],
+     "kind": "novel"
+    },
+    {
+     "title": "Dirty Together",
+     "authors": [
+      "Meghan March"
+     ],
+     "kind": "novel"
+    }
+   ]
+  },
+  {
+   "title_id": "c3405679-1475-46ce-9483-2eb952bd06b9",
+   "title": "Fractured Fables",
+   "stories": [
+    {
+     "title": "A Spindle Splintered",
+     "authors": [
+      "Alix E. Harrow"
+     ],
+     "kind": "novel"
+    },
+    {
+     "title": "A Mirror Mended",
+     "authors": [
+      "Alix E. Harrow"
+     ],
+     "kind": "novel"
+    }
+   ]
+  },
+  {
+   "title_id": "bed1fe21-d8b8-40bd-9477-cd18229084ac",
+   "title": "John Carter: Adventures on Mars Collection (Illustrated)",
+   "stories": [
+    {
+     "title": "A Princess of Mars",
+     "authors": [
+      "Edgar Rice Burroughs"
+     ],
+     "kind": "novel"
+    },
+    {
+     "title": "The Gods of Mars",
+     "authors": [
+      "Edgar Rice Burroughs"
+     ],
+     "kind": "novel"
+    },
+    {
+     "title": "The Warlord of Mars",
+     "authors": [
+      "Edgar Rice Burroughs"
+     ],
+     "kind": "novel"
+    },
+    {
+     "title": "Thuvia, Maid of Mars",
+     "authors": [
+      "Edgar Rice Burroughs"
+     ],
+     "kind": "novel"
+    },
+    {
+     "title": "The Chessmen of Mars",
+     "authors": [
+      "Edgar Rice Burroughs"
+     ],
+     "kind": "novel"
+    },
+    {
+     "title": "The Master Mind of Mars",
+     "authors": [
+      "Edgar Rice Burroughs"
+     ],
+     "kind": "novel"
+    },
+    {
+     "title": "A Fighting Man of Mars",
+     "authors": [
+      "Edgar Rice Burroughs"
+     ],
+     "kind": "novel"
+    }
+   ]
+  },
+  {
+   "title_id": "ee91814e-05b0-456d-b262-1beff6469720",
+   "title": "The Obsidian Mountain Trilogy",
+   "stories": [
+    {
+     "title": "The Outstretched Shadow",
+     "authors": [
+      "Mercedes Lackey",
+      "James Mallory"
+     ],
+     "kind": "novel"
+    },
+    {
+     "title": "To Light a Candle",
+     "authors": [
+      "Mercedes Lackey",
+      "James Mallory"
+     ],
+     "kind": "novel"
+    },
+    {
+     "title": "When Darkness Falls",
+     "authors": [
+      "Mercedes Lackey",
+      "James Mallory"
+     ],
+     "kind": "novel"
+    }
+   ]
+  },
+  {
+   "title_id": "b245f269-54c7-4292-8f62-75fd5de8046b",
+   "title": "Once",
+   "stories": [
+    {
+     "title": "Before Midnight",
+     "authors": [
+      "Cameron Dokey"
+     ],
+     "kind": "novel"
+    },
+    {
+     "title": "Golden",
+     "authors": [
+      "Cameron Dokey"
+     ],
+     "kind": "novel"
+    },
+    {
+     "title": "Wild Orchid",
+     "authors": [
+      "Cameron Dokey"
+     ],
+     "kind": "novel"
+    }
+   ]
+  },
+  {
+   "title_id": "2ccf2dad-0619-4ea3-83ea-2d014ee2a137",
+   "title": "Protector of the Small Quartet",
+   "stories": [
+    {
+     "title": "First Test",
+     "authors": [
+      "Tamora Pierce"
+     ],
+     "kind": "novel"
+    },
+    {
+     "title": "Page",
+     "authors": [
+      "Tamora Pierce"
+     ],
+     "kind": "novel"
+    },
+    {
+     "title": "Squire",
+     "authors": [
+      "Tamora Pierce"
+     ],
+     "kind": "novel"
+    },
+    {
+     "title": "Lady Knight",
+     "authors": [
+      "Tamora Pierce"
+     ],
+     "kind": "novel"
+    }
+   ]
+  },
+  {
+   "title_id": "153a6c09-d716-42f0-8a03-35de654d7741",
+   "title": "The Royally Series Collection",
+   "stories": [
+    {
+     "title": "Royally Screwed",
+     "authors": [
+      "Emma Chase"
+     ],
+     "kind": "novel"
+    },
+    {
+     "title": "Royally Matched",
+     "authors": [
+      "Emma Chase"
+     ],
+     "kind": "novel"
+    },
+    {
+     "title": "Royally Endowed",
+     "authors": [
+      "Emma Chase"
+     ],
+     "kind": "novel"
+    },
+    {
+     "title": "Royally Raised",
+     "authors": [
+      "Emma Chase"
+     ],
+     "kind": "novel"
+    }
+   ]
+  },
+  {
+   "title_id": "4c7957ec-8885-40ae-9736-2b48604be514",
+   "title": "The Shapeshifters",
+   "stories": [
+    {
+     "title": "Hawksong",
+     "authors": [
+      "Amelia Atwater-Rhodes"
+     ],
+     "kind": "novel"
+    },
+    {
+     "title": "Snakecharm",
+     "authors": [
+      "Amelia Atwater-Rhodes"
+     ],
+     "kind": "novel"
+    },
+    {
+     "title": "Falcondance",
+     "authors": [
+      "Amelia Atwater-Rhodes"
+     ],
+     "kind": "novel"
+    },
+    {
+     "title": "Wolfcry",
+     "authors": [
+      "Amelia Atwater-Rhodes"
+     ],
+     "kind": "novel"
+    },
+    {
+     "title": "Wyvernhail",
+     "authors": [
+      "Amelia Atwater-Rhodes"
+     ],
+     "kind": "novel"
+    }
+   ]
+  },
+  {
+   "title_id": "639b4891-1500-4302-873d-1d949519cd9c",
+   "title": "The Tarzan Series: Volumes 1-8 (Illustrated Edition)",
+   "stories": [
+    {
+     "title": "Tarzan of the Apes",
+     "authors": [
+      "Edgar Rice Burroughs"
+     ],
+     "kind": "novel"
+    },
+    {
+     "title": "The Return of Tarzan",
+     "authors": [
+      "Edgar Rice Burroughs"
+     ],
+     "kind": "novel"
+    },
+    {
+     "title": "The Beasts of Tarzan",
+     "authors": [
+      "Edgar Rice Burroughs"
+     ],
+     "kind": "novel"
+    },
+    {
+     "title": "The Son of Tarzan",
+     "authors": [
+      "Edgar Rice Burroughs"
+     ],
+     "kind": "novel"
+    },
+    {
+     "title": "Tarzan and the Jewels of Opar",
+     "authors": [
+      "Edgar Rice Burroughs"
+     ],
+     "kind": "novel"
+    },
+    {
+     "title": "Jungle Tales of Tarzan",
+     "authors": [
+      "Edgar Rice Burroughs"
+     ],
+     "kind": "novel"
+    },
+    {
+     "title": "Tarzan the Untamed",
+     "authors": [
+      "Edgar Rice Burroughs"
+     ],
+     "kind": "novel"
+    },
+    {
+     "title": "Tarzan the Terrible",
+     "authors": [
+      "Edgar Rice Burroughs"
+     ],
+     "kind": "novel"
+    }
+   ]
+  },
+  {
+   "title_id": "4f5eaa78-3778-4ee1-925f-254087733d88",
+   "title": "Virgin River Collection Volume 1",
+   "stories": [
+    {
+     "title": "Virgin River",
+     "authors": [
+      "Robyn Carr"
+     ],
+     "kind": "novel"
+    },
+    {
+     "title": "Shelter Mountain",
+     "authors": [
+      "Robyn Carr"
+     ],
+     "kind": "novel"
+    },
+    {
+     "title": "Whispering Rock",
+     "authors": [
+      "Robyn Carr"
+     ],
+     "kind": "novel"
+    },
+    {
+     "title": "A Virgin River Christmas",
+     "authors": [
+      "Robyn Carr"
+     ],
+     "kind": "novel"
+    }
+   ]
+  },
+  {
+   "title_id": "62b74994-adb3-40e4-95c5-d7e0438f1def",
+   "title": "3in1 Off the Grid Collection",
+   "stories": [
+    {
+     "title": "Radio Silence",
+     "authors": [
+      "Alyssa Cole"
+     ],
+     "kind": "novel"
+    },
+    {
+     "title": "Signal Boost",
+     "authors": [
+      "Alyssa Cole"
+     ],
+     "kind": "novel"
+    },
+    {
+     "title": "Mixed Signals",
+     "authors": [
+      "Alyssa Cole"
+     ],
+     "kind": "novel"
+    }
+   ]
+  },
+  {
+   "title_id": "57a340a9-4d0f-44ed-91d4-0f89e1db3a0f",
+   "title": "Bluebeard's Secret: The Complete Series",
+   "stories": [
+    {
+     "title": "Fly with the Arrow",
+     "authors": [
+      "Sarah K. L. Wilson"
+     ],
+     "kind": "novel"
+    },
+    {
+     "title": "Dance with the Sword",
+     "authors": [
+      "Sarah K. L. Wilson"
+     ],
+     "kind": "novel"
+    },
+    {
+     "title": "Give Your Heart to the Barrow",
+     "authors": [
+      "Sarah K. L. Wilson"
+     ],
+     "kind": "novel"
+    },
+    {
+     "title": "Die with Your Lord",
+     "authors": [
+      "Sarah K. L. Wilson"
+     ],
+     "kind": "novel"
+    }
+   ]
+  },
+  {
+   "title_id": "ac052912-c451-4a2e-8133-448a8534c8d0",
+   "title": "Dirty Girl Duet",
+   "stories": [
+    {
+     "title": "Dirty Girl",
+     "authors": [
+      "Meghan March"
+     ],
+     "kind": "novel"
+    },
+    {
+     "title": "Dirty Love",
+     "authors": [
+      "Meghan March"
+     ],
+     "kind": "novel"
+    }
+   ]
+  },
+  {
+   "title_id": "d099b46d-aebf-44de-a640-db8e28800862",
+   "title": "Real Dirty Duet",
+   "stories": [
+    {
+     "title": "Real Dirty",
+     "authors": [
+      "Meghan March"
+     ],
+     "kind": "novel"
+    },
+    {
+     "title": "Real Sexy",
+     "authors": [
+      "Meghan March"
+     ],
+     "kind": "novel"
+    }
+   ]
+  },
+  {
+   "title_id": "d29437d6-93d0-4010-9226-d926e8f5230f",
+   "title": "Jane Austen Collection: The Complete Novels",
+   "stories": [
+    {
+     "title": "Lady Susan",
+     "authors": [
+      "Jane Austen"
+     ],
+     "kind": "novel"
+    },
+    {
+     "title": "Sense and Sensibility",
+     "authors": [
+      "Jane Austen"
+     ],
+     "kind": "novel"
+    },
+    {
+     "title": "Pride and Prejudice",
+     "authors": [
+      "Jane Austen"
+     ],
+     "kind": "novel"
+    },
+    {
+     "title": "Mansfield Park",
+     "authors": [
+      "Jane Austen"
+     ],
+     "kind": "novel"
+    },
+    {
+     "title": "Emma",
+     "authors": [
+      "Jane Austen"
+     ],
+     "kind": "novel"
+    },
+    {
+     "title": "Persuasion",
+     "authors": [
+      "Jane Austen"
+     ],
+     "kind": "novel"
+    },
+    {
+     "title": "Northanger Abbey",
+     "authors": [
+      "Jane Austen"
+     ],
+     "kind": "novel"
+    },
+    {
+     "title": "The Watsons",
+     "authors": [
+      "Jane Austen"
+     ],
+     "kind": "novel"
+    }
+   ]
+  },
+  {
+   "title_id": "b34d49fe-f775-45d6-a70d-e0ec445e7706",
+   "title": "The MacTaggart Brothers Trilogy",
+   "stories": [
+    {
+     "title": "Dangerous in a Kilt",
+     "authors": [
+      "Anna Durand"
+     ],
+     "kind": "novel"
+    },
+    {
+     "title": "Wicked in a Kilt",
+     "authors": [
+      "Anna Durand"
+     ],
+     "kind": "novel"
+    },
+    {
+     "title": "Scandalous in a Kilt",
+     "authors": [
+      "Anna Durand"
+     ],
+     "kind": "novel"
+    }
+   ]
+  },
+  {
+   "title_id": "56aadbab-5692-4ca1-8a4b-b182d0eab1e0",
+   "title": "The Neanderthal Box Set",
+   "stories": [
+    {
+     "title": "Neanderthal Seeks Human",
+     "authors": [
+      "Penny Reid"
+     ],
+     "kind": "novel"
+    },
+    {
+     "title": "Neanderthal Marries Human",
+     "authors": [
+      "Penny Reid"
+     ],
+     "kind": "novel"
+    }
+   ]
+  },
+  {
+   "title_id": "3e811b32-85bb-44de-a74e-824f211182f1",
+   "title": "A Wild Swan",
+   "stories": [
+    {
+     "title": "Dis. Enchant.",
+     "authors": [
+      "Michael Cunningham"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "A Wild Swan",
+     "authors": [
+      "Michael Cunningham"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "Crazy Old Lady",
+     "authors": [
+      "Michael Cunningham"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "Jacked",
+     "authors": [
+      "Michael Cunningham"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "Poisoned",
+     "authors": [
+      "Michael Cunningham"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "A Monkey's Paw",
+     "authors": [
+      "Michael Cunningham"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "Little Man",
+     "authors": [
+      "Michael Cunningham"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "Steadfast; Tin",
+     "authors": [
+      "Michael Cunningham"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "Beasts",
+     "authors": [
+      "Michael Cunningham"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "Her Hair",
+     "authors": [
+      "Michael Cunningham"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "Ever/After",
+     "authors": [
+      "Michael Cunningham"
+     ],
+     "kind": "story"
+    }
+   ]
+  },
+  {
+   "title_id": "ea39d6f6-4818-4b80-a448-ffeb3aa663a2",
+   "title": "Love in Color",
+   "stories": [
+    {
+     "title": "Ọṣun",
+     "authors": [
+      "Bolu Babalola"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "Scheherazade",
+     "authors": [
+      "Bolu Babalola"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "Nefertiti",
+     "authors": [
+      "Bolu Babalola"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "Attem",
+     "authors": [
+      "Bolu Babalola"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "Yaa",
+     "authors": [
+      "Bolu Babalola"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "Siya",
+     "authors": [
+      "Bolu Babalola"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "Psyche",
+     "authors": [
+      "Bolu Babalola"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "Naleli",
+     "authors": [
+      "Bolu Babalola"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "Zhinu",
+     "authors": [
+      "Bolu Babalola"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "Thisbe",
+     "authors": [
+      "Bolu Babalola"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "Tiara",
+     "authors": [
+      "Bolu Babalola"
+     ],
+     "kind": "story",
+     "part": "New Tales"
+    },
+    {
+     "title": "Orin",
+     "authors": [
+      "Bolu Babalola"
+     ],
+     "kind": "story",
+     "part": "New Tales"
+    },
+    {
+     "title": "Alagomeji",
+     "authors": [
+      "Bolu Babalola"
+     ],
+     "kind": "story",
+     "part": "New Tales"
+    }
+   ]
+  },
+  {
+   "title_id": "8dbccf11-f96d-4a2d-810d-9eb8a52fb237",
+   "title": "Politically Correct Bedtime Stories",
+   "stories": [
+    {
+     "title": "Little Red Riding Hood",
+     "authors": [
+      "James Finn Garner"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "The Emperor's New Clothes",
+     "authors": [
+      "James Finn Garner"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "The Three Little Pigs",
+     "authors": [
+      "James Finn Garner"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "Rumpelstiltskin",
+     "authors": [
+      "James Finn Garner"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "The Three Codependent Goats Gruff",
+     "authors": [
+      "James Finn Garner"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "Rapunzel",
+     "authors": [
+      "James Finn Garner"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "Cinderella",
+     "authors": [
+      "James Finn Garner"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "Goldilocks",
+     "authors": [
+      "James Finn Garner"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "Snow White",
+     "authors": [
+      "James Finn Garner"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "Chicken Little",
+     "authors": [
+      "James Finn Garner"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "The Frog Prince",
+     "authors": [
+      "James Finn Garner"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "Jack and the Beanstalk",
+     "authors": [
+      "James Finn Garner"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "The Pied Piper of Hamelin",
+     "authors": [
+      "James Finn Garner"
+     ],
+     "kind": "story"
+    }
+   ]
+  },
+  {
+   "title_id": "5e86e8a7-4318-4f35-a548-fe50fe6218cf",
+   "title": "The Complete Tales of Winnie-the-Pooh",
+   "stories": [
+    {
+     "title": "In Which We Are Introduced to Winnie-the-Pooh and Some Bees, and the Stories Begin",
+     "authors": [
+      "A.A. Milne"
+     ],
+     "kind": "story",
+     "part": "Winnie-the-Pooh"
+    },
+    {
+     "title": "In Which Pooh Goes Visiting and Gets Into a Tight Place",
+     "authors": [
+      "A.A. Milne"
+     ],
+     "kind": "story",
+     "part": "Winnie-the-Pooh"
+    },
+    {
+     "title": "In Which Pooh and Piglet Go Hunting and Nearly Catch a Woozle",
+     "authors": [
+      "A.A. Milne"
+     ],
+     "kind": "story",
+     "part": "Winnie-the-Pooh"
+    },
+    {
+     "title": "In Which Eeyore Loses a Tail and Pooh Finds One",
+     "authors": [
+      "A.A. Milne"
+     ],
+     "kind": "story",
+     "part": "Winnie-the-Pooh"
+    },
+    {
+     "title": "In Which Piglet Meets a Heffalump",
+     "authors": [
+      "A.A. Milne"
+     ],
+     "kind": "story",
+     "part": "Winnie-the-Pooh"
+    },
+    {
+     "title": "In Which Eeyore Has a Birthday and Gets Two Presents",
+     "authors": [
+      "A.A. Milne"
+     ],
+     "kind": "story",
+     "part": "Winnie-the-Pooh"
+    },
+    {
+     "title": "In Which Kanga and Baby Roo Come to the Forest, and Piglet Has a Bath",
+     "authors": [
+      "A.A. Milne"
+     ],
+     "kind": "story",
+     "part": "Winnie-the-Pooh"
+    },
+    {
+     "title": "In Which Christopher Robin Leads an Expotition to the North Pole",
+     "authors": [
+      "A.A. Milne"
+     ],
+     "kind": "story",
+     "part": "Winnie-the-Pooh"
+    },
+    {
+     "title": "In Which Piglet Is Entirely Surrounded by Water",
+     "authors": [
+      "A.A. Milne"
+     ],
+     "kind": "story",
+     "part": "Winnie-the-Pooh"
+    },
+    {
+     "title": "In Which Christopher Robin Gives Pooh a Party, and We Say Good-bye",
+     "authors": [
+      "A.A. Milne"
+     ],
+     "kind": "story",
+     "part": "Winnie-the-Pooh"
+    },
+    {
+     "title": "In Which A House Is Built at Pooh Corner for Eeyore",
+     "authors": [
+      "A.A. Milne"
+     ],
+     "kind": "story",
+     "part": "The House at Pooh Corner"
+    },
+    {
+     "title": "In Which Tigger Comes to the Forest and Has Breakfast",
+     "authors": [
+      "A.A. Milne"
+     ],
+     "kind": "story",
+     "part": "The House at Pooh Corner"
+    },
+    {
+     "title": "In Which A Search Is Organdized, and Piglet Nearly Meets the Heffalump Again",
+     "authors": [
+      "A.A. Milne"
+     ],
+     "kind": "story",
+     "part": "The House at Pooh Corner"
+    },
+    {
+     "title": "In Which It Is Shown That Tiggers Don't Climb Trees",
+     "authors": [
+      "A.A. Milne"
+     ],
+     "kind": "story",
+     "part": "The House at Pooh Corner"
+    },
+    {
+     "title": "In Which Rabbit Has a Busy Day, and We Learn What Christopher Robin Does in the Mornings",
+     "authors": [
+      "A.A. Milne"
+     ],
+     "kind": "story",
+     "part": "The House at Pooh Corner"
+    },
+    {
+     "title": "In Which Pooh Invents a New Game and Eeyore Joins In",
+     "authors": [
+      "A.A. Milne"
+     ],
+     "kind": "story",
+     "part": "The House at Pooh Corner"
+    },
+    {
+     "title": "In Which Tigger Is Unbounced",
+     "authors": [
+      "A.A. Milne"
+     ],
+     "kind": "story",
+     "part": "The House at Pooh Corner"
+    },
+    {
+     "title": "In Which Piglet Does a Very Grand Thing",
+     "authors": [
+      "A.A. Milne"
+     ],
+     "kind": "story",
+     "part": "The House at Pooh Corner"
+    },
+    {
+     "title": "In Which Eeyore Finds the Wolery and Owl Moves Into It",
+     "authors": [
+      "A.A. Milne"
+     ],
+     "kind": "story",
+     "part": "The House at Pooh Corner"
+    },
+    {
+     "title": "In Which Christopher Robin and Pooh Come to an Enchanted Place, and We Leave Them There",
+     "authors": [
+      "A.A. Milne"
+     ],
+     "kind": "story",
+     "part": "The House at Pooh Corner"
+    }
+   ]
+  },
+  {
+   "title_id": "81960518-dfdd-4c5b-807e-67b36f49fcdf",
+   "title": "Sherlock Holmes: The Complete Novels and Stories, Vol. I",
+   "stories": [
+    {
+     "title": "A Study in Scarlet",
+     "authors": [
+      "Arthur Conan Doyle"
+     ],
+     "kind": "novel"
+    },
+    {
+     "title": "The Sign of Four",
+     "authors": [
+      "Arthur Conan Doyle"
+     ],
+     "kind": "novel"
+    },
+    {
+     "title": "A Scandal in Bohemia",
+     "authors": [
+      "Arthur Conan Doyle"
+     ],
+     "kind": "story",
+     "part": "Adventures of Sherlock Holmes"
+    },
+    {
+     "title": "The Red-Headed League",
+     "authors": [
+      "Arthur Conan Doyle"
+     ],
+     "kind": "story",
+     "part": "Adventures of Sherlock Holmes"
+    },
+    {
+     "title": "A Case of Identity",
+     "authors": [
+      "Arthur Conan Doyle"
+     ],
+     "kind": "story",
+     "part": "Adventures of Sherlock Holmes"
+    },
+    {
+     "title": "The Boscombe Valley Mystery",
+     "authors": [
+      "Arthur Conan Doyle"
+     ],
+     "kind": "story",
+     "part": "Adventures of Sherlock Holmes"
+    },
+    {
+     "title": "The Five Orange Pips",
+     "authors": [
+      "Arthur Conan Doyle"
+     ],
+     "kind": "story",
+     "part": "Adventures of Sherlock Holmes"
+    },
+    {
+     "title": "The Man with the Twisted Lip",
+     "authors": [
+      "Arthur Conan Doyle"
+     ],
+     "kind": "story",
+     "part": "Adventures of Sherlock Holmes"
+    },
+    {
+     "title": "The Adventure of the Blue Carbuncle",
+     "authors": [
+      "Arthur Conan Doyle"
+     ],
+     "kind": "story",
+     "part": "Adventures of Sherlock Holmes"
+    },
+    {
+     "title": "The Adventure of the Speckled Band",
+     "authors": [
+      "Arthur Conan Doyle"
+     ],
+     "kind": "story",
+     "part": "Adventures of Sherlock Holmes"
+    },
+    {
+     "title": "The Adventure of the Engineer's Thumb",
+     "authors": [
+      "Arthur Conan Doyle"
+     ],
+     "kind": "story",
+     "part": "Adventures of Sherlock Holmes"
+    },
+    {
+     "title": "The Adventure of the Noble Bachelor",
+     "authors": [
+      "Arthur Conan Doyle"
+     ],
+     "kind": "story",
+     "part": "Adventures of Sherlock Holmes"
+    },
+    {
+     "title": "The Adventure of the Beryl Coronet",
+     "authors": [
+      "Arthur Conan Doyle"
+     ],
+     "kind": "story",
+     "part": "Adventures of Sherlock Holmes"
+    },
+    {
+     "title": "The Adventure of the Copper Beeches",
+     "authors": [
+      "Arthur Conan Doyle"
+     ],
+     "kind": "story",
+     "part": "Adventures of Sherlock Holmes"
+    },
+    {
+     "title": "Silver Blaze",
+     "authors": [
+      "Arthur Conan Doyle"
+     ],
+     "kind": "story",
+     "part": "Memoirs of Sherlock Holmes"
+    },
+    {
+     "title": "The Yellow Face",
+     "authors": [
+      "Arthur Conan Doyle"
+     ],
+     "kind": "story",
+     "part": "Memoirs of Sherlock Holmes"
+    },
+    {
+     "title": "The Stock-broker's Clerk",
+     "authors": [
+      "Arthur Conan Doyle"
+     ],
+     "kind": "story",
+     "part": "Memoirs of Sherlock Holmes"
+    },
+    {
+     "title": "The \"Gloria Scott\"",
+     "authors": [
+      "Arthur Conan Doyle"
+     ],
+     "kind": "story",
+     "part": "Memoirs of Sherlock Holmes"
+    },
+    {
+     "title": "The Musgrave Ritual",
+     "authors": [
+      "Arthur Conan Doyle"
+     ],
+     "kind": "story",
+     "part": "Memoirs of Sherlock Holmes"
+    },
+    {
+     "title": "The Reigate Puzzle",
+     "authors": [
+      "Arthur Conan Doyle"
+     ],
+     "kind": "story",
+     "part": "Memoirs of Sherlock Holmes"
+    },
+    {
+     "title": "The Crooked Man",
+     "authors": [
+      "Arthur Conan Doyle"
+     ],
+     "kind": "story",
+     "part": "Memoirs of Sherlock Holmes"
+    },
+    {
+     "title": "The Resident Patient",
+     "authors": [
+      "Arthur Conan Doyle"
+     ],
+     "kind": "story",
+     "part": "Memoirs of Sherlock Holmes"
+    },
+    {
+     "title": "The Greek Interpreter",
+     "authors": [
+      "Arthur Conan Doyle"
+     ],
+     "kind": "story",
+     "part": "Memoirs of Sherlock Holmes"
+    },
+    {
+     "title": "The Naval Treaty",
+     "authors": [
+      "Arthur Conan Doyle"
+     ],
+     "kind": "story",
+     "part": "Memoirs of Sherlock Holmes"
+    },
+    {
+     "title": "The Final Problem",
+     "authors": [
+      "Arthur Conan Doyle"
+     ],
+     "kind": "story",
+     "part": "Memoirs of Sherlock Holmes"
+    },
+    {
+     "title": "The Adventure of the Empty House",
+     "authors": [
+      "Arthur Conan Doyle"
+     ],
+     "kind": "story",
+     "part": "The Return of Sherlock Holmes"
+    },
+    {
+     "title": "The Adventure of the Norwood Builder",
+     "authors": [
+      "Arthur Conan Doyle"
+     ],
+     "kind": "story",
+     "part": "The Return of Sherlock Holmes"
+    },
+    {
+     "title": "The Adventure of the Dancing Men",
+     "authors": [
+      "Arthur Conan Doyle"
+     ],
+     "kind": "story",
+     "part": "The Return of Sherlock Holmes"
+    },
+    {
+     "title": "The Adventure of the Solitary Cyclist",
+     "authors": [
+      "Arthur Conan Doyle"
+     ],
+     "kind": "story",
+     "part": "The Return of Sherlock Holmes"
+    },
+    {
+     "title": "The Adventure of the Priory School",
+     "authors": [
+      "Arthur Conan Doyle"
+     ],
+     "kind": "story",
+     "part": "The Return of Sherlock Holmes"
+    },
+    {
+     "title": "The Adventure of Black Peter",
+     "authors": [
+      "Arthur Conan Doyle"
+     ],
+     "kind": "story",
+     "part": "The Return of Sherlock Holmes"
+    },
+    {
+     "title": "The Adventure of Charles Augustus Milverton",
+     "authors": [
+      "Arthur Conan Doyle"
+     ],
+     "kind": "story",
+     "part": "The Return of Sherlock Holmes"
+    },
+    {
+     "title": "The Adventure of the Six Napoleons",
+     "authors": [
+      "Arthur Conan Doyle"
+     ],
+     "kind": "story",
+     "part": "The Return of Sherlock Holmes"
+    },
+    {
+     "title": "The Adventure of the Three Students",
+     "authors": [
+      "Arthur Conan Doyle"
+     ],
+     "kind": "story",
+     "part": "The Return of Sherlock Holmes"
+    },
+    {
+     "title": "The Adventure of the Golden Pince-Nez",
+     "authors": [
+      "Arthur Conan Doyle"
+     ],
+     "kind": "story",
+     "part": "The Return of Sherlock Holmes"
+    },
+    {
+     "title": "The Adventure of the Missing Three-Quarter",
+     "authors": [
+      "Arthur Conan Doyle"
+     ],
+     "kind": "story",
+     "part": "The Return of Sherlock Holmes"
+    },
+    {
+     "title": "The Adventure of the Abbey Grange",
+     "authors": [
+      "Arthur Conan Doyle"
+     ],
+     "kind": "story",
+     "part": "The Return of Sherlock Holmes"
+    },
+    {
+     "title": "The Adventure of the Second Stain",
+     "authors": [
+      "Arthur Conan Doyle"
+     ],
+     "kind": "story",
+     "part": "The Return of Sherlock Holmes"
+    }
+   ]
+  },
+  {
+   "title_id": "516a75b8-cc86-454f-b5b6-880e9fb98f6e",
+   "title": "Sherlock Holmes: The Complete Novels and Stories, Vol. II",
+   "stories": [
+    {
+     "title": "The Hound of the Baskervilles",
+     "authors": [
+      "Arthur Conan Doyle"
+     ],
+     "kind": "novel"
+    },
+    {
+     "title": "The Valley of Fear",
+     "authors": [
+      "Arthur Conan Doyle"
+     ],
+     "kind": "novel"
+    },
+    {
+     "title": "The Adventure of Wisteria Lodge",
+     "authors": [
+      "Arthur Conan Doyle"
+     ],
+     "kind": "story",
+     "part": "His Last Bow"
+    },
+    {
+     "title": "The Adventure of the Cardboard Box",
+     "authors": [
+      "Arthur Conan Doyle"
+     ],
+     "kind": "story",
+     "part": "His Last Bow"
+    },
+    {
+     "title": "The Adventure of the Red Circle",
+     "authors": [
+      "Arthur Conan Doyle"
+     ],
+     "kind": "story",
+     "part": "His Last Bow"
+    },
+    {
+     "title": "The Adventure of the Bruce-Partington Plans",
+     "authors": [
+      "Arthur Conan Doyle"
+     ],
+     "kind": "story",
+     "part": "His Last Bow"
+    },
+    {
+     "title": "The Adventure of the Dying Detective",
+     "authors": [
+      "Arthur Conan Doyle"
+     ],
+     "kind": "story",
+     "part": "His Last Bow"
+    },
+    {
+     "title": "The Disappearance of Lady Frances Carfax",
+     "authors": [
+      "Arthur Conan Doyle"
+     ],
+     "kind": "story",
+     "part": "His Last Bow"
+    },
+    {
+     "title": "The Adventure of the Devil's Foot",
+     "authors": [
+      "Arthur Conan Doyle"
+     ],
+     "kind": "story",
+     "part": "His Last Bow"
+    },
+    {
+     "title": "His Last Bow",
+     "authors": [
+      "Arthur Conan Doyle"
+     ],
+     "kind": "story",
+     "part": "His Last Bow"
+    },
+    {
+     "title": "The Adventure of the Illustrious Client",
+     "authors": [
+      "Arthur Conan Doyle"
+     ],
+     "kind": "story",
+     "part": "The Case Book of Sherlock Holmes"
+    },
+    {
+     "title": "The Adventure of the Blanched Soldier",
+     "authors": [
+      "Arthur Conan Doyle"
+     ],
+     "kind": "story",
+     "part": "The Case Book of Sherlock Holmes"
+    },
+    {
+     "title": "The Adventure of the Mazarin Stone",
+     "authors": [
+      "Arthur Conan Doyle"
+     ],
+     "kind": "story",
+     "part": "The Case Book of Sherlock Holmes"
+    },
+    {
+     "title": "The Adventure of the Three Gables",
+     "authors": [
+      "Arthur Conan Doyle"
+     ],
+     "kind": "story",
+     "part": "The Case Book of Sherlock Holmes"
+    },
+    {
+     "title": "The Adventure of the Sussex Vampire",
+     "authors": [
+      "Arthur Conan Doyle"
+     ],
+     "kind": "story",
+     "part": "The Case Book of Sherlock Holmes"
+    },
+    {
+     "title": "The Adventure of the Three Garridebs",
+     "authors": [
+      "Arthur Conan Doyle"
+     ],
+     "kind": "story",
+     "part": "The Case Book of Sherlock Holmes"
+    },
+    {
+     "title": "The Problem of Thor Bridge",
+     "authors": [
+      "Arthur Conan Doyle"
+     ],
+     "kind": "story",
+     "part": "The Case Book of Sherlock Holmes"
+    },
+    {
+     "title": "The Adventure of the Creeping Man",
+     "authors": [
+      "Arthur Conan Doyle"
+     ],
+     "kind": "story",
+     "part": "The Case Book of Sherlock Holmes"
+    },
+    {
+     "title": "The Adventure of the Lion's Mane",
+     "authors": [
+      "Arthur Conan Doyle"
+     ],
+     "kind": "story",
+     "part": "The Case Book of Sherlock Holmes"
+    },
+    {
+     "title": "The Adventure of the Veiled Lodger",
+     "authors": [
+      "Arthur Conan Doyle"
+     ],
+     "kind": "story",
+     "part": "The Case Book of Sherlock Holmes"
+    },
+    {
+     "title": "The Adventure of Shoscombe Old Place",
+     "authors": [
+      "Arthur Conan Doyle"
+     ],
+     "kind": "story",
+     "part": "The Case Book of Sherlock Holmes"
+    },
+    {
+     "title": "The Adventure of the Retired Colourman",
+     "authors": [
+      "Arthur Conan Doyle"
+     ],
+     "kind": "story",
+     "part": "The Case Book of Sherlock Holmes"
+    }
+   ]
+  },
+  {
+   "title_id": "cfc26e88-e1ea-4e60-bfd2-c8179f065c37",
+   "title": "The Dream Gatherer",
+   "stories": [
+    {
+     "title": "Wishwind",
+     "authors": [
+      "Kristen Britain"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "Linked, on the Lake of Souls",
+     "authors": [
+      "Kristen Britain"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "The Dream Gatherer",
+     "authors": [
+      "Kristen Britain"
+     ],
+     "kind": "story"
+    }
+   ]
+  },
+  {
+   "title_id": "6c364e47-9101-4ecd-a28a-982333bfa768",
+   "title": "Want",
+   "stories": [
+    {
+     "title": "On Fantasies",
+     "authors": [],
+     "kind": "other",
+     "part": "The Letters"
+    },
+    {
+     "title": "Rough and Ready",
+     "authors": [],
+     "kind": "other",
+     "part": "The Letters"
+    },
+    {
+     "title": "To Be Worshipped",
+     "authors": [],
+     "kind": "other",
+     "part": "The Letters"
+    },
+    {
+     "title": "Off Limits",
+     "authors": [],
+     "kind": "other",
+     "part": "The Letters"
+    },
+    {
+     "title": "The Captive",
+     "authors": [],
+     "kind": "other",
+     "part": "The Letters"
+    },
+    {
+     "title": "Kink",
+     "authors": [],
+     "kind": "other",
+     "part": "The Letters"
+    },
+    {
+     "title": "Strangers",
+     "authors": [],
+     "kind": "other",
+     "part": "The Letters"
+    },
+    {
+     "title": "Power and Submission",
+     "authors": [],
+     "kind": "other",
+     "part": "The Letters"
+    },
+    {
+     "title": "Exploration",
+     "authors": [],
+     "kind": "other",
+     "part": "The Letters"
+    },
+    {
+     "title": "More, More, More",
+     "authors": [],
+     "kind": "other",
+     "part": "The Letters"
+    },
+    {
+     "title": "The Watchers and the Watched",
+     "authors": [],
+     "kind": "other",
+     "part": "The Letters"
+    },
+    {
+     "title": "I Always Have a Thing For...",
+     "authors": [],
+     "kind": "other",
+     "part": "The Letters"
+    },
+    {
+     "title": "Gently, Gently",
+     "authors": [],
+     "kind": "other",
+     "part": "The Letters"
+    }
+   ]
+  },
+  {
+   "title_id": "81157e93-9288-4bbc-883e-10a367981f6a",
+   "title": "Not That Bad",
+   "stories": [
+    {
+     "title": "Fragments",
+     "authors": [
+      "Aubrey Hirsch"
+     ],
+     "kind": "essay"
+    },
+    {
+     "title": "Slaughterhouse Island",
+     "authors": [
+      "Jill Christman"
+     ],
+     "kind": "essay"
+    },
+    {
+     "title": "& the Truth Is, I Have No Story",
+     "authors": [
+      "Claire Schwartz"
+     ],
+     "kind": "essay"
+    },
+    {
+     "title": "The Luckiest MILF in Brooklyn",
+     "authors": [
+      "Lynn Melnick"
+     ],
+     "kind": "essay"
+    },
+    {
+     "title": "Spectator: My Family, My Rapist, and Mourning Online",
+     "authors": [
+      "Brandon Taylor"
+     ],
+     "kind": "essay"
+    },
+    {
+     "title": "The Sun",
+     "authors": [
+      "Emma Smith-Stevens"
+     ],
+     "kind": "essay"
+    },
+    {
+     "title": "Sixty-Three Days",
+     "authors": [
+      "AJ McKenna"
+     ],
+     "kind": "essay"
+    },
+    {
+     "title": "Only the Lonely",
+     "authors": [
+      "Lisa Mecham"
+     ],
+     "kind": "essay"
+    },
+    {
+     "title": "What I Told Myself",
+     "authors": [
+      "Vanessa Mártir"
+     ],
+     "kind": "essay"
+    },
+    {
+     "title": "Stasis",
+     "authors": [
+      "Ally Sheedy"
+     ],
+     "kind": "essay"
+    },
+    {
+     "title": "The Ways We Are Taught to Be a Girl",
+     "authors": [
+      "xTx"
+     ],
+     "kind": "essay"
+    },
+    {
+     "title": "Floccinaucinihilipilification",
+     "authors": [
+      "So Mayer"
+     ],
+     "kind": "essay"
+    },
+    {
+     "title": "The Life Ruiner",
+     "authors": [
+      "Nora Salem"
+     ],
+     "kind": "essay"
+    },
+    {
+     "title": "All the Angry Women",
+     "authors": [
+      "Lyz Lenz"
+     ],
+     "kind": "essay"
+    },
+    {
+     "title": "Good Girls",
+     "authors": [
+      "Amy Jo Burns"
+     ],
+     "kind": "essay"
+    },
+    {
+     "title": "Utmost Resistance: Law and the Queer Woman or How I Sat in a Classroom and Listened to My Male Classmates Debate How to Define Force and Consent",
+     "authors": [
+      "V. L. Seek"
+     ],
+     "kind": "essay"
+    },
+    {
+     "title": "Bodies Against Borders",
+     "authors": [
+      "Michelle Chen"
+     ],
+     "kind": "essay"
+    },
+    {
+     "title": "Wiping the Stain Clean",
+     "authors": [
+      "Gabrielle Union"
+     ],
+     "kind": "essay"
+    },
+    {
+     "title": "What We Didn't Say",
+     "authors": [
+      "Liz Rosema"
+     ],
+     "kind": "essay"
+    },
+    {
+     "title": "I Said Yes",
+     "authors": [
+      "Anthony Frame"
+     ],
+     "kind": "essay"
+    },
+    {
+     "title": "Knowing Better",
+     "authors": [
+      "Samhita Mukhopadhyay"
+     ],
+     "kind": "essay"
+    },
+    {
+     "title": "Not That Loud: Quiet Encounters with Rape Culture",
+     "authors": [
+      "Miriam Zoila Pérez"
+     ],
+     "kind": "essay"
+    },
+    {
+     "title": "Why I Stopped",
+     "authors": [
+      "Zoë Medeiros"
+     ],
+     "kind": "essay"
+    },
+    {
+     "title": "Picture Perfect",
+     "authors": [
+      "Sharisse Tracey"
+     ],
+     "kind": "essay"
+    },
+    {
+     "title": "To Get Out from Under It",
+     "authors": [
+      "Stacey May Fowles"
+     ],
+     "kind": "essay"
+    },
+    {
+     "title": "Reaping What Rape Culture Sows: Live from the Killing Fields of Growing Up Female in America",
+     "authors": [
+      "Elisabeth Fairfield Stokes"
+     ],
+     "kind": "essay"
+    },
+    {
+     "title": "Invisible Light Waves",
+     "authors": [
+      "Meredith Talusan"
+     ],
+     "kind": "essay"
+    },
+    {
+     "title": "Getting Home",
+     "authors": [
+      "Nicole Boyce"
+     ],
+     "kind": "essay"
+    },
+    {
+     "title": "Why I Didn't Say No",
+     "authors": [
+      "Elissa Bassist"
+     ],
+     "kind": "essay"
+    }
+   ]
+  },
+  {
+   "title_id": "b684b664-e15d-4f5b-8805-d28260d2382b",
+   "title": "Loving Corrections",
+   "stories": [
+    {
+     "title": "Righting Gender: Relinquishing the Patriarchy",
+     "authors": [
+      "adrienne maree brown"
+     ],
+     "kind": "essay"
+    },
+    {
+     "title": "Righting Racism: A Word for White People",
+     "authors": [
+      "adrienne maree brown"
+     ],
+     "kind": "essay"
+    },
+    {
+     "title": "Righting Ego: Organizing Insights Drawn from Mushrooms",
+     "authors": [
+      "adrienne maree brown"
+     ],
+     "kind": "essay"
+    },
+    {
+     "title": "Stewarding the Future",
+     "authors": [
+      "adrienne maree brown"
+     ],
+     "kind": "essay"
+    },
+    {
+     "title": "Building a Compassionate Economics",
+     "authors": [
+      "adrienne maree brown"
+     ],
+     "kind": "essay"
+    },
+    {
+     "title": "Realizing Our Abolitionist Dreams",
+     "authors": [
+      "adrienne maree brown"
+     ],
+     "kind": "essay"
+    },
+    {
+     "title": "How to Be Accountable with Your Words",
+     "authors": [
+      "adrienne maree brown"
+     ],
+     "kind": "essay"
+    },
+    {
+     "title": "Accountability Begins Within",
+     "authors": [
+      "adrienne maree brown"
+     ],
+     "kind": "essay"
+    },
+    {
+     "title": "Returning to the Whole",
+     "authors": [
+      "adrienne maree brown"
+     ],
+     "kind": "essay"
+    },
+    {
+     "title": "Love Looks Like Accountability",
+     "authors": [
+      "adrienne maree brown"
+     ],
+     "kind": "essay"
+    },
+    {
+     "title": "Breaking Is a Part of Healing",
+     "authors": [
+      "adrienne maree brown"
+     ],
+     "kind": "essay"
+    },
+    {
+     "title": "Solstice and Equinox Spells",
+     "authors": [
+      "adrienne maree brown"
+     ],
+     "kind": "essay"
+    },
+    {
+     "title": "Conclusion: From Fragility to Fortitude",
+     "authors": [
+      "adrienne maree brown"
+     ],
+     "kind": "essay"
+    }
+   ]
+  },
+  {
+   "title_id": "a62f3fdd-ce10-4847-9db1-a0dc90ba79de",
+   "title": "Making Love with the Land",
+   "stories": [
+    {
+     "title": "Who Names the Rez Dog Rez?",
+     "authors": [
+      "Joshua Whitehead"
+     ],
+     "kind": "essay"
+    },
+    {
+     "title": "My Body Is a Hinterland",
+     "authors": [
+      "Joshua Whitehead"
+     ],
+     "kind": "essay"
+    },
+    {
+     "title": "On Ekphrasis and Emphases",
+     "authors": [
+      "Joshua Whitehead"
+     ],
+     "kind": "essay"
+    },
+    {
+     "title": "A Geography of Queer Woundings",
+     "authors": [
+      "Joshua Whitehead"
+     ],
+     "kind": "essay"
+    },
+    {
+     "title": "The Year in Video Gaming",
+     "authors": [
+      "Joshua Whitehead"
+     ],
+     "kind": "essay"
+    },
+    {
+     "title": "Writing as a Rupture",
+     "authors": [
+      "Joshua Whitehead"
+     ],
+     "kind": "essay"
+    },
+    {
+     "title": "I Own a Body That Wants to Break",
+     "authors": [
+      "Joshua Whitehead"
+     ],
+     "kind": "essay"
+    },
+    {
+     "title": "My Aunties Are Wolverines",
+     "authors": [
+      "Joshua Whitehead"
+     ],
+     "kind": "essay"
+    },
+    {
+     "title": "Me, the Joshua Tree",
+     "authors": [
+      "Joshua Whitehead"
+     ],
+     "kind": "essay"
+    },
+    {
+     "title": "The Pain Eater",
+     "authors": [
+      "Joshua Whitehead"
+     ],
+     "kind": "essay"
+    }
+   ]
+  },
+  {
+   "title_id": "006c8918-7da7-43c8-80ea-4a2437eb5e3f",
+   "title": "I Hope We Choose Love",
+   "stories": [
+    {
+     "title": "Righteous Callings: Being Good, Leftist Orthodoxy, and the Social Justice Crisis of Faith",
+     "authors": [
+      "Kai Cheng Thom"
+     ],
+     "kind": "essay",
+     "part": "Part 1, Let Us Live"
+    },
+    {
+     "title": "you are allowed to leave",
+     "authors": [
+      "Kai Cheng Thom"
+     ],
+     "kind": "poem",
+     "part": "Part 1, Let Us Live"
+    },
+    {
+     "title": "We Need to Confront a Culture of Enabling in Queer Community",
+     "authors": [
+      "Kai Cheng Thom"
+     ],
+     "kind": "essay",
+     "part": "Part 1, Let Us Live"
+    },
+    {
+     "title": "does pain make you valid",
+     "authors": [
+      "Kai Cheng Thom"
+     ],
+     "kind": "poem",
+     "part": "Part 1, Let Us Live"
+    },
+    {
+     "title": "Genie, You're Free: Robin Williams, Mental Health, and the Stories We Tell about Suicide",
+     "authors": [
+      "Kai Cheng Thom"
+     ],
+     "kind": "essay",
+     "part": "Part 1, Let Us Live"
+    },
+    {
+     "title": "if you should start to think forbidden thoughts",
+     "authors": [
+      "Kai Cheng Thom"
+     ],
+     "kind": "poem",
+     "part": "Part 1, Let Us Live"
+    },
+    {
+     "title": "Stop Letting Trans Girls Kill Ourselves",
+     "authors": [
+      "Kai Cheng Thom"
+     ],
+     "kind": "essay",
+     "part": "Part 1, Let Us Live"
+    },
+    {
+     "title": "dear goddess",
+     "authors": [
+      "Kai Cheng Thom"
+     ],
+     "kind": "poem",
+     "part": "Part 1, Let Us Live"
+    },
+    {
+     "title": "Chronicle of a Rape Foretold: Holding Queer Community to Account",
+     "authors": [
+      "Kai Cheng Thom"
+     ],
+     "kind": "essay",
+     "part": "Part 2, Let Us Love"
+    },
+    {
+     "title": "how many times?",
+     "authors": [
+      "Kai Cheng Thom"
+     ],
+     "kind": "poem",
+     "part": "Part 2, Let Us Love"
+    },
+    {
+     "title": "Complications of Consent",
+     "authors": [
+      "Kai Cheng Thom"
+     ],
+     "kind": "essay",
+     "part": "Part 2, Let Us Love"
+    },
+    {
+     "title": "boundaries i",
+     "authors": [
+      "Kai Cheng Thom"
+     ],
+     "kind": "poem",
+     "part": "Part 2, Let Us Love"
+    },
+    {
+     "title": "Melting the Ice around #MeToo Stories in Queer Community",
+     "authors": [
+      "Kai Cheng Thom"
+     ],
+     "kind": "essay",
+     "part": "Part 2, Let Us Love"
+    },
+    {
+     "title": "boundaries ii",
+     "authors": [
+      "Kai Cheng Thom"
+     ],
+     "kind": "poem",
+     "part": "Part 2, Let Us Love"
+    },
+    {
+     "title": "I Hope We Choose Love: Notes on the Application of Justice",
+     "authors": [
+      "Kai Cheng Thom"
+     ],
+     "kind": "essay",
+     "part": "Part 2, Let Us Love"
+    },
+    {
+     "title": "the witch's manifesto: a freakish ethics for fearsome living in the monstrous world",
+     "authors": [
+      "Kai Cheng Thom"
+     ],
+     "kind": "poem",
+     "part": "Part 2, Let Us Love"
+    },
+    {
+     "title": "A School for Storytellers",
+     "authors": [
+      "Kai Cheng Thom"
+     ],
+     "kind": "essay",
+     "part": "Part 2, Let Us Love"
+    },
+    {
+     "title": "how can i feel homesick?",
+     "authors": [
+      "Kai Cheng Thom"
+     ],
+     "kind": "poem",
+     "part": "Part 2, Let Us Love"
+    },
+    {
+     "title": "How Neoliberalism Is Stealing Trans Liberation",
+     "authors": [
+      "Kai Cheng Thom"
+     ],
+     "kind": "essay",
+     "part": "Part 3, Let Us Believe"
+    },
+    {
+     "title": "siblings",
+     "authors": [
+      "Kai Cheng Thom"
+     ],
+     "kind": "poem",
+     "part": "Part 3, Let Us Believe"
+    },
+    {
+     "title": "The Ties That Bind, the Family You Find, Or: Why I Hate Babies",
+     "authors": [
+      "Kai Cheng Thom"
+     ],
+     "kind": "essay",
+     "part": "Part 3, Let Us Believe"
+    },
+    {
+     "title": "there's another girl out there",
+     "authors": [
+      "Kai Cheng Thom"
+     ],
+     "kind": "poem",
+     "part": "Part 3, Let Us Believe"
+    },
+    {
+     "title": "Rediscovering Identity at My Grandfather's Funeral: An Ethnic Trans Story",
+     "authors": [
+      "Kai Cheng Thom"
+     ],
+     "kind": "essay",
+     "part": "Part 3, Let Us Believe"
+    },
+    {
+     "title": "trauma said",
+     "authors": [
+      "Kai Cheng Thom"
+     ],
+     "kind": "poem",
+     "part": "Part 3, Let Us Believe"
+    },
+    {
+     "title": "The Chinese Transsexual's Guide to Cheongsam",
+     "authors": [
+      "Kai Cheng Thom"
+     ],
+     "kind": "essay",
+     "part": "Part 3, Let Us Believe"
+    },
+    {
+     "title": "growing",
+     "authors": [
+      "Kai Cheng Thom"
+     ],
+     "kind": "poem",
+     "part": "Part 3, Let Us Believe"
+    },
+    {
+     "title": "Where Did She Go? A Trans Girl Ghost Story",
+     "authors": [
+      "Kai Cheng Thom"
+     ],
+     "kind": "essay",
+     "part": "Part 3, Let Us Believe"
+    },
+    {
+     "title": "what does it mean?",
+     "authors": [
+      "Kai Cheng Thom"
+     ],
+     "kind": "poem",
+     "part": "Part 3, Let Us Believe"
+    },
+    {
+     "title": "Dear, Dear Life",
+     "authors": [
+      "Kai Cheng Thom"
+     ],
+     "kind": "essay",
+     "part": "Part 3, Let Us Believe"
+    },
+    {
+     "title": "for girls who are addicted to hurting themselves",
+     "authors": [
+      "Kai Cheng Thom"
+     ],
+     "kind": "poem",
+     "part": "Part 3, Let Us Believe"
+    }
+   ]
+  },
+  {
+   "title_id": "49f971dc-bfdd-4f4b-96b3-77945fa7d073",
+   "title": "Women and Other Monsters",
+   "stories": [
+    {
+     "title": "How to Turn a Man to Stone",
+     "authors": [
+      "Jess Zimmerman"
+     ],
+     "kind": "essay"
+    },
+    {
+     "title": "Voracious",
+     "authors": [
+      "Jess Zimmerman"
+     ],
+     "kind": "essay"
+    },
+    {
+     "title": "Dogs Below the Waist",
+     "authors": [
+      "Jess Zimmerman"
+     ],
+     "kind": "essay"
+    },
+    {
+     "title": "Singing for Bread",
+     "authors": [
+      "Jess Zimmerman"
+     ],
+     "kind": "essay"
+    },
+    {
+     "title": "The Snatchers",
+     "authors": [
+      "Jess Zimmerman"
+     ],
+     "kind": "essay"
+    },
+    {
+     "title": "That's What You Think",
+     "authors": [
+      "Jess Zimmerman"
+     ],
+     "kind": "essay"
+    },
+    {
+     "title": "Social Justice Warriors",
+     "authors": [
+      "Jess Zimmerman"
+     ],
+     "kind": "essay"
+    },
+    {
+     "title": "Deep Houses",
+     "authors": [
+      "Jess Zimmerman"
+     ],
+     "kind": "essay"
+    },
+    {
+     "title": "Shark, Snake, Swarm",
+     "authors": [
+      "Jess Zimmerman"
+     ],
+     "kind": "essay"
+    },
+    {
+     "title": "Come Back Twice as Hard",
+     "authors": [
+      "Jess Zimmerman"
+     ],
+     "kind": "essay"
+    },
+    {
+     "title": "Epilogue: Mother of Monsters",
+     "authors": [
+      "Jess Zimmerman"
+     ],
+     "kind": "essay"
+    }
+   ]
+  },
+  {
+   "title_id": "f1ad51c4-001a-45bb-bf0c-3de199daaaec",
+   "title": "Unravelling Canada",
+   "stories": [
+    {
+     "title": "First Steps",
+     "authors": [
+      "Sylvia Olsen"
+     ],
+     "kind": "essay",
+     "part": "British Columbia"
+    },
+    {
+     "title": "On the Road",
+     "authors": [
+      "Sylvia Olsen"
+     ],
+     "kind": "essay",
+     "part": "British Columbia"
+    },
+    {
+     "title": "What's Real?",
+     "authors": [
+      "Sylvia Olsen"
+     ],
+     "kind": "essay",
+     "part": "British Columbia"
+    },
+    {
+     "title": "Genuine",
+     "authors": [
+      "Sylvia Olsen"
+     ],
+     "kind": "essay",
+     "part": "British Columbia"
+    },
+    {
+     "title": "A Treasure",
+     "authors": [
+      "Sylvia Olsen"
+     ],
+     "kind": "essay",
+     "part": "British Columbia"
+    },
+    {
+     "title": "A Mexican Sweater",
+     "authors": [
+      "Sylvia Olsen"
+     ],
+     "kind": "essay",
+     "part": "British Columbia"
+    },
+    {
+     "title": "For Real",
+     "authors": [
+      "Sylvia Olsen"
+     ],
+     "kind": "essay",
+     "part": "British Columbia"
+    },
+    {
+     "title": "Tex's Sweater",
+     "authors": [
+      "Sylvia Olsen"
+     ],
+     "kind": "essay",
+     "part": "British Columbia"
+    },
+    {
+     "title": "The Road",
+     "authors": [
+      "Sylvia Olsen"
+     ],
+     "kind": "essay",
+     "part": "British Columbia"
+    },
+    {
+     "title": "My Canadian Dress",
+     "authors": [
+      "Sylvia Olsen"
+     ],
+     "kind": "essay",
+     "part": "British Columbia"
+    },
+    {
+     "title": "Borders",
+     "authors": [
+      "Sylvia Olsen"
+     ],
+     "kind": "essay",
+     "part": "British Columbia"
+    },
+    {
+     "title": "The Other Side of the Mountain",
+     "authors": [
+      "Sylvia Olsen"
+     ],
+     "kind": "essay",
+     "part": "Alberta"
+    },
+    {
+     "title": "Athabasca",
+     "authors": [
+      "Sylvia Olsen"
+     ],
+     "kind": "essay",
+     "part": "Alberta"
+    },
+    {
+     "title": "Faux Pas",
+     "authors": [
+      "Sylvia Olsen"
+     ],
+     "kind": "essay",
+     "part": "Alberta"
+    },
+    {
+     "title": "Sheep",
+     "authors": [
+      "Sylvia Olsen"
+     ],
+     "kind": "essay",
+     "part": "Alberta"
+    },
+    {
+     "title": "Knit-ting",
+     "authors": [
+      "Sylvia Olsen"
+     ],
+     "kind": "essay",
+     "part": "Alberta"
+    },
+    {
+     "title": "Artifact",
+     "authors": [
+      "Sylvia Olsen"
+     ],
+     "kind": "essay",
+     "part": "Alberta"
+    },
+    {
+     "title": "Mecca",
+     "authors": [
+      "Sylvia Olsen"
+     ],
+     "kind": "essay",
+     "part": "Alberta"
+    },
+    {
+     "title": "Alberta Knits",
+     "authors": [
+      "Sylvia Olsen"
+     ],
+     "kind": "essay",
+     "part": "Alberta"
+    },
+    {
+     "title": "Long Flat",
+     "authors": [
+      "Sylvia Olsen"
+     ],
+     "kind": "essay",
+     "part": "Alberta"
+    },
+    {
+     "title": "Love Story",
+     "authors": [
+      "Sylvia Olsen"
+     ],
+     "kind": "essay",
+     "part": "Saskatchewan"
+    },
+    {
+     "title": "Time Off",
+     "authors": [
+      "Sylvia Olsen"
+     ],
+     "kind": "essay",
+     "part": "Saskatchewan"
+    },
+    {
+     "title": "Siwash",
+     "authors": [
+      "Sylvia Olsen"
+     ],
+     "kind": "essay",
+     "part": "Saskatchewan"
+    },
+    {
+     "title": "Halfway",
+     "authors": [
+      "Sylvia Olsen"
+     ],
+     "kind": "essay",
+     "part": "Manitoba"
+    },
+    {
+     "title": "What's My Story?",
+     "authors": [
+      "Sylvia Olsen"
+     ],
+     "kind": "essay",
+     "part": "Manitoba"
+    },
+    {
+     "title": "The Museum",
+     "authors": [
+      "Sylvia Olsen"
+     ],
+     "kind": "essay",
+     "part": "Manitoba"
+    },
+    {
+     "title": "Oh Canada",
+     "authors": [
+      "Sylvia Olsen"
+     ],
+     "kind": "essay",
+     "part": "Manitoba"
+    },
+    {
+     "title": "Third Try",
+     "authors": [
+      "Sylvia Olsen"
+     ],
+     "kind": "essay",
+     "part": "Manitoba"
+    },
+    {
+     "title": "Tex's Country",
+     "authors": [
+      "Sylvia Olsen"
+     ],
+     "kind": "essay",
+     "part": "Ontario"
+    },
+    {
+     "title": "Groupies",
+     "authors": [
+      "Sylvia Olsen"
+     ],
+     "kind": "essay",
+     "part": "Ontario"
+    },
+    {
+     "title": "Detour",
+     "authors": [
+      "Sylvia Olsen"
+     ],
+     "kind": "essay",
+     "part": "Ontario"
+    },
+    {
+     "title": "Baby Hats",
+     "authors": [
+      "Sylvia Olsen"
+     ],
+     "kind": "essay",
+     "part": "Ontario"
+    },
+    {
+     "title": "Yarn Stores",
+     "authors": [
+      "Sylvia Olsen"
+     ],
+     "kind": "essay",
+     "part": "Ontario"
+    },
+    {
+     "title": "Knitting Goes Runway",
+     "authors": [
+      "Sylvia Olsen"
+     ],
+     "kind": "essay",
+     "part": "Ontario"
+    },
+    {
+     "title": "The Other Icon",
+     "authors": [
+      "Sylvia Olsen"
+     ],
+     "kind": "essay",
+     "part": "Ontario"
+    },
+    {
+     "title": "Another Oldest Sweater",
+     "authors": [
+      "Sylvia Olsen"
+     ],
+     "kind": "essay",
+     "part": "Ontario"
+    },
+    {
+     "title": "Motel",
+     "authors": [
+      "Sylvia Olsen"
+     ],
+     "kind": "essay",
+     "part": "Quebec"
+    },
+    {
+     "title": "Romance",
+     "authors": [
+      "Sylvia Olsen"
+     ],
+     "kind": "essay",
+     "part": "Quebec"
+    },
+    {
+     "title": "The Kirk Hall",
+     "authors": [
+      "Sylvia Olsen"
+     ],
+     "kind": "essay",
+     "part": "Quebec"
+    },
+    {
+     "title": "What to Knit",
+     "authors": [
+      "Sylvia Olsen"
+     ],
+     "kind": "essay",
+     "part": "Quebec"
+    },
+    {
+     "title": "The Other Ocean",
+     "authors": [
+      "Sylvia Olsen"
+     ],
+     "kind": "essay",
+     "part": "New Brunswick"
+    },
+    {
+     "title": "Language",
+     "authors": [
+      "Sylvia Olsen"
+     ],
+     "kind": "essay",
+     "part": "New Brunswick"
+    },
+    {
+     "title": "South Nova Knitting Tour",
+     "authors": [
+      "Sylvia Olsen"
+     ],
+     "kind": "essay",
+     "part": "Nova Scotia"
+    },
+    {
+     "title": "Black History",
+     "authors": [
+      "Sylvia Olsen"
+     ],
+     "kind": "essay",
+     "part": "Nova Scotia"
+    },
+    {
+     "title": "Canada Knits",
+     "authors": [
+      "Sylvia Olsen"
+     ],
+     "kind": "essay",
+     "part": "Nova Scotia"
+    },
+    {
+     "title": "Red, Blue and Green",
+     "authors": [
+      "Sylvia Olsen"
+     ],
+     "kind": "essay",
+     "part": "Prince Edward Island"
+    },
+    {
+     "title": "Fresh Bread",
+     "authors": [
+      "Sylvia Olsen"
+     ],
+     "kind": "essay",
+     "part": "Prince Edward Island"
+    },
+    {
+     "title": "Sweater Collections",
+     "authors": [
+      "Sylvia Olsen"
+     ],
+     "kind": "essay",
+     "part": "Prince Edward Island"
+    },
+    {
+     "title": "Woolen Mills",
+     "authors": [
+      "Sylvia Olsen"
+     ],
+     "kind": "essay",
+     "part": "Prince Edward Island"
+    },
+    {
+     "title": "Finally, a Ferry",
+     "authors": [
+      "Sylvia Olsen"
+     ],
+     "kind": "essay",
+     "part": "Prince Edward Island"
+    },
+    {
+     "title": "The Rock",
+     "authors": [
+      "Sylvia Olsen"
+     ],
+     "kind": "essay",
+     "part": "Newfoundland"
+    },
+    {
+     "title": "Newfoundland Myths",
+     "authors": [
+      "Sylvia Olsen"
+     ],
+     "kind": "essay",
+     "part": "Newfoundland"
+    },
+    {
+     "title": "NONIA",
+     "authors": [
+      "Sylvia Olsen"
+     ],
+     "kind": "essay",
+     "part": "Newfoundland"
+    },
+    {
+     "title": "Newfoundland Knitters",
+     "authors": [
+      "Sylvia Olsen"
+     ],
+     "kind": "essay",
+     "part": "Newfoundland"
+    },
+    {
+     "title": "Going Home",
+     "authors": [
+      "Sylvia Olsen"
+     ],
+     "kind": "essay",
+     "part": "Newfoundland"
+    },
+    {
+     "title": "Last Thoughts",
+     "authors": [
+      "Sylvia Olsen"
+     ],
+     "kind": "essay",
+     "part": "Newfoundland"
+    }
+   ]
+  },
+  {
+   "title_id": "36e4d3d7-e650-4610-aed0-d5af051ceaae",
+   "title": "The Murderbot Diaries Vol. 1",
+   "stories": [
+    {
+     "title": "All Systems Red",
+     "authors": [
+      "Martha Wells"
+     ],
+     "kind": "novel"
+    },
+    {
+     "title": "Artificial Condition",
+     "authors": [
+      "Martha Wells"
+     ],
+     "kind": "novel"
+    }
+   ]
+  },
+  {
+   "title_id": "548ea6d2-93be-4a31-a196-6fe3e02400b0",
+   "title": "The Murderbot Diaries Vol. 2",
+   "stories": [
+    {
+     "title": "Rogue Protocol",
+     "authors": [
+      "Martha Wells"
+     ],
+     "kind": "novel"
+    },
+    {
+     "title": "Exit Strategy",
+     "authors": [
+      "Martha Wells"
+     ],
+     "kind": "novel"
+    }
+   ]
+  },
+  {
+   "title_id": "879ad001-218f-41cc-b8af-3b7dda012516",
+   "title": "The Murderbot Diaries Vol. 3",
+   "stories": [
+    {
+     "title": "Fugitive Telemetry",
+     "authors": [
+      "Martha Wells"
+     ],
+     "kind": "novel"
+    },
+    {
+     "title": "System Collapse",
+     "authors": [
+      "Martha Wells"
+     ],
+     "kind": "novel"
+    }
+   ]
+  },
+  {
+   "title_id": "9fb49bbe-12e6-4d09-baee-96ad4aa89831",
+   "title": "Monk & Robot",
+   "stories": [
+    {
+     "title": "A Psalm for the Wild-Built",
+     "authors": [
+      "Becky Chambers"
+     ],
+     "kind": "novel"
+    },
+    {
+     "title": "A Prayer for the Crown-Shy",
+     "authors": [
+      "Becky Chambers"
+     ],
+     "kind": "novel"
+    }
+   ]
+  },
+  {
+   "title_id": "f3577133-4bab-4d64-b251-1297f4a72a48",
+   "title": "The Deed of Paksenarrion",
+   "stories": [
+    {
+     "title": "Sheepfarmer's Daughter",
+     "authors": [
+      "Elizabeth Moon"
+     ],
+     "kind": "novel"
+    },
+    {
+     "title": "Divided Allegiance",
+     "authors": [
+      "Elizabeth Moon"
+     ],
+     "kind": "novel"
+    },
+    {
+     "title": "Oath of Gold",
+     "authors": [
+      "Elizabeth Moon"
+     ],
+     "kind": "novel"
+    }
+   ]
+  },
+  {
+   "title_id": "9ce5596d-14f6-463f-86ff-3442ab5af833",
+   "title": "A Kingdom Far and Clear",
+   "stories": [
+    {
+     "title": "Swan Lake",
+     "authors": [
+      "Mark Helprin"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "A City in Winter",
+     "authors": [
+      "Mark Helprin"
+     ],
+     "kind": "story"
+    },
+    {
+     "title": "The Veil of Snows",
+     "authors": [
+      "Mark Helprin"
+     ],
+     "kind": "story"
+    }
+   ]
+  }
+ ],
+ "people_fixes": [
+  {
+   "from": "Roxane Gay (ed.)",
+   "to": "Roxane Gay"
+  }
+ ],
+ "editors": [
+  {
+   "title_id": "81157e93-9288-4bbc-883e-10a367981f6a",
+   "editors": [
+    "Roxane Gay"
+   ]
+  },
+  {
+   "title_id": "618300f8-2bb6-49cf-96b8-a1179025e4f0",
+   "editors": [
+    "Jonathan Strahan"
+   ]
+  },
+  {
+   "title_id": "3b2bc3d7-daa9-435f-ac92-c907c54e5998",
+   "editors": [
+    "Jordan Peele",
+    "John Joseph Adams"
+   ]
+  }
+ ],
+ "subtitles": []
+}

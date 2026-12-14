@@ -4,7 +4,8 @@ Usage: python3 -I scripts/stories/add_stories.py data/stories/<file>.json [--dry
 
 Reads the "books" (stories in order, with authors), "people_fixes" and
 "subtitles" in the file. Everything runs in one transaction. Safe to re-run:
-a book that already has contents is skipped, a name already fixed is left
+a book that already has contents keeps them (only a missing part
+heading, or "other" that should be "novel", is filled in), a name already fixed is left
 alone, and a subtitle is only added where there is none.
 
 Needs SUPABASE_ACCESS_TOKEN (from .env.supabase) in the environment.
@@ -103,8 +104,8 @@ def main():
         select read_status = 'read' into strict v_read from public.titles where id = v_title;
         continue when exists (select 1 from public.pieces where title_id = v_title);
         for s in select value as v, ordinality as pos from jsonb_array_elements(b->'stories') with ordinality loop
-          insert into public.pieces (title_id, position, piece_title, kind, is_read)
-            values (v_title, s.pos, s.v->>'title', coalesce(s.v->>'kind', 'story')::public.piece_kind, v_read)
+          insert into public.pieces (title_id, position, piece_title, kind, part, is_read)
+            values (v_title, s.pos, s.v->>'title', coalesce(s.v->>'kind', 'story')::public.piece_kind, s.v->>'part', v_read)
             returning id into v_piece;
           for a in select value #>> '{{}}' as name, ordinality as pos from jsonb_array_elements(s.v->'authors') with ordinality loop
             insert into public.credits (piece_id, person_id, role, position)
@@ -113,6 +114,15 @@ def main():
         end loop;
       end loop;
     end $do$;
+
+    -- Part headings and "novel" on books added before the app had them.
+    update public.pieces p
+      set part = coalesce(p.part, w.part),
+          kind = case when p.kind = 'other' and w.kind = 'novel' then 'novel' else p.kind end
+      from (select (b->>'title_id')::uuid as title_id, s.pos, s.v->>'title' as title, s.v->>'part' as part, s.v->>'kind' as kind
+              from jsonb_array_elements({js(d["books"])}) b, jsonb_array_elements(b->'stories') with ordinality s(v, pos)) w
+      where p.title_id = w.title_id and p.position = w.pos and p.piece_title = w.title
+        and ((p.part is null and w.part is not null) or (p.kind = 'other' and w.kind = 'novel'));
 
     -- Subtitles from the covers.
     with s as (select (v->>'title_id')::uuid as id, v->>'subtitle' as subtitle from jsonb_array_elements({js(d.get("subtitles", []))}) v),
@@ -125,6 +135,8 @@ def main():
     select t.title, t.subtitle, t.read_status,
       (select count(*) from public.pieces p where p.title_id = t.id) stories,
       (select count(*) from public.pieces p where p.title_id = t.id and p.is_read) ticked,
+      (select count(*) from public.pieces p where p.title_id = t.id and p.kind = 'novel') novels,
+      (select count(distinct p.part) from public.pieces p where p.title_id = t.id) parts,
       (select count(*) from public.pieces p join public.credits c on c.piece_id = p.id where p.title_id = t.id) story_credits,
       (select string_agg(p.name || ' (' || c.role || ')', ', ' order by c.position) from public.credits c join public.people p on p.id = c.person_id where c.title_id = t.id) people
     from public.titles t where t.id in ({", ".join(lit(b["title_id"]) for b in d["books"])}) order by t.title;
@@ -133,7 +145,7 @@ def main():
     want = {b["title"]: len(b["stories"]) for b in d["books"]}
     for r in query(sql):
         ok = "ok" if want.get(r["title"]) == r["stories"] else "CHECK"
-        print(f"[{ok}] {r['title']} | {r['subtitle'] or '-'} | {r['read_status']} | {r['stories']} stories, {r['ticked']} ticked, {r['story_credits']} credits | {r['people']}")
+        print(f"[{ok}] {r['title']} | {r['subtitle'] or '-'} | {r['read_status']} | {r['stories']} pieces ({r['novels']} novels, {r['parts']} parts), {r['ticked']} ticked, {r['story_credits']} credits | {r['people']}")
     print("Dry run. Nothing saved." if dry else "Saved.")
 
 

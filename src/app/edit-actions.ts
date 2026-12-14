@@ -823,8 +823,9 @@ export async function setTitleReview(titleId: string, patch: TitleReviewPatch): 
 // author(s) and an optional short review. The collection's own review is the
 // book's Review section.
 
-const PIECE_KINDS = ["story", "essay", "poem", "other"] as const;
-export type PieceInput = { title: string; kind: (typeof PIECE_KINDS)[number]; authors: string[] };
+// part: the part of the book it sits in, if the contents page has headings.
+const PIECE_KINDS = ["story", "essay", "poem", "novel", "other"] as const;
+export type PieceInput = { title: string; kind: (typeof PIECE_KINDS)[number]; authors: string[]; part?: string | null };
 
 export async function addPieces(titleId: string, pieces: PieceInput[]): Promise<Result> {
   try {
@@ -835,6 +836,7 @@ export async function addPieces(titleId: string, pieces: PieceInput[]): Promise<
           (p) =>
             typeof p.title === "string" && p.title.trim().length > 0 && p.title.length <= 500 &&
             PIECE_KINDS.includes(p.kind) &&
+            (p.part == null || (typeof p.part === "string" && p.part.trim().length > 0 && p.part.length <= 200)) &&
             Array.isArray(p.authors) && p.authors.length <= 10 &&
             p.authors.every((a) => typeof a === "string" && a.trim().length > 0 && a.length <= 200),
         ),
@@ -850,7 +852,7 @@ export async function addPieces(titleId: string, pieces: PieceInput[]): Promise<
     const isRead = title!.read_status === "read";
     const { data: rows, error: insertError } = await supabase
       .from("pieces")
-      .insert(pieces.map((p, i) => ({ title_id: titleId, position: start + i, piece_title: p.title.trim(), kind: p.kind, is_read: isRead })))
+      .insert(pieces.map((p, i) => ({ title_id: titleId, position: start + i, piece_title: p.title.trim(), kind: p.kind, part: p.part?.trim() ?? null, is_read: isRead })))
       .select("id, position");
     if (insertError) throw new Error(insertError.message);
     const credits = [];
