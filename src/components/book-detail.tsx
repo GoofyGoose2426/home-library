@@ -217,7 +217,7 @@ export function BookDetail({ book, readOnly = false, base = "" }: { book: Book; 
 
           {book.description && (
             <div className="mt-4">
-              <p className="whitespace-pre-line leading-relaxed">{book.description}</p>
+              <p className="whitespace-pre-line break-words leading-relaxed">{book.description}</p>
               <Source hidden={readOnly} s={book.sources.description} />
             </div>
           )}
