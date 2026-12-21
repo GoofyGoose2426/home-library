@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { loadLibrary } from "@/lib/library";
 import { createClient } from "@/lib/supabase/server";
+import { loadWishes } from "@/lib/wishlist-load";
 import { Lookup } from "./lookup";
 
 export const metadata = { title: "Do I own it? · Home Library" };
@@ -22,6 +23,6 @@ export default function LookupPage() {
 
 async function LookupData() {
   const supabase = await createClient();
-  const books = await loadLibrary(supabase);
-  return <Lookup books={books} />;
+  const [books, wishes] = await Promise.all([loadLibrary(supabase), loadWishes(supabase)]);
+  return <Lookup books={books} wishes={wishes} />;
 }

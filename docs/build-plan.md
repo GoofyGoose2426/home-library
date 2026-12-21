@@ -8,7 +8,7 @@ A private catalog of every book Alexandra owns in print, ebook and audio. It hel
 
 - **Owned books only.** A copy that's sold, donated, given away or lost moves to the **Gone list** (with the reason and date, and Undo). A title with no owned copies left drops out of the library, lookup and stats. A copy added by mistake is deleted outright. DNF books are removed, not tracked.
 - **Prefill, then edit.** Metadata, classification and representation are pre-filled from public sources. Alexandra can add to, correct or override any field. Each pre-filled field records where it came from.
-- **Owner-only editing.** Only Alexandra can edit. She can turn on one secret view-only link for friends and co-workers: it shows everything except loans, keepsake notes and the Gone list, including future dashboards and stats (`docs/sharing-plan.md`).
+- **Owner-only editing.** Only Alexandra can edit. She can turn on one secret view-only link for friends and co-workers: it shows everything except loans, keepsake notes and the Gone list, including future dashboards and stats (`docs/sharing-plan.md`), and her wishlist on "Buy her a book" (`docs/wishlist-plan.md`).
 - **The catalog is the system of record.** Ratings and reviews are written here. StoryGraph and Goodreads aren't connected.
 
 ## Data model
@@ -180,6 +180,8 @@ Used on a phone in a bookstore, on the couch and at a desk. All adding and editi
   - series status: volumes owned and missing, plus the print format and edition of each, with mismatches flagged and the matching format to buy
 - **Add a book:** type a title or ISBN, or scan/upload a barcode or cover photo. The app pre-fills the record; Alexandra reviews and saves.
 - **Quick edits:** mark read, tick anthology pieces, rate (all four scales), set or clear a loan, add tropes or keepsake notes without leaving the view.
+- **Wishlist** (added 2026-12-21, `docs/wishlist-plan.md`): one list of books she wants, each with the format(s) she'd like (none = any), a specific edition or any, second-hand welcome or not, store links (Kobo, Libro.fm, Indigo, Amazon, Book Outlet, elsewhere), a note and top picks. **I got it!** opens Add a book filled in (a new copy if she owns another format) and takes the wish off. Wishes are not titles and stay out of stats.
+- **Buy her a book** (guest link): search her library and wishlist together (owns it / on her wishlist / both / "doesn't own this and hasn't saved it to her wishlist yet"), then the wishlist with filters and sorting. Read only.
 - **Bulk import:** CSV import for batches of ISBNs and digital library exports (Kobo, Audible, Libro.fm).
 
 ## Stats and reports

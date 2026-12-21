@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useDeferredValue, useMemo, useState } from "react";
 import { BookCover } from "@/components/book-cover";
+import { WishCard } from "@/components/wishlist-view";
 import { useViewMode } from "@/components/view-mode";
 import { copyList } from "@/lib/copy-labels";
 import type { LibraryBook } from "@/lib/library";
@@ -15,16 +16,18 @@ import {
   seriesStatus,
   type SeriesStatus,
 } from "@/lib/lookup";
+import { findWishes, formatsText, ownedBook, type Wish } from "@/lib/wishlist";
 
 // Viewers of the shared link read "Alexandra owns it", not "You own it".
 function useWords() {
   const { readOnly } = useViewMode();
   return readOnly
-    ? { own: "Alexandra owns", library: "Alexandra's library", have: "she has", missing: "she's missing", ownLower: "Alexandra owns", shelf: "her shelf" }
-    : { own: "You own", library: "your library", have: "you have", missing: "you're missing", ownLower: "you own", shelf: "your shelf" };
+    ? { own: "Alexandra owns", library: "Alexandra's library", have: "she has", missing: "she's missing", ownLower: "Alexandra owns", shelf: "her shelf", wishlist: "her wishlist", neither: "Alexandra doesn't own this and hasn't saved it to her wishlist yet." }
+    : { own: "You own", library: "your library", have: "you have", missing: "you're missing", ownLower: "you own", shelf: "your shelf", wishlist: "your wishlist", neither: "It isn't in your library or on your wishlist." };
 }
 
-export function Lookup({ books }: { books: LibraryBook[] }) {
+// wishes: when given, the answer also says whether it's on the wishlist.
+export function Lookup({ books, wishes }: { books: LibraryBook[]; wishes?: Wish[] }) {
   const w = useWords();
   const [query, setQuery] = useState("");
   const q = useDeferredValue(query);
@@ -41,10 +44,14 @@ export function Lookup({ books }: { books: LibraryBook[] }) {
 
   const typed = q.trim().length >= 2;
   const exact = matches.filter((m) => m.score >= 60);
+  const wished = useMemo(() => (wishes && typed ? findWishes(wishes, q) : []), [wishes, q, typed]);
+  const wishedExact = wished.filter((m) => m.score >= 60);
   const verdict = !typed
     ? null
     : exact.length
       ? "own"
+      : wishedExact.length
+        ? "wished"
       : seriesNamed.length
         ? "series"
         : matches.length
@@ -80,6 +87,13 @@ export function Lookup({ books }: { books: LibraryBook[] }) {
       {verdict === "own" && (
         <Verdict tone="own" title={`✓ ${w.own} it`}>
           {exact.length === 1 ? "1 book matches." : `${exact.length} books match.`}
+          {wishedExact.length > 0 &&
+            ` It's also on ${w.wishlist}, in ${wishedExact.map((m) => formatsText(m.wish.formats).toLowerCase()).join("; ")}: see below.`}
+        </Verdict>
+      )}
+      {verdict === "wished" && (
+        <Verdict tone="own" title={`♥ It's on ${w.wishlist}`}>
+          {wishedExact.length === 1 ? "See the format and edition below, and where to find it." : `${wishedExact.length} books match. See the formats and editions below.`}
         </Verdict>
       )}
       {verdict === "series" && (
@@ -94,11 +108,33 @@ export function Lookup({ books }: { books: LibraryBook[] }) {
         </Verdict>
       )}
       {verdict === "none" && (
-        <Verdict tone="none" title={`✗ Not in ${w.library}`}>
-          Nothing {w.ownLower} matches &ldquo;{q.trim()}&rdquo;.
+        <Verdict tone="none" title={wishes ? "Not yet" : `✗ Not in ${w.library}`}>
+          {wishes ? (
+            <>
+              Nothing matches &ldquo;{q.trim()}&rdquo;. {w.neither}
+            </>
+          ) : (
+            <>
+              Nothing {w.ownLower} matches &ldquo;{q.trim()}&rdquo;.
+            </>
+          )}
         </Verdict>
       )}
 
+      {wished.length > 0 && (
+        <section className="mt-4">
+          <h2 className="mb-2 font-serif text-lg font-semibold">On {w.wishlist}</h2>
+          <ul className="space-y-3">
+            {wished.map(({ wish }) => (
+              <li key={wish.id}>
+                <WishCard wish={wish} book={ownedBook(wish, books)} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {matches.length > 0 && wished.length > 0 && <h2 className="mt-6 font-serif text-lg font-semibold">In {w.library}</h2>}
       {matches.length > 0 && (
         <ul className="mt-4 space-y-3">
           {matches.map(({ book }) => (

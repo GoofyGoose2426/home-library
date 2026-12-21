@@ -24,8 +24,8 @@ export function SharedHeader({ code }: { code: string }) {
         <Link href={`/s/${code}/stats`} className="rounded-full border border-accent px-4 py-2 font-medium text-accent">
           Stats
         </Link>
-        <Link href={`/s/${code}/lookup`} className="rounded-full bg-accent px-4 py-2 font-medium text-on-accent">
-          Does she own it?
+        <Link href={`/s/${code}/wishlist`} className="rounded-full bg-accent px-4 py-2 font-medium text-on-accent">
+          Buy her a book
         </Link>
       </nav>
     </header>

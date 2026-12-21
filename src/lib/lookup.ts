@@ -14,7 +14,7 @@ export const PRINT_NAME: Partial<Record<CopyFormat, string>> = {
   print_unknown: "print (type not set)",
 };
 
-function words(text: string) {
+export function words(text: string) {
   return fold(text)
     .replace(/&/g, " and ")
     .replace(/['’]/g, "")

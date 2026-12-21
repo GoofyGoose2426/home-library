@@ -4,6 +4,8 @@ import { namesOf } from "@/lib/book";
 import { copyLabel } from "@/lib/copy-labels";
 import { loadLibrary, type CopyFormat, type CopySource } from "@/lib/library";
 import { createClient } from "@/lib/supabase/server";
+import { ownedBook } from "@/lib/wishlist";
+import { loadWish } from "@/lib/wishlist-load";
 import { AddBook, type OwnedIsbns } from "./add-book";
 
 export const metadata = { title: "Add a book · Home Library" };
@@ -22,7 +24,7 @@ export default function AddPage({ searchParams }: PageProps<"/add">) {
 }
 
 async function AddData({ searchParams }: Pick<PageProps<"/add">, "searchParams">) {
-  const { to } = await searchParams;
+  const { to, wish: wishId } = await searchParams;
   const supabase = await createClient();
   const [books, seriesNames, peopleNames, ownedIsbns] = await Promise.all([
     loadLibrary(supabase, { includeGone: true }),
@@ -30,7 +32,11 @@ async function AddData({ searchParams }: Pick<PageProps<"/add">, "searchParams">
     namesOf(supabase, "people"),
     loadOwnedIsbns(supabase),
   ]);
-  const target = typeof to === "string" ? books.find((b) => b.id === to) : undefined;
+  const wish = typeof wishId === "string" ? await loadWish(supabase, wishId) : null;
+  // "I got it!" for a book she owns in another format adds a copy to it.
+  const wishBook = wish ? ownedBook(wish, books.filter((b) => b.owned)) : null;
+  const target = typeof to === "string" ? books.find((b) => b.id === to) : (wishBook ?? undefined);
+  const coverId = wish?.coverUrl?.match(/\/b\/id\/(\d+)-/)?.[1];
   // Books whose copies are all on the Gone list come along so a re-bought
   // book is recognised; their copy list is empty.
   return (
@@ -40,6 +46,22 @@ async function AddData({ searchParams }: Pick<PageProps<"/add">, "searchParams">
       seriesNames={seriesNames}
       peopleNames={peopleNames}
       ownedIsbns={ownedIsbns}
+      fromWish={
+        wish
+          ? {
+              id: wish.id,
+              result: {
+                key: wish.openlibraryKey ?? "",
+                title: wish.title,
+                subtitle: wish.subtitle ?? undefined,
+                authors: wish.authors,
+                coverId: coverId ? Number(coverId) : undefined,
+                isbn13: wish.isbn13 ?? undefined,
+                format: wish.formats[0],
+              },
+            }
+          : null
+      }
     />
   );
 }

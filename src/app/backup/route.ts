@@ -23,6 +23,7 @@ const TABLES = [
   "field_sources",
   "saved_reports",
   "tag_parents",
+  "wishes",
 ] as const;
 
 type Row = Record<string, unknown>;

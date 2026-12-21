@@ -127,6 +127,9 @@ export function OwnerNav() {
       <Link href="/add" className="rounded-full border border-accent px-3 py-1.5 text-center font-medium text-accent lg:py-2">
         + Add
       </Link>
+      <Link href="/wishlist" className="rounded-full border border-accent px-3 py-1.5 text-center font-medium text-accent lg:py-2">
+        Wishlist
+      </Link>
     </nav>
   );
 }

@@ -2,6 +2,15 @@
 
 What's been built, in plain language. Newest first.
 
+## 2026-12-21 · Wishlist and "Buy her a book"
+
+- **A Wishlist** (the **Wishlist** button next to **+ Add**). Add a book by searching Open Library or typing it in. For each one, say which format(s) you'd like (or any), whether it has to be a specific edition (with a note and ISBN), whether second-hand is welcome, and where to find it: paste links from Kobo, Libro.fm, Indigo, Amazon, Book Outlet or anywhere else, and the app names the store. Add a note for gift-givers and star your **top picks**.
+- **If you already own the book**, the wishlist says which formats you have, so you can want a hardcover of something you own as an ebook.
+- **I got it!** opens Add a book already filled in (as another format of the same book if you own one), then takes it off your wishlist.
+- **Guests** on your view-only link now see **Buy her a book** as the main button. They can type any book and see whether you own it, want it, or both, or that "Alexandra doesn't own this and hasn't saved it to her wishlist yet." Below is your wishlist, which they can filter by format, store, series or standalone, edition, top picks and second-hand, and sort. They can't change anything.
+- **Do I own it?** also tells you when a book is on your wishlist, and backups include the wishlist.
+- One addition to the database: a wishlist table, locked so only you can change it and the guest link can only read it.
+
 ## 2026-12-14 · Clearer contents for omnibus books
 
 - **Novels inside an omnibus say "Novel"** instead of "Other", and you can pick **Novel** when you add contents yourself.
@@ -9,12 +18,14 @@ What's been built, in plain language. Newest first.
 - **"You also own this separately"** links to the other book when you own something inside an omnibus or collection as its own book too, like *First Test* or *Emma*. The app works this out itself.
 - One small addition to the database's structure: a place for the part heading, and the "Novel" type.
 
-## 2026-12-14 · Contents for 49 more books
+## 2026-12-14 · Contents for 51 more books
 
-- **497 stories, essays, poems and novels added to 49 books**, from your Word document: ebook, audiobook and print collections, essay books and omnibuses. Everything in a book you've marked Read starts ticked.
+- **544 stories, essays, poems and novels added to 51 books**, from your Word document: ebook, audiobook and print collections, essay books and omnibuses. Everything in a book you've marked Read starts ticked.
 - **Left out**, as before: introductions, forewords, afterwords, acknowledgments and notes.
 - **Names tidied:** Roxane Gay is no longer in twice. She is now listed as editor of *Not That Bad*, Jonathan Strahan of *Someone in Time*, and Jordan Peele and John Joseph Adams of *Out There Screaming*.
-- **Not added yet:** *Everything I Know About Love* (the list doesn't match the published contents), *Smut* (not in your library) and *Grimms' Fairy Tales* (ignored for now, as you asked).
+- ***Everything I Know About Love*** has the publisher's list of 45 chapters, as you chose.
+- ***Smut*** by Alan Bennett was missing from your library. It's now there as a mass-market paperback, with its two stories.
+- **Left as it is:** *Grimms' Fairy Tales* (ignored for now, as you asked).
 - No change to the app or the database's structure.
 
 ## 2026-12-14 · Security update

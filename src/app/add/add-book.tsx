@@ -10,6 +10,7 @@ import { copyLabel } from "@/lib/copy-labels";
 import type { LibraryBook } from "@/lib/library";
 import { findBooks } from "@/lib/lookup";
 import { estimateWords } from "@/lib/word-estimate";
+import { removeWish } from "@/app/wishlist/actions";
 import { lookupDetails, type LookedField, type LookedSource } from "./actions";
 
 type OwnedBook = Pick<LibraryBook, "id" | "title" | "authors" | "copies" | "series" | "seriesNumber">;
@@ -22,7 +23,7 @@ const SERIES_IN_TITLE = /\s*\([^()]*(?:book|bk\.?|#|vol\.?|volume|no\.?)\s*\d+(?
 // "T. J. Klune" and "TJ Klune" are the same person (matches person_key in the database).
 const personKey = (name: string) => name.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
 
-type Result = {
+export type Result = {
   key: string;
   title: string;
   subtitle?: string;
@@ -32,6 +33,8 @@ type Result = {
   isbn13?: string;
   publisher?: string;
   pages?: number;
+  // The format to start with (from a wish she's marking as got).
+  format?: NewCopy["format"];
 };
 
 const FORMATS: [NewCopy["format"], string][] = [
@@ -71,7 +74,7 @@ export function toIsbn13(raw: string): string | null {
   return null;
 }
 
-async function searchOpenLibrary(query: string): Promise<Result[]> {
+export async function searchOpenLibrary(query: string): Promise<Result[]> {
   const isbn = toIsbn13(query);
   const params = new URLSearchParams({
     q: isbn ? `isbn:${isbn}` : query,
@@ -115,15 +118,20 @@ export function AddBook({
   seriesNames,
   peopleNames,
   ownedIsbns,
+  fromWish = null,
 }: {
   library: OwnedBook[];
   copyOf: Pick<OwnedBook, "id" | "title" | "authors" | "copies"> | null;
   seriesNames: string[];
   peopleNames: string[];
   ownedIsbns: OwnedIsbns;
+  // "I got it!" on the wishlist: start from the wish, and take it off the
+  // wishlist once the book is saved.
+  fromWish?: { id: string; result: Result } | null;
 }) {
   const router = useRouter();
-  const [picked, setPicked] = useState<Result | null>(null);
+  const [picked, setPicked] = useState<Result | null>(copyOf ? null : (fromWish?.result ?? null));
+  const [wishDone, setWishDone] = useState<string | null>(null);
   const [manual, setManual] = useState(false);
   // What she'd typed in the search box, carried into Enter it yourself.
   const [typed, setTyped] = useState("");
@@ -149,6 +157,7 @@ export function AddBook({
           {saved.asCopy ? "Copy added" : "Added to your library"}
         </h1>
         <p className="mt-1 text-muted">{saved.title}</p>
+        {wishDone && <p className="mt-2 text-sm">{wishDone}</p>}
         <div className="mt-6 flex flex-col gap-2">
           <button
             type="button"
@@ -178,7 +187,11 @@ export function AddBook({
     );
   }
 
-  const onSaved = (titleId: string, title: string, asCopy: boolean) => {
+  const onSaved = async (titleId: string, title: string, asCopy: boolean) => {
+    if (fromWish) {
+      const r = await removeWish(fromWish.id);
+      setWishDone(r.ok ? "Taken off your wishlist." : "It's still on your wishlist: remove it there.");
+    }
     setSaved({ titleId, title, asCopy });
     // Reload the library behind the page so the next book's duplicate check sees this one.
     router.refresh();
@@ -195,7 +208,7 @@ export function AddBook({
         </p>
         <BookForm
           key={round}
-          result={{ key: "", title: copyOf.title, authors: copyOf.authors }}
+          result={{ key: "", title: copyOf.title, authors: copyOf.authors, format: fromWish?.result.format, isbn13: fromWish?.result.isbn13 }}
           copyOfId={copyOf.id}
           library={library}
           seriesNames={seriesNames}
@@ -465,7 +478,7 @@ function BookForm({
   const [seriesNumber, setSeriesNumber] = useState("");
   const [bookType, setBookType] = useState<NewBook["bookType"]>("prose");
   const [readStatus, setReadStatus] = useState<NewBook["readStatus"]>("unread");
-  const [format, setFormat] = useState<NewCopy["format"]>("trade_paperback");
+  const [format, setFormat] = useState<NewCopy["format"]>(result.format ?? "trade_paperback");
   const [app, setApp] = useState<NewCopy["source"]>("kobo");
   const [isbn, setIsbn] = useState(result.isbn13 ?? "");
   const [publisher, setPublisher] = useState(result.publisher ?? "");
