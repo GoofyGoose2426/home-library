@@ -25,6 +25,7 @@ export type WishInput = {
   links: { url: string; note: string }[];
   note: string;
   topPick: boolean;
+  readIt: boolean;
 };
 
 type Result = { ok: true; id: string } | { ok: false; error: string };
@@ -84,6 +85,7 @@ function clean(input: WishInput) {
     links,
     note: text(input.note, 1000, "The note"),
     top_pick: !!input.topPick,
+    read_it: !!input.readIt,
   };
 }
 

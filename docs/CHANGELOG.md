@@ -2,6 +2,13 @@
 
 What's been built, in plain language. Newest first.
 
+## 2026-12-23 · Your wishlists are in, and "Read it already"
+
+- **489 books imported** from your Kobo, Amazon, Indigo, Book Outlet and Libro.fm wishlists, as you reviewed them in the spreadsheet: format, edition, notes, series and store links. The 3 you marked No were left out. Books on more than one list are one wish with all their links.
+- **Read it already:** a new tick on each wish (in **Edit**). 184 books came in ticked, from your "Read?" column. Guests see "She's read it and would love her own copy", and both you and guests can filter by it.
+- **Covers and descriptions** come from Open Library, where it has them. They're still being filled in, and only ever fill empty spots, so your edits are never replaced.
+- One small addition to the database: the "read it" tick on wishes.
+
 ## 2026-12-23 · "I'm collecting", gift cards and "shop local"
 
 - **I'm collecting**, at the top of your Wishlist page: add authors or series you're collecting, with the format you want and an edition note ("original covers", "not the re-release"). Tap **Edit** to change or remove one.

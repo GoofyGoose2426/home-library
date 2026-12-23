@@ -182,6 +182,7 @@ Used on a phone in a bookstore, on the couch and at a desk. All adding and editi
 - **Quick edits:** mark read, tick anthology pieces, rate (all four scales), set or clear a loan, add tropes or keepsake notes without leaving the view.
 - **Wishlist** (added 2026-12-21, `docs/wishlist-plan.md`): one list of books she wants, each with the format(s) she'd like (none = any), a specific edition or any, second-hand welcome or not, store links (Kobo, Libro.fm, Indigo, Amazon, Book Outlet, elsewhere), a note and top picks. **I got it!** opens Add a book filled in (a new copy if she owns another format) and takes the wish off. Wishes are not titles and stay out of stats.
 - **Buy her a book** (guest link): search her library and wishlist together (owns it / on her wishlist / both / "doesn't own this and hasn't saved it to her wishlist yet"), then the wishlist with filters and sorting. Read only.
+- **Read it already** (added 2026-12-23): a tick on a wish for a book she's read and wants to own; shown to guests and filterable.
 - **I'm collecting** (added 2026-12-23): authors and series she's collecting, each with format(s), an edition note and a note. Guests' searches mention a match by author (Open Library is asked who wrote an unknown title) or series name. On guest pages, Kobo and Libro.fm links become gift card links (Kobo eGift Card, Libro.fm credits), and a "Please shop local if you can" note sits at the top.
 - **Bulk import:** CSV import for batches of ISBNs and digital library exports (Kobo, Audible, Libro.fm).
 

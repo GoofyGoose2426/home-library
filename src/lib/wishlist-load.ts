@@ -22,6 +22,7 @@ type Row = {
   links: WishLink[];
   note: string | null;
   top_pick: boolean;
+  read_it: boolean;
   created_at: string;
 };
 
@@ -45,6 +46,7 @@ export function toWish(r: Row): Wish {
     links: r.links ?? [],
     note: r.note,
     topPick: r.top_pick,
+    readIt: !!r.read_it,
     addedAt: r.created_at,
   };
 }

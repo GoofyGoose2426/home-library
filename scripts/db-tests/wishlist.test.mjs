@@ -46,7 +46,8 @@ check(await refused(`insert into public.wishes (title, links) values ('x', '[{"s
 check(await refused(`insert into public.wishes (title, links) values ('x', '[{"store":"kobo","url":"https://kobo.com","extra":"y"}]')`), "a link holds nothing else");
 check(await refused(`insert into public.wishes (title, cover_url) values ('x', 'https://evil.example/x.jpg')`), "covers only come from Open Library");
 check(await refused(`insert into public.wishes (title) values ('  ')`), "a wish needs a title");
-await q(`update public.wishes set top_pick = true, note = 'Signed if you can' where id = $1`, [w1]);
+await q(`update public.wishes set top_pick = true, note = 'Signed if you can', read_it = true where id = $1`, [w1]);
+check((await q(`select count(*)::int n from public.wishes where read_it`))[0].n === 1, "a wish can be marked read");
 
 await as("anon");
 check((await q(`select count(*)::int n from public.wishes`))[0].n === 0, "logged-out visitor sees no wishes");
@@ -76,9 +77,10 @@ const hash = "a".repeat(64);
 await as("authenticated", A);
 await q(`insert into public.share_links (token_hash) values ($1)`, [hash]);
 await as("anon", null, { "x-share-key": hash });
-const seen = await q(`select title, note, top_pick, links from public.wishes order by title`);
-check(seen.length === 2 && seen[1].note === "Signed if you can" && seen[1].top_pick && seen[1].links[0].store === "indigo", "link shows the whole wishlist, notes and links");
+const seen = await q(`select title, note, top_pick, links, read_it from public.wishes order by title`);
+check(seen.length === 2 && seen[1].note === "Signed if you can" && seen[1].top_pick && seen[1].links[0].store === "indigo" && seen[1].read_it, "link shows the whole wishlist, notes, links and read marks");
 check(await refused(`update public.wishes set title = 'x'`), "link can't change a wish");
+check(await refused(`update public.wishes set read_it = false`), "link can't change a read mark");
 check(await refused(`delete from public.wishes`), "link can't remove a wish");
 check(await refused(`insert into public.wishes (owner_id, title) values ('${A}', 'x')`), "link can't add a wish");
 check((await q(`select count(*)::int n from public.titles`))[0].n === 0, "wishes aren't books in her library");

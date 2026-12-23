@@ -78,6 +78,7 @@ export function WishlistView({ wishes, books }: { wishes: Wish[]; books: Library
         </select>
         <Toggle on={f.topPick} onClick={() => set("topPick", !f.topPick)}>★ Top picks</Toggle>
         <Toggle on={f.secondhand} onClick={() => set("secondhand", !f.secondhand)}>Second-hand OK</Toggle>
+        <Toggle on={f.readIt} onClick={() => set("readIt", !f.readIt)}>{readOnly ? "She's read it" : "Read it already"}</Toggle>
       </div>
       <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
         <p className="text-sm text-muted" role="status">
@@ -177,7 +178,16 @@ export function WishCard({ wish: w, book }: { wish: Wish; book: LibraryBook | nu
               </>
             )}
           </p>
-          {w.secondhandOk && <p className="mt-1 inline-block rounded-full bg-accent-soft px-2 py-0.5 text-xs font-medium">Second-hand welcome</p>}
+          {(w.secondhandOk || w.readIt) && (
+            <p className="mt-1 flex flex-wrap gap-1">
+              {w.readIt && (
+                <span className="rounded-full bg-accent-soft px-2 py-0.5 text-xs font-medium">
+                  {readOnly ? "She's read it and would love her own copy" : "Read it already"}
+                </span>
+              )}
+              {w.secondhandOk && <span className="rounded-full bg-accent-soft px-2 py-0.5 text-xs font-medium">Second-hand welcome</span>}
+            </p>
+          )}
         </div>
       </div>
 

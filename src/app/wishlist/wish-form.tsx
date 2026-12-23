@@ -36,6 +36,7 @@ function fromWish(w: Wish | null): WishInput {
     links: w?.links.map((l) => ({ url: l.url, note: l.note ?? "" })) ?? [],
     note: w?.note ?? "",
     topPick: w?.topPick ?? false,
+    readIt: w?.readIt ?? false,
   };
 }
 
@@ -246,6 +247,10 @@ export function WishForm({ wish, books }: { wish: Wish | null; books: LibraryBoo
         <label className="flex items-center gap-2 text-sm">
           <input type="checkbox" checked={v.topPick} onChange={(e) => set("topPick", e.target.checked)} className="size-5 accent-[var(--accent)]" />
           ★ Top pick (shows first)
+        </label>
+        <label className="flex items-center gap-2 text-sm">
+          <input type="checkbox" checked={v.readIt} onChange={(e) => set("readIt", e.target.checked)} className="size-5 accent-[var(--accent)]" />
+          I&apos;ve read it already (guests see &ldquo;She&apos;s read it and would love her own copy&rdquo;)
         </label>
       </fieldset>
 

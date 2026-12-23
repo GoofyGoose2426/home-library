@@ -29,6 +29,8 @@ export type Wish = {
   links: WishLink[];
   note: string | null;
   topPick: boolean;
+  // She has read it already and wants her own copy.
+  readIt: boolean;
   addedAt: string;
 };
 
@@ -93,9 +95,10 @@ export type WishFilters = {
   edition: "" | "exact" | "any";
   topPick: boolean;
   secondhand: boolean;
+  readIt: boolean;
   sort: WishSort;
 };
-export const NO_FILTERS: WishFilters = { format: "", store: "", series: "", edition: "", topPick: false, secondhand: false, sort: "top" };
+export const NO_FILTERS: WishFilters = { format: "", store: "", series: "", edition: "", topPick: false, secondhand: false, readIt: false, sort: "top" };
 
 export function filterWishes(wishes: Wish[], f: WishFilters): Wish[] {
   const kept = wishes.filter(
@@ -105,7 +108,8 @@ export function filterWishes(wishes: Wish[], f: WishFilters): Wish[] {
       (!f.series || (f.series === "yes") === !!w.series) &&
       (!f.edition || (f.edition === "exact") === w.exactEdition) &&
       (!f.topPick || w.topPick) &&
-      (!f.secondhand || w.secondhandOk),
+      (!f.secondhand || w.secondhandOk) &&
+      (!f.readIt || w.readIt),
   );
   const byTitle = (a: Wish, b: Wish) => alphaCompare(a.title, b.title);
   const byAuthor = (a: Wish, b: Wish) =>
