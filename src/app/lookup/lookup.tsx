@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useDeferredValue, useMemo, useState } from "react";
+import { useDeferredValue, useEffect, useMemo, useState } from "react";
 import { BookCover } from "@/components/book-cover";
+import { GoalCard } from "@/components/collecting-view";
 import { WishCard } from "@/components/wishlist-view";
 import { useViewMode } from "@/components/view-mode";
 import { copyList } from "@/lib/copy-labels";
@@ -13,21 +14,23 @@ import {
   findSeries,
   formatSummary,
   ranges,
+  words,
   seriesStatus,
   type SeriesStatus,
 } from "@/lib/lookup";
-import { findWishes, formatsText, ownedBook, type Wish } from "@/lib/wishlist";
+import { collectingFor, collectingTitle, findCollecting, findWishes, formatsText, ownedBook, type Collecting, type Wish } from "@/lib/wishlist";
 
 // Viewers of the shared link read "Alexandra owns it", not "You own it".
 function useWords() {
   const { readOnly } = useViewMode();
   return readOnly
-    ? { own: "Alexandra owns", library: "Alexandra's library", have: "she has", missing: "she's missing", ownLower: "Alexandra owns", shelf: "her shelf", wishlist: "her wishlist", neither: "Alexandra doesn't own this and hasn't saved it to her wishlist yet." }
-    : { own: "You own", library: "your library", have: "you have", missing: "you're missing", ownLower: "you own", shelf: "your shelf", wishlist: "your wishlist", neither: "It isn't in your library or on your wishlist." };
+    ? { own: "Alexandra owns", library: "Alexandra's library", have: "she has", missing: "she's missing", ownLower: "Alexandra owns", shelf: "her shelf", wishlist: "her wishlist", collecting: "She's collecting", neither: "Alexandra doesn't own this and hasn't saved it to her wishlist yet." }
+    : { own: "You own", library: "your library", have: "you have", missing: "you're missing", ownLower: "you own", shelf: "your shelf", wishlist: "your wishlist", collecting: "You're collecting", neither: "It isn't in your library or on your wishlist." };
 }
 
 // wishes: when given, the answer also says whether it's on the wishlist.
-export function Lookup({ books, wishes }: { books: LibraryBook[]; wishes?: Wish[] }) {
+// collecting: authors and series she's collecting, for books on neither.
+export function Lookup({ books, wishes, collecting = [] }: { books: LibraryBook[]; wishes?: Wish[]; collecting?: Collecting[] }) {
   const w = useWords();
   const [query, setQuery] = useState("");
   const q = useDeferredValue(query);
@@ -46,6 +49,42 @@ export function Lookup({ books, wishes }: { books: LibraryBook[]; wishes?: Wish[
   const exact = matches.filter((m) => m.score >= 60);
   const wished = useMemo(() => (wishes && typed ? findWishes(wishes, q) : []), [wishes, q, typed]);
   const wishedExact = wished.filter((m) => m.score >= 60);
+  // A title that's on neither list: ask Open Library who wrote it, to check
+  // the authors she's collecting. Only the typed words are sent.
+  const [online, setOnline] = useState<{ q: string; authors: string[] }>({ q: "", authors: [] });
+  const known = matches.length > 0 || wished.length > 0;
+  const askOnline = collecting.some((g) => g.kind === "author") && q.trim().length >= 3 && !known && !findCollecting(collecting, q).length;
+  useEffect(() => {
+    if (!askOnline) return;
+    const ask = new AbortController();
+    const wait = setTimeout(async () => {
+      try {
+        const params = new URLSearchParams({ title: q.trim(), fields: "title,author_name", limit: "5" });
+        const res = await fetch(`https://openlibrary.org/search.json?${params}`, { signal: ask.signal });
+        if (!res.ok) return;
+        const docs: { title: string; author_name?: string[] }[] = (await res.json()).docs ?? [];
+        const typedTitle = words(q).join(" ");
+        const authors = docs.filter((d) => words(d.title).join(" ").startsWith(typedTitle)).flatMap((d) => d.author_name ?? []);
+        setOnline({ q, authors });
+      } catch {
+        // Offline or blocked: the answer just doesn't mention collecting.
+      }
+    }, 500);
+    return () => {
+      clearTimeout(wait);
+      ask.abort();
+    };
+  }, [askOnline, q]);
+  const goals = useMemo(() => {
+    if (!typed || !collecting.length) return [];
+    const found = [
+      ...findCollecting(collecting, q),
+      ...(askOnline && online.q === q ? collectingFor(collecting, { authors: online.authors }).filter((g) => g.kind === "author") : []),
+      ...matches.slice(0, 5).flatMap((m) => collectingFor(collecting, m.book)),
+      ...wished.slice(0, 5).flatMap((m) => collectingFor(collecting, m.wish)),
+    ];
+    return [...new Map(found.map((g) => [g.id, g])).values()];
+  }, [collecting, q, typed, matches, wished, askOnline, online]);
   const verdict = !typed
     ? null
     : exact.length
@@ -54,6 +93,8 @@ export function Lookup({ books, wishes }: { books: LibraryBook[]; wishes?: Wish[
         ? "wished"
       : seriesNamed.length
         ? "series"
+        : goals.length
+          ? "collecting"
         : matches.length
           ? "maybe"
           : "none";
@@ -102,6 +143,30 @@ export function Lookup({ books, wishes }: { books: LibraryBook[]; wishes?: Wish[
         </Verdict>
       )}
       {verdict === "series" && seriesCards}
+      {verdict === "collecting" && (
+        <Verdict tone="own" title={`♥ ${w.collecting} ${goals.length === 1 ? collectingTitle(goals[0]).replace(/^E/, "e").replace(/^The /, "the ") : "these"}`}>
+          {wishes ? "It isn't on the wishlist by name, but " : ""}
+          {goals.length > 1
+            ? "any book by these authors or in these series is welcome"
+            : goals[0].kind === "author"
+              ? `any book by ${goals[0].name} is welcome`
+              : "any book in this series is welcome"}
+          , in the format shown below.
+          {matches.length > 0 ? " Check the list of books below first." : ""}
+        </Verdict>
+      )}
+      {goals.length > 0 && (
+        <section className="mt-4">
+          <h2 className="mb-2 font-serif text-lg font-semibold">{w.collecting}</h2>
+          <ul className="space-y-2">
+            {goals.map((g) => (
+              <li key={g.id}>
+                <GoalCard goal={g} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       {verdict === "maybe" && (
         <Verdict tone="maybe" title="Not by that title">
           No title matches exactly, but these books share an author or series.

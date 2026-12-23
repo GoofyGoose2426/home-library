@@ -1,6 +1,6 @@
 # Wishlist plan
 
-Approved by Alexandra · 2026-12-21, with her answers below. **Live 2026-12-21.** Next: step 4, importing her current wishlists from screenshots.
+Approved by Alexandra · 2026-12-21, with her answers below. **Live 2026-12-21.** Additions approved 2026-12-23 (below). Next: step 4, importing her current wishlists (round 2 review spreadsheet).
 
 You want your wishlists in the app, so that anyone with your guest link can see **what you have and what you want**, and buy you a book you don't already own.
 
@@ -57,3 +57,9 @@ $0. It uses the same free Vercel and Supabase plans, and the free Open Library a
 1. Wishlists are on Kobo, Libro.fm, Indigo, Amazon and Book Outlet. Second-hand is welcome, especially in the right edition.
 2. One wishlist that guests see in full and can filter and sort.
 3. Some books are collected in a set format or a specific print edition; for others the format doesn't matter.
+
+## Additions (approved 2026-12-23)
+
+1. **I'm collecting:** authors and series she's collecting (Karen Rose on ebook, Kate Daniels in mass-market with the original covers, Hidden Legacy in the original release, everything by Freya Marske in paperback...), each with format(s), an edition note and a note. A guest who searches for a book that isn't on the wishlist but is by one of those authors, or in one of those series, is told so. For a title that isn't in her library or wishlist, the guest's browser asks Open Library who wrote it (only the typed words are sent). One new table, `collecting`, with the same rules as `wishes`: only she changes it, the guest link only reads it.
+2. **Gift cards for digital:** on guest pages, Kobo links become a Kobo gift card link (https://www.kobo.com/ca/en/p/giftcards) and Libro.fm links become Libro.fm credits (https://libro.fm/gift). Her own view keeps the book links.
+3. **Shop local:** a note at the top of "Buy her a book" asks guests to buy from a local independent bookstore if they can, and use the store links for prices and details.

@@ -134,3 +134,53 @@ export async function setTopPick(id: string, on: boolean): Promise<Result> {
     return { ok: false, error: e instanceof Error ? e.message : "Couldn't change that." };
   }
 }
+
+export type CollectingInput = {
+  kind: string;
+  name: string;
+  author: string;
+  formats: string[];
+  editionNote: string;
+  note: string;
+};
+
+export async function saveCollecting(id: string | null, input: CollectingInput): Promise<Result> {
+  try {
+    check(id === null || UUID.test(id), "That wasn't found.");
+    check(input && typeof input === "object" && (input.kind === "author" || input.kind === "series"), "Pick an author or a series.");
+    const name = text(input.name, 200, "The name");
+    check(name, input.kind === "author" ? "Type the author's name." : "Type the series name.");
+    check(Array.isArray(input.formats) && input.formats.every((f) => FORMATS.includes(f)), "Pick formats from the list.");
+    const row = {
+      kind: input.kind,
+      name,
+      author: input.kind === "series" ? text(input.author, 200, "The author") : null,
+      formats: [...new Set(input.formats)],
+      edition_note: text(input.editionNote, 500, "The edition note"),
+      note: text(input.note, 1000, "The note"),
+    };
+    const { supabase } = await ownerClient();
+    const { data, error } = id
+      ? await supabase.from("collecting").update(row).eq("id", id).select("id").maybeSingle()
+      : await supabase.from("collecting").insert(row).select("id").single();
+    if (error) throw new Error(error.message);
+    check(data, "That wasn't found.");
+    refresh();
+    return { ok: true, id: data.id };
+  } catch (e) {
+    return { ok: false, error: e instanceof Error ? e.message : "Couldn't save that." };
+  }
+}
+
+export async function removeCollecting(id: string): Promise<Result> {
+  try {
+    check(UUID.test(id), "That wasn't found.");
+    const { supabase } = await ownerClient();
+    const { error } = await supabase.from("collecting").delete().eq("id", id);
+    if (error) throw new Error(error.message);
+    refresh();
+    return { ok: true, id };
+  } catch (e) {
+    return { ok: false, error: e instanceof Error ? e.message : "Couldn't remove that." };
+  }
+}

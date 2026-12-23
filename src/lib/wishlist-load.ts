@@ -1,7 +1,7 @@
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { CopyFormat } from "./library";
-import type { Wish, WishLink } from "./wishlist";
+import type { Collecting, Wish, WishLink } from "./wishlist";
 
 type Row = {
   id: string;
@@ -61,4 +61,29 @@ export async function loadWish(supabase: SupabaseClient, id: string): Promise<Wi
   const { data, error } = await supabase.from("wishes").select("*").eq("id", id).maybeSingle();
   if (error) throw new Error(error.message);
   return data ? toWish(data as Row) : null;
+}
+
+type CollectingRow = {
+  id: string;
+  kind: "author" | "series";
+  name: string;
+  author: string | null;
+  formats: CopyFormat[];
+  edition_note: string | null;
+  note: string | null;
+};
+
+// Authors and series she's collecting. RLS as for the wishlist.
+export async function loadCollecting(supabase: SupabaseClient): Promise<Collecting[]> {
+  const { data, error } = await supabase.from("collecting").select("id, kind, name, author, formats, edition_note, note").range(0, 999);
+  if (error) throw new Error(error.message);
+  return (data as CollectingRow[]).map((r) => ({
+    id: r.id,
+    kind: r.kind,
+    name: r.name,
+    author: r.author,
+    formats: r.formats ?? [],
+    editionNote: r.edition_note,
+    note: r.note,
+  }));
 }

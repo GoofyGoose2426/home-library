@@ -24,6 +24,7 @@ const TABLES = [
   "saved_reports",
   "tag_parents",
   "wishes",
+  "collecting",
 ] as const;
 
 type Row = Record<string, unknown>;

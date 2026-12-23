@@ -8,6 +8,7 @@ import { useViewMode } from "@/components/view-mode";
 import { copyList } from "@/lib/copy-labels";
 import type { LibraryBook } from "@/lib/library";
 import {
+  GIFT_CARDS,
   NO_FILTERS,
   STORES,
   STORE_NAME,
@@ -128,6 +129,17 @@ function Toggle({ on, onClick, children }: { on: boolean; onClick: () => void; c
 export function WishCard({ wish: w, book }: { wish: Wish; book: LibraryBook | null }) {
   const { readOnly, base } = useViewMode();
   const has = ownedWanted(w, book);
+  // Guests get a gift card for ebook and audiobook stores, not the book's page.
+  const links = [
+    ...new Map(
+      w.links.map((l) => {
+        const gift = readOnly ? GIFT_CARDS[l.store] : undefined;
+        return gift
+          ? [gift.url, { url: gift.url, label: gift.label, note: undefined }]
+          : [l.url, { url: l.url, label: STORE_NAME[l.store], note: l.note }];
+      }),
+    ).values(),
+  ];
   return (
     <article className="rounded-2xl border border-border bg-surface p-3">
       <div className="flex gap-3">
@@ -171,17 +183,17 @@ export function WishCard({ wish: w, book }: { wish: Wish; book: LibraryBook | nu
 
       {w.note && <p className="mt-2 whitespace-pre-line rounded-xl bg-background px-3 py-2 text-sm">{w.note}</p>}
 
-      {w.links.length > 0 && (
+      {links.length > 0 && (
         <ul className="mt-2 flex flex-wrap gap-2">
-          {w.links.map((l, i) => (
-            <li key={i}>
+          {links.map((l) => (
+            <li key={l.url}>
               <a
                 href={l.url}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex min-h-9 items-center rounded-full border border-accent px-3 text-sm text-accent"
               >
-                {STORE_NAME[l.store]} ↗
+                {l.label} ↗
               </a>
               {l.note && <span className="ml-1 text-xs text-muted">{l.note}</span>}
             </li>

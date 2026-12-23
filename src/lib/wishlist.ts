@@ -166,3 +166,59 @@ export function findWishes(wishes: Wish[], query: string): { wish: Wish; score: 
     })
     .sort((a, b) => b.score - a.score || alphaCompare(a.wish.title, b.wish.title));
 }
+
+// "I'm collecting": authors and series she wants more of, so a guest can buy
+// a book that isn't on the wishlist yet.
+export type Collecting = {
+  id: string;
+  kind: "author" | "series";
+  name: string;
+  author: string | null;
+  formats: CopyFormat[];
+  editionNote: string | null;
+  note: string | null;
+};
+
+const same = (a: string, b: string) => {
+  const x = words(a).filter((w) => w !== "series").join(" ");
+  return !!x && x === words(b).filter((w) => w !== "series").join(" ");
+};
+
+export function sortCollecting(goals: Collecting[]) {
+  return [...goals].sort(
+    (a, b) =>
+      alphaCompare(authorSortKey(a.kind === "author" ? a.name : (a.author ?? a.name)), authorSortKey(b.kind === "author" ? b.name : (b.author ?? b.name))) ||
+      Number(a.kind === "series") - Number(b.kind === "series") ||
+      alphaCompare(a.name, b.name),
+  );
+}
+
+// Goals that cover a book: by one of its authors, or in its series.
+export function collectingFor(goals: Collecting[], book: { authors: string[]; series?: string | null }) {
+  return goals.filter((g) =>
+    g.kind === "author" ? book.authors.some((a) => same(a, g.name)) : !!book.series && same(book.series, g.name),
+  );
+}
+
+// Goals matching what someone typed: every word must start a word in the
+// name (or the series' author).
+export function findCollecting(goals: Collecting[], query: string) {
+  const q = words(query);
+  if (!q.length) return [];
+  return goals.filter((g) => {
+    const all = [...words(g.name), ...(g.author ? words(g.author) : [])];
+    return q.every((w) => all.some((x) => x.startsWith(w)));
+  });
+}
+
+// "Everything by Freya Marske" / "The Kate Daniels series by Ilona Andrews".
+export function collectingTitle(g: Collecting) {
+  return g.kind === "author" ? `Everything by ${g.name}` : `The ${g.name.replace(/\s+series$/i, "")} series${g.author ? ` by ${g.author}` : ""}`;
+}
+
+// Ebooks and audiobooks can't be wrapped up, so guests are sent to a gift card
+// instead of the book's page (her own view keeps the real link).
+export const GIFT_CARDS: Partial<Record<WishStore, { label: string; url: string }>> = {
+  kobo: { label: "Kobo gift card", url: "https://www.kobo.com/ca/en/p/giftcards" },
+  librofm: { label: "Libro.fm credits", url: "https://libro.fm/gift" },
+};

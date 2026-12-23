@@ -1,9 +1,10 @@
 import { Suspense } from "react";
 import Link from "next/link";
+import { CollectingView } from "@/components/collecting-view";
 import { WishlistView } from "@/components/wishlist-view";
 import { loadLibrary } from "@/lib/library";
 import { createClient } from "@/lib/supabase/server";
-import { loadWishes } from "@/lib/wishlist-load";
+import { loadCollecting, loadWishes } from "@/lib/wishlist-load";
 
 export const metadata = { title: "Wishlist · Home Library" };
 
@@ -31,6 +32,20 @@ export default function WishlistPage() {
 
 async function WishlistData() {
   const supabase = await createClient();
-  const [wishes, books] = await Promise.all([loadWishes(supabase), loadLibrary(supabase)]);
-  return <WishlistView wishes={wishes} books={books} />;
+  const [wishes, books, goals] = await Promise.all([loadWishes(supabase), loadLibrary(supabase), loadCollecting(supabase)]);
+  return (
+    <>
+      <section aria-labelledby="collecting" className="mt-6">
+        <h2 id="collecting" className="font-serif text-xl font-semibold">
+          I&apos;m collecting
+        </h2>
+        <p className="mt-1 text-sm text-muted">
+          Authors and series you want more of. Guests who search for a book by one of them are told, even if it isn&apos;t on your list.
+        </p>
+        <CollectingView goals={goals} />
+      </section>
+      <h2 className="mt-10 font-serif text-xl font-semibold">Books</h2>
+      <WishlistView wishes={wishes} books={books} />
+    </>
+  );
 }

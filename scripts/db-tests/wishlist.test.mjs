@@ -57,6 +57,21 @@ check((await q(`select count(*)::int n from public.wishes`))[0].n === 0, "anothe
 check(await refused(`update public.wishes set title = 'x'`), "another account can't change her wishes");
 check(await refused(`insert into public.wishes (owner_id, title) values ('${A}', 'x')`), "another account can't add to her wishlist");
 
+// "I'm collecting": same rules as the wishlist.
+await as("authenticated", A);
+await q(`insert into public.collecting (kind, name, formats, edition_note) values ('author', 'Freya Marske', '{trade_paperback,mass_market}', null),
+  ('series', 'Kate Daniels', '{mass_market}', 'original covers')`);
+await q(`update public.collecting set author = 'Ilona Andrews' where name = 'Kate Daniels'`);
+check((await q(`select count(*)::int n from public.collecting`))[0].n === 2, "Alexandra sees her collecting list");
+check(await refused(`insert into public.collecting (kind, name) values ('publisher', 'Tor')`), "collecting is an author or a series");
+check(await refused(`insert into public.collecting (kind, name) values ('author', ' ')`), "collecting needs a name");
+await as("anon");
+check((await q(`select count(*)::int n from public.collecting`))[0].n === 0, "logged-out visitor sees no collecting list");
+check(await refused(`insert into public.collecting (owner_id, kind, name) values ('${A}', 'author', 'x')`), "logged-out visitor can't add to it");
+await as("authenticated", B);
+check((await q(`select count(*)::int n from public.collecting`))[0].n === 0, "another account sees none of her collecting list");
+check(await refused(`update public.collecting set name = 'x'`), "another account can't change it");
+
 const hash = "a".repeat(64);
 await as("authenticated", A);
 await q(`insert into public.share_links (token_hash) values ($1)`, [hash]);
@@ -67,12 +82,18 @@ check(await refused(`update public.wishes set title = 'x'`), "link can't change 
 check(await refused(`delete from public.wishes`), "link can't remove a wish");
 check(await refused(`insert into public.wishes (owner_id, title) values ('${A}', 'x')`), "link can't add a wish");
 check((await q(`select count(*)::int n from public.titles`))[0].n === 0, "wishes aren't books in her library");
+const col = await q(`select name, author, edition_note from public.collecting order by name`);
+check(col.length === 2 && col[1].author === "Ilona Andrews" && col[1].edition_note === "original covers", "link shows the collecting list");
+check(await refused(`update public.collecting set name = 'x'`), "link can't change the collecting list");
+check(await refused(`delete from public.collecting`), "link can't remove from the collecting list");
+check(await refused(`insert into public.collecting (owner_id, kind, name) values ('${A}', 'author', 'x')`), "link can't add to the collecting list");
 await as("anon", null, { "x-share-key": "b".repeat(64) });
 check((await q(`select count(*)::int n from public.wishes`))[0].n === 0, "a wrong key sees no wishes");
 await as("authenticated", A);
 await q(`update public.share_links set turned_off_at = now()`);
 await as("anon", null, { "x-share-key": hash });
 check((await q(`select count(*)::int n from public.wishes`))[0].n === 0, "a turned-off link sees no wishes");
+check((await q(`select count(*)::int n from public.collecting`))[0].n === 0, "a turned-off link sees no collecting list");
 
 await as("authenticated", A);
 await q(`delete from public.wishes where id = $1`, [w1]);

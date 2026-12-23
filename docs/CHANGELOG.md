@@ -2,6 +2,15 @@
 
 What's been built, in plain language. Newest first.
 
+## 2026-12-23 · "I'm collecting", gift cards and "shop local"
+
+- **I'm collecting**, at the top of your Wishlist page: add authors or series you're collecting, with the format you want and an edition note ("original covers", "not the re-release"). Tap **Edit** to change or remove one.
+- **Guests are told about it.** If a guest searches for a book that isn't in your library or on your wishlist, but is by an author you're collecting, they see "She's collecting everything by Freya Marske", with the format you want. For a title the app doesn't know, it asks Open Library who wrote it (only the typed words are sent). Series match by name. **Buy her a book** also lists everything you're collecting.
+- **Gift cards for ebooks and audiobooks.** On the guest pages, Kobo and Libro.fm links become **Kobo gift card** and **Libro.fm credits**. Your own view keeps the real book links.
+- **"Please shop local if you can"**, a note at the top of **Buy her a book**: the store links are there for prices and book details, and Libro.fm credits support a local bookstore.
+- Backups include the collecting list.
+- One addition to the database: a collecting table, locked so only you can change it and the guest link can only read it.
+
 ## 2026-12-21 · Wishlist and "Buy her a book"
 
 - **A Wishlist** (the **Wishlist** button next to **+ Add**). Add a book by searching Open Library or typing it in. For each one, say which format(s) you'd like (or any), whether it has to be a specific edition (with a note and ISBN), whether second-hand is welcome, and where to find it: paste links from Kobo, Libro.fm, Indigo, Amazon, Book Outlet or anywhere else, and the app names the store. Add a note for gift-givers and star your **top picks**.
