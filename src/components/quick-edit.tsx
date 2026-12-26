@@ -2,8 +2,9 @@
 
 /* eslint-disable @next/next/no-img-element -- hotlinked covers, see book-cover.tsx */
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ConfirmCover, CoverPicker } from "@/components/cover-picker";
+import { FinishOffer } from "@/components/finish-offer";
 import type { CopyFormat, CopySource } from "@/lib/library";
 import { AUDIO, RECOMMEND, STARS, WRITING, find, starText, type Recommendation } from "@/lib/ratings";
 import {
@@ -76,6 +77,20 @@ export function QuickEdit({
   const [book, setBook] = useState(initial);
   const latest = useRef(initial);
   const [error, setError] = useState<string | null>(null);
+  // Offer Book money when a change here has just made it Read.
+  const [offer, setOffer] = useState(false);
+
+  // The status can change elsewhere (Book money, or the ticks under
+  // Contents) while this page is kept: follow it.
+  const incoming = `${initial.readStatus} ${(initial.pieces ?? []).map((p) => Number(p.isRead)).join("")}`;
+  const [followed, setFollowed] = useState(incoming);
+  if (followed !== incoming) {
+    setFollowed(incoming);
+    setBook((b) => ({ ...b, readStatus: initial.readStatus, pieces: initial.pieces }));
+  }
+  useEffect(() => {
+    latest.current = book;
+  }, [book]);
 
   // Show the change at once, save it, and undo it if saving fails. Changes
   // build on the latest state, so a delayed save can't undo a newer edit.
@@ -86,10 +101,12 @@ export function QuickEdit({
     setError(null);
     setBook(next);
     onChange?.(next);
+    if (next.readStatus !== before.readStatus) setOffer(next.readStatus === "read");
     save().catch((e: unknown) => {
       latest.current = before;
       setBook(before);
       onChange?.(before);
+      if (before.readStatus !== "read") setOffer(false);
       setError(e instanceof Error && e.message !== "Not signed in." ? e.message : "Couldn't save that. Check your connection and try again.");
     });
   }
@@ -152,6 +169,7 @@ export function QuickEdit({
             ))}
           </div>
         )}
+        {offer && book.readStatus === "read" && <FinishOffer titleId={book.id} className="mt-3" />}
       </Row>
 
       <Row label="Stars">

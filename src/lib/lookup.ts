@@ -24,15 +24,17 @@ export function words(text: string) {
     .filter((w) => w && !["the", "a", "an"].includes(w));
 }
 
-export type Match = { book: LibraryBook; score: number };
+// What the search looks at; any list of books with these can be searched.
+type Searchable = Pick<LibraryBook, "title" | "authors" | "series" | "seriesNumber">;
+export type Match<B extends Searchable = LibraryBook> = { book: B; score: number };
 
 // Every word typed must start a word in the title, author or series.
 // Exact titles rank first, then title matches, then author or series matches.
-export function findBooks(books: LibraryBook[], query: string, limit = 12): Match[] {
+export function findBooks<B extends Searchable>(books: B[], query: string, limit = 12): Match<B>[] {
   const q = words(query);
   if (!q.length) return [];
   const qJoined = q.join(" ");
-  const matches: Match[] = [];
+  const matches: Match<B>[] = [];
   for (const book of books) {
     const titleWords = words(book.title);
     const otherWords = [...book.authors.flatMap(words), ...(book.series ? words(book.series) : [])];

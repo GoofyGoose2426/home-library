@@ -8,6 +8,7 @@ import { addBook, type NewBook, type NewCopy } from "@/app/edit-actions";
 import { BarcodeScanner, readBarcodeFromPhoto } from "@/components/barcode-scanner";
 import { copyLabel } from "@/lib/copy-labels";
 import type { LibraryBook } from "@/lib/library";
+import { FinishOffer } from "@/components/finish-offer";
 import { findBooks } from "@/lib/lookup";
 import { estimateWords } from "@/lib/word-estimate";
 import { removeWish } from "@/app/wishlist/actions";
@@ -135,7 +136,7 @@ export function AddBook({
   const [manual, setManual] = useState(false);
   // What she'd typed in the search box, carried into Enter it yourself.
   const [typed, setTyped] = useState("");
-  const [saved, setSaved] = useState<{ titleId: string; title: string; asCopy: boolean } | null>(null);
+  const [saved, setSaved] = useState<{ titleId: string; title: string; asCopy: boolean; isRead: boolean } | null>(null);
   // Bumping this starts a fresh, empty form.
   const [round, setRound] = useState(0);
 
@@ -158,6 +159,7 @@ export function AddBook({
         </h1>
         <p className="mt-1 text-muted">{saved.title}</p>
         {wishDone && <p className="mt-2 text-sm">{wishDone}</p>}
+        {saved.isRead && <FinishOffer titleId={saved.titleId} className="mt-4 text-left" />}
         <div className="mt-6 flex flex-col gap-2">
           <button
             type="button"
@@ -187,12 +189,12 @@ export function AddBook({
     );
   }
 
-  const onSaved = async (titleId: string, title: string, asCopy: boolean) => {
+  const onSaved = async (titleId: string, title: string, asCopy: boolean, isRead: boolean) => {
     if (fromWish) {
       const r = await removeWish(fromWish.id);
       setWishDone(r.ok ? "Taken off your wishlist." : "It's still on your wishlist: remove it there.");
     }
-    setSaved({ titleId, title, asCopy });
+    setSaved({ titleId, title, asCopy, isRead });
     // Reload the library behind the page so the next book's duplicate check sees this one.
     router.refresh();
   };
@@ -468,7 +470,7 @@ function BookForm({
   seriesNames: string[];
   peopleNames: string[];
   ownedIsbns: OwnedIsbns;
-  onSaved: (titleId: string, title: string, asCopy: boolean) => void;
+  onSaved: (titleId: string, title: string, asCopy: boolean, isRead: boolean) => void;
 }) {
   const ids = useId();
   const [title, setTitle] = useState(result.title);
@@ -665,7 +667,7 @@ function BookForm({
         setError(res.error);
         return;
       }
-      onSaved(res.titleId, addingCopyTo ? (owned?.title ?? result.title) : title.trim(), !!addingCopyTo);
+      onSaved(res.titleId, addingCopyTo ? (owned?.title ?? result.title) : title.trim(), !!addingCopyTo, !addingCopyTo && readStatus === "read");
     });
   }
 

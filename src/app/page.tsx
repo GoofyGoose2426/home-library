@@ -1,5 +1,8 @@
 import { Suspense } from "react";
+import Link from "next/link";
 import { LibraryView } from "@/components/library-view";
+import { dayText, dollars } from "@/lib/book-money";
+import { loadCashReminders, todayInHalifax } from "@/lib/book-money-load";
 import { loadLibrary } from "@/lib/library";
 import { createClient } from "@/lib/supabase/server";
 
@@ -8,11 +11,35 @@ export default function Home() {
     // The menus live in LibraryView (pinned on a phone, down the side on a
     // wide screen), so the page itself is just the library.
     <main className="mx-auto w-full max-w-7xl flex-1 px-4 pb-24 lg:pb-10">
+      <Suspense fallback={null}>
+        <CashReminders />
+      </Suspense>
       <Suspense fallback={<LibrarySkeleton />}>
         <Library />
       </Suspense>
     </main>
   );
+}
+
+// Book money's cash-out reminder, shown until she enters what she took. If it
+// can't load, the library still opens.
+async function CashReminders() {
+  const today = await todayInHalifax();
+  const supabase = await createClient();
+  const reminders = await loadCashReminders(supabase, today).catch(() => []);
+  return reminders.map((r) => (
+    <Link
+      key={r.day}
+      href="/book-money"
+      className="mt-3 mb-1 flex items-center justify-between gap-3 rounded-2xl bg-accent-soft px-4 py-3 text-sm"
+    >
+      <span>
+        <strong>{r.day === today ? "It's cash-out day!" : `Your ${dayText(r.day, false)} cash-out:`}</strong> Take out {dollars(r.dueCents)} of book
+        money.
+      </span>
+      <span className="shrink-0 font-medium text-accent">Enter it →</span>
+    </Link>
+  ));
 }
 
 async function Library() {

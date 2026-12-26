@@ -8,7 +8,7 @@ A private catalog of every book Alexandra owns in print, ebook and audio. It hel
 
 - **Owned books only.** A copy that's sold, donated, given away or lost moves to the **Gone list** (with the reason and date, and Undo). A title with no owned copies left drops out of the library, lookup and stats. A copy added by mistake is deleted outright. DNF books are removed, not tracked.
 - **Prefill, then edit.** Metadata, classification and representation are pre-filled from public sources. Alexandra can add to, correct or override any field. Each pre-filled field records where it came from.
-- **Owner-only editing.** Only Alexandra can edit. She can turn on one secret view-only link for friends and co-workers: it shows everything except loans, keepsake notes and the Gone list, including future dashboards and stats (`docs/sharing-plan.md`), and her wishlist and the authors and series she's collecting on "Buy her a book" (`docs/wishlist-plan.md`).
+- **Owner-only editing.** Only Alexandra can edit. She can turn on one secret view-only link for friends and co-workers: it shows everything except loans, keepsake notes and the Gone list, including future dashboards and stats (`docs/sharing-plan.md`), and her wishlist and the authors and series she's collecting on "Buy her a book" (`docs/wishlist-plan.md`). Book money is never shown on it (`docs/book-money-plan.md`).
 - **The catalog is the system of record.** Ratings and reviews are written here. StoryGraph and Goodreads aren't connected.
 
 ## Data model
@@ -184,6 +184,7 @@ Used on a phone in a bookstore, on the couch and at a desk. All adding and editi
 - **Buy her a book** (guest link): search her library and wishlist together (owns it / on her wishlist / both / "doesn't own this and hasn't saved it to her wishlist yet"), then the wishlist with filters and sorting. Read only.
 - **Read it already** (added 2026-12-23): a tick on a wish for a book she's read and wants to own; shown to guests and filterable.
 - **I'm collecting** (added 2026-12-23): authors and series she's collecting, each with format(s), an edition note and a note. Guests' searches mention a match by author (Open Library is asked who wrote an unknown title) or series name. On guest pages, Kobo and Libro.fm links become gift card links (Kobo eGift Card, Libro.fm credits), and a "Please shop local if you can" note sits at the top.
+- **Book money** (added 2026-12-26, `docs/book-money-plan.md`): finishing a book she owns earns money by format, with a bonus for long books, toward two book shopping sprees a year (June 4 and December 26). A bookmark that fills toward an estimate (about $300, a guide and never a goal), a shelf with a spine per finished book, month-end cash-outs with a reminder inside the app, spree day, and a history where everything can be edited or undone. Private to her login: never on the guest link.
 - **Bulk import:** CSV import for batches of ISBNs and digital library exports (Kobo, Audible, Libro.fm).
 
 ## Stats and reports

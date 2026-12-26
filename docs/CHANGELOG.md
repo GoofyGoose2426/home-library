@@ -2,6 +2,19 @@
 
 What's been built, in plain language. Newest first.
 
+## 2026-12-26 · Book money
+
+- **Finish a book, earn book money.** Hardcovers earn $10, paperbacks $5, ebooks and audiobooks $2, with $2 to $5 extra for books over 500 pages. A book counts once per round, and rereads count.
+- **I finished a book** (on the new **Book money** page): pick the book, format and date, check the pages, and save. It also marks the book Read. When you mark a book Read anywhere else, the app offers to add it, but never does so by itself.
+- **The Book money page:** days to your next spree, a bookmark that fills toward about $300 (a guide you can change), your cash so far, and a shelf with a spine for every book you finish.
+- **Cash-outs** on the last day of each month and on spree day. A reminder shows in the app until you enter what you took. Anything you leave carries over.
+- **Spree day** (June 4 and December 26): enter what you spent, see what's left over for your other savings, and start a fresh bookmark.
+- **History:** every finished book, cash-out and spree, each with **Edit** and **Undo**.
+- **Private to you.** Book money never shows on your guest link.
+- **Backups** include Book money.
+- **The phone menu bar** has one more button: Book money is first.
+- Four additions to the database, for rounds, finished books, cash-outs and sprees, locked so only you can see or change them. Your existing books weren't changed.
+
 ## 2026-12-23 · Your wishlists are in, and "Read it already"
 
 - **489 books imported** from your Kobo, Amazon, Indigo, Book Outlet and Libro.fm wishlists, as you reviewed them in the spreadsheet: format, edition, notes, series and store links. The 3 you marked No were left out. Books on more than one list are one wish with all their links.

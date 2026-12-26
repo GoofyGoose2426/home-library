@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { Fragment, useState, useTransition } from "react";
 import { addPieces, removePiece, setPieceRead, setPieceReview, type PieceInput } from "@/app/edit-actions";
+import { FinishOffer } from "@/components/finish-offer";
 import { StarPicker } from "@/components/quick-edit";
 import { useViewMode } from "@/components/view-mode";
 import type { BookPiece as Piece } from "@/lib/book";
@@ -49,6 +50,8 @@ function parseLines(text: string, kind: PieceInput["kind"]): PieceInput[] {
 
 export function BookContents({ titleId, pieces, readOnly = false }: { titleId: string; pieces: Piece[]; readOnly?: boolean }) {
   const [adding, setAdding] = useState(false);
+  // Offer Book money when a tick here has just finished the book.
+  const [offer, setOffer] = useState(false);
   if (readOnly && !pieces.length) return null;
   const read = pieces.filter((p) => p.isRead).length;
   const shared = pieces.filter((p) => p.alsoIn.length).length;
@@ -73,11 +76,12 @@ export function BookContents({ titleId, pieces, readOnly = false }: { titleId: s
               {g.part && <h3 className="mb-2 text-sm font-semibold">{g.part}</h3>}
               <ol start={g.start + 1} className="divide-y divide-border rounded-2xl border border-border bg-surface">
                 {g.pieces.map((p, i) => (
-                  <PieceRow key={p.id} piece={p} index={g.start + i + 1} readOnly={readOnly} compare={shared > 0} />
+                  <PieceRow key={p.id} piece={p} index={g.start + i + 1} readOnly={readOnly} compare={shared > 0} onStatus={(s) => setOffer(s === "read")} />
                 ))}
               </ol>
             </div>
           ))}
+          {offer && !readOnly && <FinishOffer titleId={titleId} className="mt-3" />}
         </>
       )}
       {!readOnly &&
@@ -99,10 +103,29 @@ export function BookContents({ titleId, pieces, readOnly = false }: { titleId: s
   );
 }
 
-function PieceRow({ piece, index, readOnly, compare }: { piece: Piece; index: number; readOnly: boolean; compare: boolean }) {
+function PieceRow({
+  piece,
+  index,
+  readOnly,
+  compare,
+  onStatus,
+}: {
+  piece: Piece;
+  index: number;
+  readOnly: boolean;
+  compare: boolean;
+  // The whole book's status after a tick is saved.
+  onStatus: (status: string | null) => void;
+}) {
   const { base } = useViewMode();
   const [open, setOpen] = useState(false);
   const [isRead, setIsRead] = useState(piece.isRead);
+  // Ticks can change elsewhere (Book money, Update) while this page is kept.
+  const [followed, setFollowed] = useState(piece.isRead);
+  if (followed !== piece.isRead) {
+    setFollowed(piece.isRead);
+    setIsRead(piece.isRead);
+  }
   const [rating, setRating] = useState(piece.rating);
   const [note, setNote] = useState(piece.note ?? "");
   const [savedNote, setSavedNote] = useState(piece.note ?? "");
@@ -142,7 +165,7 @@ function PieceRow({ piece, index, readOnly, compare }: { piece: Piece; index: nu
             onChange={(e) => {
               const next = e.target.checked;
               setIsRead(next);
-              run(() => setPieceRead(piece.id, next), () => setIsRead(!next));
+              run(async () => onStatus(await setPieceRead(piece.id, next)), () => setIsRead(!next));
             }}
             aria-label={`Read ${piece.title}`}
             className="mt-0.5 size-5 shrink-0 accent-[var(--accent)]"

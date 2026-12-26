@@ -25,6 +25,10 @@ const TABLES = [
   "tag_parents",
   "wishes",
   "collecting",
+  "book_money_rounds",
+  "book_finishes",
+  "cash_outs",
+  "book_sprees",
 ] as const;
 
 type Row = Record<string, unknown>;

@@ -115,6 +115,18 @@ export function LibraryView({ books: loaded, owner = false }: { books: LibraryBo
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [batchMessage, setBatchMessage] = useState<string | null>(null);
 
+  // A status changed outside this page (Book money, say) wins over the copy
+  // of the book kept here from an earlier quick edit.
+  const [seen, setSeen] = useState(loaded);
+  if (seen !== loaded) {
+    setSeen(loaded);
+    const was = new Map(seen.map((b) => [b.id, b.readStatus]));
+    const changed = loaded.filter((b) => edits[b.id] && was.get(b.id) !== b.readStatus);
+    if (changed.length) {
+      setEdits((all) => ({ ...all, ...Object.fromEntries(changed.map((b) => [b.id, { ...all[b.id], readStatus: b.readStatus }])) }));
+    }
+  }
+
   const books = useMemo(() => loaded.map((b) => withEdit(b, edits[b.id])), [loaded, edits]);
 
   // Filters live in the address bar, so Back and reloads keep them.

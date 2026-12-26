@@ -49,3 +49,6 @@ next-env.d.ts
 
 # local preview config
 /.claude/launch.json
+
+# full backups of the live library stay on this Mac only
+/backups/
