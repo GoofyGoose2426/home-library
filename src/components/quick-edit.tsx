@@ -77,10 +77,10 @@ export function QuickEdit({
   const [book, setBook] = useState(initial);
   const latest = useRef(initial);
   const [error, setError] = useState<string | null>(null);
-  // Offer Book money when a change here has just made it Read.
+  // Offer Spree Reading when a change here has just made it Read.
   const [offer, setOffer] = useState(false);
 
-  // The status can change elsewhere (Book money, or the ticks under
+  // The status can change elsewhere (Spree Reading, or the ticks under
   // Contents) while this page is kept: follow it.
   const incoming = `${initial.readStatus} ${(initial.pieces ?? []).map((p) => Number(p.isRead)).join("")}`;
   const [followed, setFollowed] = useState(incoming);

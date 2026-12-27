@@ -1,6 +1,6 @@
 # Book money plan
 
-**Status: approved and built 2026-12-26. The database change is live, with her OK.** Based on her spec and the Bookmark mock-up. Cost: $0.
+**Status: approved and built 2026-12-26. The database change is live, with her OK.** Based on her spec and the Bookmark mock-up. Cost: $0. **Now called Spree Reading: where `docs/spree-reading-plan.md` differs, that file wins.**
 
 Finishing a book she owns adds money to a fund for two book shopping sprees a year.
 

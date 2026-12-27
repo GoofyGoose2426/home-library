@@ -1,6 +1,8 @@
 import type { CopyFormat } from "./library";
 
-// Book money (docs/book-money-plan.md): what finishing a book earns, for
+import type { Streak } from "./got-how";
+
+// Spree Reading, called Book money at first (docs/spree-reading-plan.md): what finishing a book earns, for
 // showing before she saves. The database works out and stores the real
 // amount; scripts/db-tests/book-money.test.mjs checks that the two agree.
 
@@ -21,7 +23,22 @@ export function bonusCents(pages: number) {
   return pages > 800 ? 500 : pages > 700 ? 400 : pages > 600 ? 300 : pages > 500 ? 200 : 0;
 }
 
+// Audiobooks go by listening time instead.
+export const audioBonusCents = (minutes: number) => (minutes >= 25 * 60 ? 400 : minutes >= 18 * 60 ? 200 : minutes >= 12 * 60 ? 100 : 0);
+export const lengthBonusCents = (f: FinishFormat, pages: number | null, minutes: number | null) =>
+  f === "audiobook" ? audioBonusCents(minutes ?? 0) : bonusCents(pages ?? 0);
+
+export function audioLength(minutes: number) {
+  const h = Math.floor(minutes / 60);
+  return h ? `${h} h ${minutes % 60} min` : `${minutes} min`;
+}
+
+// A print reread earns half, bonus included; a digital one earns nothing.
+export const isDigital = (f: FinishFormat) => f === "ebook" || f === "audiobook";
+export const shareCents = (cents: number, f: FinishFormat, reread: boolean) => (!reread ? cents : isDigital(f) ? 0 : cents / 2);
+
 export const MAX_PAGES = 20000;
+export const MAX_MINUTES = 60000;
 
 // $13, or $15.50 when there are cents.
 export function dollars(cents: number) {
@@ -70,7 +87,7 @@ export type FinishBook = {
   copies: { format: CopyFormat; pages: number | null }[];
   typicalPages: number | null;
   coverUrl: string | null;
-  // The last day it was finished in Book money, if any.
+  // The last day it was finished in Spree Reading, if any.
   lastFinished: string | null;
 };
 
@@ -80,9 +97,12 @@ export type Finish = {
   bookTitle: string;
   format: FinishFormat;
   finishedOn: string;
-  pages: number;
+  // An audiobook has minutes; one saved before that rule has pages instead.
+  pages: number | null;
+  minutes: number | null;
   baseCents: number;
   bonusCents: number;
+  reread: boolean;
   amountCents: number;
 };
 
@@ -113,8 +133,13 @@ export function suggestedPages(book: Pick<FinishBook, "copies" | "typicalPages">
   return [own?.pages, otherPrint?.pages, book.typicalPages, ebook?.pages].find((p) => p != null && p >= 20) ?? null;
 }
 
-// The Book money screen: the round on now.
+// The Spree Reading screen: the round on now.
 export type BookMoney = {
+  // Owned books not finished yet, and the change since the round began (null
+  // when nothing has moved, or the round hasn't started).
+  leftToRead: number;
+  leftChange: number | null;
+  streak: Streak;
   today: string;
   startsOn: string;
   // Spree day.
@@ -131,8 +156,9 @@ export type BookMoney = {
   sprees: PendingSpree[];
   // The cash-out day after those; null once spree day's is entered.
   nextCashDay: string | null;
-  // Oldest first, the order they went on the shelf.
-  finishes: Finish[];
+  // Her shelf: what she's finished since it last started over, and what's
+  // still to read, by author's last name and series.
+  shelf: ShelfSpine[];
 };
 
 export const daysBetween = (from: string, to: string) =>
@@ -200,12 +226,43 @@ export function parseDollars(text: string) {
   return /^\d{1,6}(\.\d{1,2})?$/.test(clean) ? Math.round(Number(clean) * 100) : null;
 }
 
-// The four kinds of spine. Trade and mass-market are both paperbacks.
+// How each format looks on the shelf. Print is tall, medium or short; both
+// paperbacks share a colour. Ebooks and audiobooks stand on their own shelves,
+// inside an ereader and a phone.
 export const SPINES = [
-  { key: "hardcover", label: "Hardcover", formats: ["hardcover"], color: "var(--spine-hardcover)", height: 92 },
-  { key: "paperback", label: "Paperback", formats: ["trade_paperback", "mass_market"], color: "var(--spine-paperback)", height: 76 },
-  { key: "ebook", label: "Ebook", formats: ["ebook"], color: "var(--spine-ebook)", height: 62 },
-  { key: "audiobook", label: "Audiobook", formats: ["audiobook"], color: "var(--spine-audiobook)", height: 62 },
-] as const satisfies readonly { key: string; label: string; formats: readonly FinishFormat[]; color: string; height: number }[];
+  { key: "hardcover", label: "Hardcover", formats: ["hardcover"], color: "var(--spine-hardcover)", width: 12, height: 52 },
+  { key: "trade", label: "Trade paperback", formats: ["trade_paperback"], color: "var(--spine-paperback)", width: 10, height: 41 },
+  { key: "mass", label: "Mass-market", formats: ["mass_market"], color: "var(--spine-paperback)", width: 8, height: 30 },
+  { key: "ebook", label: "Ebooks", formats: ["ebook"], color: "var(--spine-ebook)", width: 10, height: 38 },
+  { key: "audiobook", label: "Audiobooks", formats: ["audiobook"], color: "var(--spine-audiobook)", width: 10, height: 38 },
+] as const satisfies readonly { key: string; label: string; formats: readonly FinishFormat[]; color: string; width: number; height: number }[];
 
 export const spineOf = (f: FinishFormat) => SPINES.find((s) => (s.formats as readonly string[]).includes(f))!;
+
+// The shelf starts over on spree days, June 4 and December 27, whether or not
+// she buys anything. The first one runs from the day this began.
+export function shelfStart(today: string) {
+  const [y] = today.split("-").map(Number);
+  if (today < "2027-06-04") return FIRST_DAY;
+  return today >= `${y}-12-27` ? `${y}-12-27` : today >= `${y}-06-04` ? `${y}-06-04` : `${y - 1}-12-27`;
+}
+
+// The spines a book gets: one for each format she owns. A print copy whose
+// type isn't set stands as the print format she finished, or a trade paperback.
+export function shelfCopies(copies: { format: CopyFormat; pages: number | null }[], finished: FinishFormat | null) {
+  const spines = new Map<FinishFormat, number | null>();
+  const known = copies.flatMap((c) => (c.format === "print_unknown" ? [] : [{ format: c.format, pages: c.pages }]));
+  for (const c of known) spines.set(c.format, spines.get(c.format) ?? c.pages);
+  const untyped = copies.find((c) => c.format === "print_unknown");
+  if (untyped) {
+    const as = finished && !isDigital(finished) && !spines.has(finished) ? finished : "trade_paperback";
+    if (!spines.has(as)) spines.set(as, untyped.pages);
+  }
+  // A copy she has parted with since she finished it still shows.
+  if (finished && !spines.has(finished)) spines.set(finished, null);
+  return [...spines].map(([format, pages]) => ({ format, pages }));
+}
+
+// finish is null until she finishes the book, in any format. Then every format
+// she owns is coloured in, and the one that counted carries the money.
+export type ShelfSpine = { key: string; bookId: string | null; title: string; author: string | null; format: FinishFormat; long: boolean; finish: Finish | null; counted: boolean };

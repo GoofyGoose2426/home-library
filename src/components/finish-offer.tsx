@@ -7,10 +7,10 @@ export function FinishOffer({ titleId, className = "" }: { titleId: string; clas
     <div role="status" className={`flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-accent-soft px-4 py-3 text-sm ${className}`}>
       <span>Just finished it?</span>
       <Link
-        href={`/book-money/finish?book=${titleId}`}
+        href={`/spree-reading/finish?book=${titleId}&first=1`}
         className="inline-flex min-h-10 items-center rounded-full border border-accent px-4 font-medium text-accent"
       >
-        Add to Book money?
+        Add to Spree Reading?
       </Link>
     </div>
   );

@@ -51,5 +51,5 @@ $0. It uses the same free Vercel and Supabase plans.
 
 ## Your decisions
 
-- Viewers see **everything the app has, now and later** (including representation, dashboards and stats), except **loans, keepsake notes, the Gone list and Book money** (added 2026-12-26), and they can never edit.
+- Viewers see **everything the app has, now and later** (including representation, dashboards and stats), except **loans, keepsake notes, the Gone list and Spree Reading** (added 2026-12-26 as Book money; it includes how she got each book), and they can never edit.
 - **Your own cover photos** (19 copies) are private files. Viewers see the Open Library cover, or the colour card, for those copies. Showing your photos too would need one more Supabase key in Vercel; say if you want it.

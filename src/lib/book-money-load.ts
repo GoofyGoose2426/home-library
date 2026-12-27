@@ -7,6 +7,9 @@ import {
   halifaxToday,
   leftoverCents,
   nextCashOutDay,
+  lengthBonusCents,
+  shelfCopies,
+  shelfStart,
   spreeWaiting,
   type BookMoney,
   type CashReminder,
@@ -15,11 +18,14 @@ import {
   type FinishFormat,
   type MoneyRound,
   type PendingSpree,
+  type ShelfSpine,
 } from "./book-money";
 import { signCoverPaths } from "./covers";
+import type { Got } from "./got-how";
 import type { CopyFormat } from "./library";
+import { compareByAuthor } from "./library-filters";
 
-// Book money reads. Only for pages behind her login: never use these under
+// Spree Reading reads. Only for pages behind her login: never use these under
 // /s (the view-only link has no access to these tables anyway).
 
 type FinishRow = {
@@ -28,13 +34,15 @@ type FinishRow = {
   book_title: string;
   format: FinishFormat;
   finished_on: string;
-  pages: number;
+  pages: number | null;
+  audio_minutes?: number | null;
   base_cents: number;
   bonus_cents: number;
+  reread: boolean;
   amount_cents: number;
   titles: { title: string } | null;
 };
-const FINISH = "id, title_id, book_title, format, finished_on, pages, base_cents, bonus_cents, amount_cents, titles(title)";
+const FINISH = "*, titles(title)";
 
 const toFinish = (f: FinishRow): Finish => ({
   id: f.id,
@@ -43,8 +51,10 @@ const toFinish = (f: FinishRow): Finish => ({
   format: f.format,
   finishedOn: f.finished_on,
   pages: f.pages,
+  minutes: f.audio_minutes ?? null,
   baseCents: f.base_cents,
   bonusCents: f.bonus_cents,
+  reread: f.reread,
   amountCents: f.amount_cents,
 });
 
@@ -204,6 +214,77 @@ export async function loadFinishBooks(supabase: SupabaseClient, onlyId?: string)
   });
 }
 
+// How she got each copy, by copy id. Books from before this have no answer.
+export async function loadGot(supabase: SupabaseClient, copyIds: string[]): Promise<Record<string, Got>> {
+  if (!copyIds.length) return {};
+  const { data, error } = await supabase
+    .from("acquisitions")
+    .select("copy_id, how, got_on")
+    .in("copy_id", copyIds)
+    .returns<{ copy_id: string; how: Got["how"]; got_on: string | null }[]>();
+  if (error) throw new Error(error.message);
+  return Object.fromEntries((data ?? []).map((a) => [a.copy_id, { how: a.how, gotOn: a.got_on }]));
+}
+
+// What puts a book in its place on the shelf.
+const PLACE = "title, series_number, series(name), credits(role, position, people(name)), copies(format, pages, gone_at)";
+type Place = { title: string; series_number: number | null; series: { name: string } | null; credits: BookRow["credits"]; copies: { format: CopyFormat; pages: number | null; gone_at: string | null }[] };
+const placeOf = (t: Place) => ({
+  title: t.title,
+  authors: [...t.credits]
+    .filter((c) => c.role !== "narrator")
+    .sort((a, b) => a.position - b.position)
+    .flatMap((c) => (c.people ? [c.people.name] : [])),
+  series: t.series?.name ?? null,
+  seriesNumber: t.series_number,
+});
+
+// Books finished since the shelf last started over, by date alone (whatever
+// she's entered for the spree), and the books left to read, by the same rules
+// as left_to_read() in the database. In the library's author and series order.
+async function loadShelf(supabase: SupabaseClient, today: string): Promise<ShelfSpine[]> {
+  const spines: (ShelfSpine & { place: ReturnType<typeof placeOf> })[] = [];
+  const { data: finished, error: finishError } = await supabase
+    .from("book_finishes")
+    .select(FINISH.replace("titles(title)", `titles(${PLACE})`))
+    .gte("finished_on", shelfStart(today))
+    .returns<(Omit<FinishRow, "titles"> & { titles: Place | null })[]>();
+  if (finishError) throw new Error(finishError.message);
+  for (const row of finished) {
+    const finish = toFinish(row);
+    // A book she has since deleted keeps its name, but not its author.
+    const place = row.titles ? placeOf(row.titles) : { title: row.book_title, authors: [], series: null, seriesNumber: null };
+    const owned = (row.titles?.copies ?? []).filter((c) => !c.gone_at);
+    for (const copy of shelfCopies(owned, finish.format)) {
+      const counted = copy.format === finish.format;
+      spines.push({ key: `${finish.id}-${copy.format}`, bookId: finish.titleId, title: finish.bookTitle, author: place.authors[0] ?? null, format: copy.format, long: lengthBonusCents(copy.format, counted ? finish.pages : copy.pages, counted ? finish.minutes : null) > 0, finish, counted, place });
+    }
+  }
+  for (let from = 0; ; from += 1000) {
+    const { data, error } = await supabase
+      .from("titles")
+      .select(`id, ${PLACE}`)
+      .neq("read_status", "read")
+      .eq("is_reference", false)
+      .neq("book_type", "picture_book")
+      .order("id")
+      .range(from, from + 999)
+      .returns<(Place & { id: string })[]>();
+    if (error) throw new Error(error.message);
+    for (const t of data) {
+      const owned = t.copies.filter((c) => !c.gone_at);
+      const place = placeOf(t);
+      for (const copy of shelfCopies(owned, null)) {
+        spines.push({ key: `${t.id}-${copy.format}`, bookId: t.id, title: t.title, author: place.authors[0] ?? null, format: copy.format, long: lengthBonusCents(copy.format, copy.pages, null) > 0, finish: null, counted: false, place });
+      }
+    }
+    if (data.length < 1000) break;
+  }
+  return spines
+    .sort((a, b) => compareByAuthor(a.place, b.place) || a.key.localeCompare(b.key))
+    .map(({ key, bookId, title, author, format, long, finish, counted }) => ({ key, bookId, title, author, format, long, finish, counted }));
+}
+
 // The round on screen: today's, or the next one once today's round has had
 // its spree. A round nobody has used yet has no row, so it reads as empty.
 export async function loadBookMoney(supabase: SupabaseClient): Promise<BookMoney> {
@@ -226,25 +307,31 @@ export async function loadBookMoney(supabase: SupabaseClient): Promise<BookMoney
     next.setUTCDate(next.getUTCDate() + 1);
     round = await roundOn(next.toISOString().slice(0, 10));
   }
-  const [still, finishes, reminders, cash] = await Promise.all([
+  const [still, reminders, cash, left, leftFrom, streak, shelf] = await Promise.all([
     possible,
-    round.totals
-      ? supabase.from("book_finishes").select(FINISH).eq("round_id", round.totals.round_id).order("finished_on").order("created_at").returns<FinishRow[]>()
-      : null,
     loadCashReminders(supabase, today),
     round.totals
       ? supabase.from("cash_outs").select("cash_out_day").eq("round_id", round.totals.round_id).returns<{ cash_out_day: string }[]>()
       : null,
+    supabase.rpc("left_to_read"),
+    supabase.rpc("left_to_read_from", { p_starts_on: round.starts_on }),
+    supabase.rpc("days_without_buying").single<{ days: number; best: number; last_bought: string | null }>(),
+    loadShelf(supabase, today),
   ]);
   if (still.error) throw new Error(still.error.message);
-  if (finishes?.error) throw new Error(finishes.error.message);
   if (cash?.error) throw new Error(cash.error.message);
+  if (left.error) throw new Error(left.error.message);
+  if (leftFrom.error) throw new Error(leftFrom.error.message);
+  if (streak.error) throw new Error(streak.error.message);
   const sprees = await loadPendingSprees(supabase, today, reminders);
   // After a spree the next round is on screen a day before it starts.
   const from = today < round.starts_on ? round.starts_on : today;
   const upcoming = nextCashOutDay(from, round.ends_on);
   const entered = (cash?.data ?? []).some((c) => c.cash_out_day === upcoming);
   return {
+    leftToRead: left.data as number,
+    leftChange: today < round.starts_on || leftFrom.data === null ? null : (left.data as number) - (leftFrom.data as number),
+    streak: { days: streak.data.days, best: streak.data.best, lastBought: streak.data.last_bought },
     today,
     startsOn: round.starts_on,
     endsOn: round.ends_on,
@@ -253,7 +340,7 @@ export async function loadBookMoney(supabase: SupabaseClient): Promise<BookMoney
     takenCents: round.totals?.taken_cents ?? 0,
     dueCents: round.totals?.due_cents ?? 0,
     stillPossibleCents: still.data as number,
-    finishes: (finishes?.data ?? []).map(toFinish),
+    shelf,
     reminders,
     sprees,
     nextCashDay: entered ? cashDayAfter(upcoming, round.ends_on) : upcoming,

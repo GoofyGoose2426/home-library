@@ -8,6 +8,8 @@ import { addBook, type NewBook, type NewCopy } from "@/app/edit-actions";
 import { BarcodeScanner, readBarcodeFromPhoto } from "@/components/barcode-scanner";
 import { copyLabel } from "@/lib/copy-labels";
 import type { LibraryBook } from "@/lib/library";
+import { GotFields } from "@/components/got-how";
+import { streakNote, type GotHow } from "@/lib/got-how";
 import { FinishOffer } from "@/components/finish-offer";
 import { findBooks } from "@/lib/lookup";
 import { estimateWords } from "@/lib/word-estimate";
@@ -119,6 +121,7 @@ export function AddBook({
   seriesNames,
   peopleNames,
   ownedIsbns,
+  today,
   fromWish = null,
 }: {
   library: OwnedBook[];
@@ -126,6 +129,7 @@ export function AddBook({
   seriesNames: string[];
   peopleNames: string[];
   ownedIsbns: OwnedIsbns;
+  today: string;
   // "I got it!" on the wishlist: start from the wish, and take it off the
   // wishlist once the book is saved.
   fromWish?: { id: string; result: Result } | null;
@@ -136,7 +140,7 @@ export function AddBook({
   const [manual, setManual] = useState(false);
   // What she'd typed in the search box, carried into Enter it yourself.
   const [typed, setTyped] = useState("");
-  const [saved, setSaved] = useState<{ titleId: string; title: string; asCopy: boolean; isRead: boolean } | null>(null);
+  const [saved, setSaved] = useState<{ titleId: string; title: string; asCopy: boolean; isRead: boolean; note: string | null } | null>(null);
   // Bumping this starts a fresh, empty form.
   const [round, setRound] = useState(0);
 
@@ -159,6 +163,7 @@ export function AddBook({
         </h1>
         <p className="mt-1 text-muted">{saved.title}</p>
         {wishDone && <p className="mt-2 text-sm">{wishDone}</p>}
+        {saved.note && <p className="mt-3 rounded-2xl bg-accent-soft px-4 py-3 text-sm">{saved.note}</p>}
         {saved.isRead && <FinishOffer titleId={saved.titleId} className="mt-4 text-left" />}
         <div className="mt-6 flex flex-col gap-2">
           <button
@@ -189,12 +194,12 @@ export function AddBook({
     );
   }
 
-  const onSaved = async (titleId: string, title: string, asCopy: boolean, isRead: boolean) => {
+  const onSaved = async (titleId: string, title: string, asCopy: boolean, isRead: boolean, note: string | null) => {
     if (fromWish) {
       const r = await removeWish(fromWish.id);
       setWishDone(r.ok ? "Taken off your wishlist." : "It's still on your wishlist: remove it there.");
     }
-    setSaved({ titleId, title, asCopy, isRead });
+    setSaved({ titleId, title, asCopy, isRead, note });
     // Reload the library behind the page so the next book's duplicate check sees this one.
     router.refresh();
   };
@@ -216,6 +221,7 @@ export function AddBook({
           seriesNames={seriesNames}
           peopleNames={peopleNames}
           ownedIsbns={ownedIsbns}
+          today={today}
           onSaved={onSaved}
         />
       </>
@@ -248,6 +254,7 @@ export function AddBook({
             seriesNames={seriesNames}
             peopleNames={peopleNames}
             ownedIsbns={ownedIsbns}
+            today={today}
             onSaved={onSaved}
           />
         </>
@@ -462,6 +469,7 @@ function BookForm({
   seriesNames,
   peopleNames,
   ownedIsbns,
+  today,
   onSaved,
 }: {
   result: Result;
@@ -470,7 +478,8 @@ function BookForm({
   seriesNames: string[];
   peopleNames: string[];
   ownedIsbns: OwnedIsbns;
-  onSaved: (titleId: string, title: string, asCopy: boolean, isRead: boolean) => void;
+  today: string;
+  onSaved: (titleId: string, title: string, asCopy: boolean, isRead: boolean, note: string | null) => void;
 }) {
   const ids = useId();
   const [title, setTitle] = useState(result.title);
@@ -491,6 +500,8 @@ function BookForm({
   const [useCover, setUseCover] = useState(!!result.coverId);
   const [loan, setLoan] = useState("");
   const [narrators, setNarrators] = useState("");
+  const [pickedHow, setHow] = useState<GotHow | null>(null);
+  const [gotOn, setGotOn] = useState(today);
   const [error, setError] = useState<string | null>(null);
   const [saving, startSaving] = useTransition();
 
@@ -506,6 +517,9 @@ function BookForm({
   const [lookNote, setLookNote] = useState<string | null>(null);
 
   const digital = format === "ebook" || format === "audiobook";
+  const librofm = digital && app === "librofm";
+  // A credit only fits a Libro.fm book, so changing the app asks again.
+  const how = pickedHow === "librofm_credit" && !librofm ? null : pickedHow;
   const authorList = useMemo(() => authors.split(",").map((a) => a.trim()).filter(Boolean), [authors]);
   const owned = copyOfId ? null : ownedMatch(library, title, authorList);
   // A picked search result that she already owns is most likely another
@@ -623,6 +637,11 @@ function BookForm({
       setError("The typical length should be a whole number of pages.");
       return;
     }
+    if (!how) {
+      setError("Say how you got this book.");
+      return;
+    }
+    const got = { how, gotOn: how === "had_it" ? null : gotOn };
     // Word estimate from this copy's pages, else the typical edition's.
     const basis = format === "audiobook" ? null : pageCount ?? (addingCopyTo ? null : typical);
     const estWords = basis ? estimateWords(basis, format) : null;
@@ -662,12 +681,13 @@ function BookForm({
           estWords,
           sources: { ...pick(["publisher", "pages"]), ...(estWords && estSource ? { est_words: estSource } : {}) },
         },
+        got,
       );
       if (!res.ok) {
         setError(res.error);
         return;
       }
-      onSaved(res.titleId, addingCopyTo ? (owned?.title ?? result.title) : title.trim(), !!addingCopyTo, !addingCopyTo && readStatus === "read");
+      onSaved(res.titleId, addingCopyTo ? (owned?.title ?? result.title) : title.trim(), !!addingCopyTo, !addingCopyTo && readStatus === "read", res.streak && streakNote(got, res.streak, today));
     });
   }
 
@@ -695,12 +715,6 @@ function BookForm({
 
   return (
     <form onSubmit={save} className="mt-4 space-y-5">
-      {error && (
-        <p role="alert" className="rounded-2xl bg-accent-soft px-4 py-2 text-sm">
-          {error}
-        </p>
-      )}
-
       <div className="flex flex-wrap items-center gap-3 text-sm" aria-live="polite">
         {looking ? (
           <span className="text-muted">Looking this book up on Open Library…</span>
@@ -941,8 +955,14 @@ function BookForm({
             <input value={loan} onChange={(e) => setLoan(e.target.value)} maxLength={80} placeholder="Name" className={input} />
           </label>
         )}
+        <GotFields how={how} gotOn={gotOn} librofm={librofm} today={today} onHow={setHow} onDate={setGotOn} />
       </fieldset>
 
+      {error && (
+        <p role="alert" className="rounded-2xl bg-accent-soft px-4 py-2 text-sm">
+          {error}
+        </p>
+      )}
       <button
         type="submit"
         disabled={saving || looking || (!addingCopyTo && !title.trim())}

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { BackLink } from "@/components/back-link";
 import { BookDetail } from "@/components/book-detail";
 import { loadBook } from "@/lib/book";
+import { loadGot, todayInHalifax } from "@/lib/book-money-load";
 import { createClient } from "@/lib/supabase/server";
 
 export const metadata = { title: "Book · Home Library" };
@@ -23,5 +24,6 @@ async function BookData({ params }: Pick<PageProps<"/books/[id]">, "params">) {
   const supabase = await createClient();
   const book = await loadBook(supabase, id);
   if (!book) notFound();
-  return <BookDetail book={book} />;
+  const got = { today: await todayInHalifax(), byCopy: await loadGot(supabase, book.copies.map((c) => c.id)) };
+  return <BookDetail book={book} got={got} />;
 }

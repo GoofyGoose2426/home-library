@@ -21,7 +21,10 @@
   --stat-read: #2a7d3e;
   --stat-partly: #7b5cc4;
   --stat-unread: #e0668f;
-  /* Book money spines (every pair checked for colour blindness), and the shelf. */
+  /* Spree Reading: its button, */
+  --spree: #1f6f6b;
+  --on-spree: #ffffff;
+  /* its spines (every pair checked for colour blindness), and the shelf. */
   --spine-hardcover: #a63f2a;
   --spine-paperback: #c4861a;
   --spine-ebook: #3f8ac6;
@@ -48,6 +51,8 @@
     --stat-read: #3a9a4e;
     --stat-partly: #8f7ae0;
     --stat-unread: #de6890;
+    --spree: #63c2b8;
+    --on-spree: #10201e;
     --spine-hardcover: #b94a36;
     --spine-paperback: #c8922c;
     --spine-ebook: #5ba3db;
@@ -58,6 +63,9 @@
 
 @theme inline {
   --color-background: var(--background);
+  --color-spree: var(--spree);
+  --color-spine-audiobook: var(--spine-audiobook);
+  --color-on-spree: var(--on-spree);
   --color-surface: var(--surface);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);

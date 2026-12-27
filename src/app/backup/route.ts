@@ -29,6 +29,7 @@ const TABLES = [
   "book_finishes",
   "cash_outs",
   "book_sprees",
+  "acquisitions",
 ] as const;
 
 type Row = Record<string, unknown>;

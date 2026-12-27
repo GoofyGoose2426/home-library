@@ -2,9 +2,9 @@
 
 import Link from "next/link";
 import { useState, useTransition } from "react";
-import { undoCashOut, undoFinish, undoSpree, updateCashOut, updateSpree } from "@/app/book-money/actions";
+import { undoCashOut, undoFinish, undoSpree, updateCashOut, updateSpree } from "@/app/spree-reading/actions";
 import { AmountForm } from "@/components/amount-form";
-import { dayText, dollars, formatLabel, type Finish, type MoneyRound } from "@/lib/book-money";
+import { audioLength, dayText, dollars, formatLabel, type Finish, type MoneyRound } from "@/lib/book-money";
 
 const link = "min-h-9 text-accent underline-offset-4 hover:underline";
 
@@ -12,7 +12,7 @@ const link = "min-h-9 text-accent underline-offset-4 hover:underline";
 // Edit and Undo.
 export function MoneyHistory({ rounds }: { rounds: MoneyRound[] }) {
   if (!rounds.length) {
-    return <p className="mt-6 rounded-2xl bg-accent-soft px-4 py-3 text-sm">Nothing here yet. Finish a book and add it to start your fund.</p>;
+    return <p className="mt-6 rounded-2xl bg-accent-soft px-4 py-3 text-sm">Nothing here yet. Finish a book and add it to start The End Fund.</p>;
   }
   return (
     <>
@@ -222,7 +222,7 @@ function FinishRow({ finish: f }: { finish: Finish }) {
             <p className="font-medium leading-snug">{f.bookTitle}</p>
           )}
           <p className="mt-0.5 text-sm text-muted">
-            {dayText(f.finishedOn, false)} · {formatLabel(f.format)} · {f.pages.toLocaleString("en-CA")} {f.pages === 1 ? "page" : "pages"}
+            {dayText(f.finishedOn, false)} · {formatLabel(f.format)}{f.reread && " reread"} · {f.minutes ? audioLength(f.minutes) : `${f.pages?.toLocaleString("en-CA")} ${f.pages === 1 ? "page" : "pages"}`}
           </p>
         </div>
         <p className="shrink-0 text-right font-medium">
@@ -232,13 +232,13 @@ function FinishRow({ finish: f }: { finish: Finish }) {
       </div>
       {asking ? (
         <ConfirmUndo
-          question="Take this out of Book money? The book's status goes back to how it was before."
+          question="Take this out of Spree Reading? The book's status goes back to how it was before."
           onUndo={() => undoFinish(f.id, f.titleId)}
           onKeep={() => setAsking(false)}
         />
       ) : (
         <div className="mt-1 flex gap-4 text-sm">
-          <Link href={`/book-money/finish?edit=${f.id}`} className="inline-flex min-h-9 items-center text-accent underline-offset-4 hover:underline">
+          <Link href={`/spree-reading/finish?edit=${f.id}`} className="inline-flex min-h-9 items-center text-accent underline-offset-4 hover:underline">
             Edit
           </Link>
           <button type="button" onClick={() => setAsking(true)} className={link}>

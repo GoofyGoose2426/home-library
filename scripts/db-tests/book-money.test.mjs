@@ -229,6 +229,8 @@ check(t.leftover_cents === 0 && t.spent_cents === 9999, "spending more than the 
 await today("2027-06-30");
 const reread = await finish(again, "ebook", "2027-06-05");
 check(day((await q(`select r.starts_on::text s from public.book_finishes f join public.book_money_rounds r on r.id = f.round_id where f.id = $1`, [reread]))[0].s) === R2, "June 5 lands in round 2, and a reread there counts");
+check((await totals(R2)).earned_cents === 0, "and earns nothing, being an ebook reread");
+await finish(await book(["ebook"]), "ebook", "2027-06-05");
 check((await totals(R2)).due_cents === 200, "June 30 covers June 5 onward only");
 await says("moving a finish into a round where the book already counted is refused", /already counted/, EDIT, [reread, "ebook", "2027-06-04", 300]);
 const mover = await finish(await book(["hardcover"]), "hardcover", "2027-06-05");

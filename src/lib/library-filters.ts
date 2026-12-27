@@ -161,16 +161,22 @@ export function alphaCompare(a: string, b: string) {
   return alphaKey(a).localeCompare(alphaKey(b)) || a.localeCompare(b);
 }
 
-function surnameKey(book: LibraryBook) {
-  return authorSortKey(book.authors[0]);
-}
-
 // "Ursula K. Le Guin" sorts as "guin ursula k. le": by last word, then the rest.
 export function authorSortKey(name: string | undefined) {
   if (!name) return "￿";
   const words = fold(name).replace(/\(.*?\)/g, "").trim().split(/\s+/);
   return `${words[words.length - 1]} ${words.slice(0, -1).join(" ")}`;
 }
+
+// Within an author: each series in reading order (series A–Z), then the
+// books that aren't in a series. Spree Reading's shelf stands in this order too.
+type Ordered = Pick<LibraryBook, "title" | "authors" | "series" | "seriesNumber">;
+export const compareByAuthor = (a: Ordered, b: Ordered) =>
+  authorSortKey(a.authors[0]).localeCompare(authorSortKey(b.authors[0])) ||
+  (a.series ? 0 : 1) - (b.series ? 0 : 1) ||
+  (a.series && b.series ? alphaCompare(a.series, b.series) : 0) ||
+  (a.seriesNumber ?? 999) - (b.seriesNumber ?? 999) ||
+  alphaCompare(a.title, b.title);
 
 const STATUS_ORDER = { unread: 0, partly_read: 1, read: 2 };
 const RECOMMEND_RANK: Record<string, number> = { everyone: 3, specific: 2, no: 1 };
@@ -221,14 +227,7 @@ export function applyFilters(books: LibraryBook[], f: Filters): LibraryBook[] {
   const byTitle = (a: LibraryBook, b: LibraryBook) => alphaCompare(a.title, b.title);
   const compare: Record<SortKey, (a: LibraryBook, b: LibraryBook) => number> = {
     title: byTitle,
-    // Within an author: each series in reading order (series A–Z), then
-    // the books that aren't in a series.
-    author: (a, b) =>
-      surnameKey(a).localeCompare(surnameKey(b)) ||
-      (a.series ? 0 : 1) - (b.series ? 0 : 1) ||
-      (a.series && b.series ? alphaCompare(a.series, b.series) : 0) ||
-      (a.seriesNumber ?? 999) - (b.seriesNumber ?? 999) ||
-      byTitle(a, b),
+    author: compareByAuthor,
     series: (a, b) =>
       (a.series ? 0 : 1) - (b.series ? 0 : 1) ||
       (a.series && b.series ? alphaCompare(a.series, b.series) : 0) ||

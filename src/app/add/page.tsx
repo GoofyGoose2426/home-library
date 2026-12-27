@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { namesOf } from "@/lib/book";
 import { copyLabel } from "@/lib/copy-labels";
+import { todayInHalifax } from "@/lib/book-money-load";
 import { loadLibrary, type CopyFormat, type CopySource } from "@/lib/library";
 import { createClient } from "@/lib/supabase/server";
 import { ownedBook } from "@/lib/wishlist";
@@ -26,6 +27,7 @@ export default function AddPage({ searchParams }: PageProps<"/add">) {
 async function AddData({ searchParams }: Pick<PageProps<"/add">, "searchParams">) {
   const { to, wish: wishId } = await searchParams;
   const supabase = await createClient();
+  const today = await todayInHalifax();
   const [books, seriesNames, peopleNames, ownedIsbns] = await Promise.all([
     loadLibrary(supabase, { includeGone: true }),
     namesOf(supabase, "series"),
@@ -46,6 +48,7 @@ async function AddData({ searchParams }: Pick<PageProps<"/add">, "searchParams">
       seriesNames={seriesNames}
       peopleNames={peopleNames}
       ownedIsbns={ownedIsbns}
+      today={today}
       fromWish={
         wish
           ? {

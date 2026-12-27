@@ -50,7 +50,7 @@ function parseLines(text: string, kind: PieceInput["kind"]): PieceInput[] {
 
 export function BookContents({ titleId, pieces, readOnly = false }: { titleId: string; pieces: Piece[]; readOnly?: boolean }) {
   const [adding, setAdding] = useState(false);
-  // Offer Book money when a tick here has just finished the book.
+  // Offer Spree Reading when a tick here has just finished the book.
   const [offer, setOffer] = useState(false);
   if (readOnly && !pieces.length) return null;
   const read = pieces.filter((p) => p.isRead).length;
@@ -120,7 +120,7 @@ function PieceRow({
   const { base } = useViewMode();
   const [open, setOpen] = useState(false);
   const [isRead, setIsRead] = useState(piece.isRead);
-  // Ticks can change elsewhere (Book money, Update) while this page is kept.
+  // Ticks can change elsewhere (Spree Reading, Update) while this page is kept.
   const [followed, setFollowed] = useState(piece.isRead);
   if (followed !== piece.isRead) {
     setFollowed(piece.isRead);

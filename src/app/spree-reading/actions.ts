@@ -1,14 +1,14 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { FINISH_FORMATS, MAX_PAGES } from "@/lib/book-money";
+import { FINISH_FORMATS, MAX_MINUTES, MAX_PAGES } from "@/lib/book-money";
 import { ownerClient } from "@/lib/supabase/owner";
 
-// Changing Book money: only Alexandra (ownerClient). The rules live in the
+// Changing Spree Reading: only Alexandra (ownerClient). The rules live in the
 // database (supabase/migrations/20261226150000_book_money.sql), which checks
 // everything again and words its refusals for her.
 
-export type FinishInput = { format: string; finishedOn: string; pages: number };
+export type FinishInput = { format: string; finishedOn: string; pages: number | null; minutes: number | null; reread: boolean };
 type Result<T = object> = ({ ok: true } & T) | { ok: false; error: string };
 
 const UUID = /^[0-9a-f-]{36}$/i;
@@ -20,12 +20,15 @@ function check(ok: unknown, message: string): asserts ok {
 function checkFinish(input: FinishInput) {
   check(input && FINISH_FORMATS.some((f) => f.value === input.format), "Pick the format you finished.");
   check(/^\d{4}-\d{2}-\d{2}$/.test(input.finishedOn), "Pick the day you finished it.");
-  check(Number.isInteger(input.pages) && input.pages >= 1 && input.pages <= MAX_PAGES, "Enter how many pages it has.");
+  const whole = (n: number | null, max: number) => Number.isInteger(n) && n! >= 1 && n! <= max;
+  if (input.format === "audiobook" && input.minutes !== null) check(whole(input.minutes, MAX_MINUTES), "Enter how long the audiobook is.");
+  else check(whole(input.pages, MAX_PAGES), input.format === "audiobook" ? "Enter how long the audiobook is." : "Enter how many pages it has.");
+  check(typeof input.reread === "boolean", "Say if it was your first time reading it.");
 }
 
 function refresh(titleId?: string | null) {
   revalidatePath("/");
-  revalidatePath("/book-money", "layout");
+  revalidatePath("/spree-reading", "layout");
   if (titleId) revalidatePath(`/books/${titleId}`);
 }
 
@@ -33,7 +36,7 @@ async function result<T extends object>(work: () => Promise<T>): Promise<Result<
   try {
     return { ok: true, ...(await work()) };
   } catch (e) {
-    return { ok: false, error: e instanceof Error ? e.message : "Couldn't save that." };
+    return { ok: false, error: e instanceof Error ? e.message.replace("Book money", "Spree Reading") : "Couldn't save that." };
   }
 }
 
@@ -48,11 +51,13 @@ export async function addFinish(titleId: string, input: FinishInput): Promise<Re
       p_format: input.format,
       p_finished_on: input.finishedOn,
       p_pages: input.pages,
+      p_reread: input.reread,
+      p_minutes: input.minutes,
     });
     if (error) throw new Error(error.message);
     refresh(titleId);
     const { data, error: readError } = await supabase.from("book_finishes").select("amount_cents").eq("id", id).single();
-    if (readError) throw new Error("It's saved. Open Book money to see it.");
+    if (readError) throw new Error("It's saved. Open Spree Reading to see it.");
     return { id: id as string, amountCents: data.amount_cents as number };
   });
 }
@@ -67,6 +72,8 @@ export async function updateFinish(id: string, input: FinishInput): Promise<Resu
       p_format: input.format,
       p_finished_on: input.finishedOn,
       p_pages: input.pages,
+      p_reread: input.reread,
+      p_minutes: input.minutes,
     });
     if (error) throw new Error(error.message);
     refresh();
@@ -97,7 +104,7 @@ export async function setEstimate(startsOn: string, cents: number): Promise<Resu
     if (error) throw new Error(error.message);
     const { error: saveError } = await supabase.from("book_money_rounds").update({ estimate_cents: cents }).eq("id", roundId);
     if (saveError) throw new Error(saveError.message);
-    revalidatePath("/book-money", "layout");
+    revalidatePath("/spree-reading", "layout");
     return {};
   });
 }

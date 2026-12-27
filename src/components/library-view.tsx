@@ -115,7 +115,7 @@ export function LibraryView({ books: loaded, owner = false }: { books: LibraryBo
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [batchMessage, setBatchMessage] = useState<string | null>(null);
 
-  // A status changed outside this page (Book money, say) wins over the copy
+  // A status changed outside this page (Spree Reading, say) wins over the copy
   // of the book kept here from an earlier quick edit.
   const [seen, setSeen] = useState(loaded);
   if (seen !== loaded) {
@@ -190,7 +190,7 @@ export function LibraryView({ books: loaded, owner = false }: { books: LibraryBo
       {/* Pinned to the top on a phone; a sticky column on the left on a wide screen. */}
       <aside className="sticky top-0 z-20 -mx-4 space-y-2 border-b border-border bg-background/95 px-4 py-2 backdrop-blur lg:mx-0 lg:h-dvh lg:space-y-4 lg:self-start lg:overflow-y-auto lg:border-b-0 lg:border-r lg:bg-transparent lg:px-0 lg:py-6 lg:pr-5 lg:backdrop-blur-none">
         {owner && (
-          <div className="flex items-center justify-between gap-2 lg:flex-col lg:items-stretch lg:gap-4">
+          <div className="flex flex-col gap-2 lg:gap-4">
             <h1 className="font-serif text-lg font-semibold leading-none lg:text-2xl">Home Library</h1>
             <OwnerNav />
           </div>

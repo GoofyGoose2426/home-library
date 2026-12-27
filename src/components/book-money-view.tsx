@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useId, useState, useTransition } from "react";
-import { addCashOut, addSpree, setEstimate } from "@/app/book-money/actions";
+import { addCashOut, addSpree, setEstimate } from "@/app/spree-reading/actions";
 import { AmountForm } from "@/components/amount-form";
 import {
   SPINES,
@@ -10,16 +10,19 @@ import {
   daysBetween,
   dollars,
   formatLabel,
+  isDigital,
   leftoverCents,
   parseDollars,
   spineOf,
   type BookMoney,
   type CashReminder,
-  type Finish,
+  type FinishFormat,
   type PendingSpree,
+  type ShelfSpine,
 } from "@/lib/book-money";
+import { daysText, streakLine } from "@/lib/got-how";
 
-// The Book money screen (docs/book-money-plan.md): days to the spree, the
+// The Spree Reading screen (docs/spree-reading-plan.md): days to the spree, the
 // ribbon bookmark, cash, and the shelf. The estimate is a guide, so nothing
 // here ever says she's behind.
 export function BookMoneyView({ money: m }: { money: BookMoney }) {
@@ -43,15 +46,18 @@ export function BookMoneyView({ money: m }: { money: BookMoney }) {
       {note && (
         <p role="status" className="mt-4 rounded-2xl bg-accent-soft px-4 py-3 text-sm">
           {note}{" "}
-          <Link href="/book-money/history" className="text-accent underline underline-offset-4">
+          <Link href="/spree-reading/history" className="text-accent underline underline-offset-4">
             Fix it
           </Link>
         </p>
       )}
 
-      <section aria-label="Your spree fund" className="mt-4 flex items-center gap-5 rounded-3xl border border-border bg-surface p-4 sm:gap-8 sm:p-6">
+      <section aria-label="The End Fund" className="mt-4 grid grid-cols-[auto_auto] justify-center gap-x-5 gap-y-4 rounded-3xl border border-border bg-surface p-4 pt-5.5 [--day:clamp(9rem,48vw,13rem)] sm:grid-cols-[auto_1fr_auto] sm:gap-x-6 sm:p-6">
+        {/* Side by side when there's room: the bookmark, its money, then the
+            calendar at the right. On a phone the money goes underneath. */}
         <Bookmark earned={m.earnedCents} estimate={m.estimateCents} />
-        <div className="min-w-0">
+        <div className="order-last col-span-2 min-w-0 sm:order-none sm:col-span-1">
+          <p className="font-medium text-spree">The End Fund</p>
           <p className="font-serif text-5xl font-semibold leading-tight">{dollars(m.earnedCents)}</p>
           <Estimate key={m.estimateCents} cents={m.estimateCents} startsOn={m.startsOn} />
           <p className="mt-4 text-sm">{dollars(m.takenCents)} in cash so far</p>
@@ -64,23 +70,27 @@ export function BookMoneyView({ money: m }: { money: BookMoney }) {
                   ? `${dollars(m.dueCents)} not taken out`
                   : "All taken out"}
           </p>
+          <p className="mt-4 text-sm">
+            <strong className="text-base">{m.leftToRead}</strong> left to read
+            {!!m.leftChange && `, ${m.leftChange < 0 ? "down" : "up"} ${Math.abs(m.leftChange)} this round`}
+          </p>
+        </div>
+        <div className="w-(--day)">
+          <DayPage days={m.streak.days} />
+          <p className="mt-3 text-center text-sm text-muted">{streakLine(m.streak, m.today)}</p>
         </div>
       </section>
 
-      <Shelf finishes={m.finishes} />
-      {m.today < m.startsOn && (
-        <p className="mt-3 text-center text-sm text-muted">Books you finish from {dayText(m.startsOn, false)} go on this shelf.</p>
-      )}
-
+      <Shelf spines={m.shelf} />
       {/* Stays in reach at the bottom of the screen while a long shelf scrolls. */}
       <Link
-        href="/book-money/finish"
+        href="/spree-reading/finish"
         className="sticky bottom-[calc(1rem+env(safe-area-inset-bottom))] z-10 mt-4 flex min-h-13 items-center justify-center rounded-full bg-accent px-6 text-lg font-medium text-on-accent shadow-lg"
       >
         I finished a book
       </Link>
       <Link
-        href="/book-money/history"
+        href="/spree-reading/history"
         className="mt-2 flex min-h-11 items-center justify-center text-sm text-accent underline-offset-4 hover:underline"
       >
         History: see or fix books, cash-outs and sprees
@@ -159,7 +169,7 @@ function SpreeCard({
           cents !== null && (
             <p className="mt-3 rounded-2xl bg-accent-soft px-4 py-3 text-sm">
               <strong className="block text-lg">{dollars(leftoverCents(s.earnedCents, cents))} left over</strong>
-              {leftoverCents(s.earnedCents, cents) > 0 ? "Moves to your other savings" : "You used the whole fund"}
+              {leftoverCents(s.earnedCents, cents) > 0 ? "Moves to your other savings" : "You used all of The End Fund"}
             </p>
           )
         }
@@ -172,54 +182,115 @@ function SpreeCard({
           return res;
         }}
       />
-      {isToday && <p className="mt-3 text-sm text-muted">Your next fund starts at $0, with an empty shelf. This one stays in your history.</p>}
+      {isToday && <p className="mt-3 text-sm text-muted">The End Fund starts again at $0, with a fresh shelf. This round stays in your history.</p>}
     </section>
   );
 }
 
-const RIBBON = "M20 24H92A12 12 0 0 1 104 36V258L56 226L8 258V36A12 12 0 0 1 20 24Z";
-const BOOK = "M56 160C48 153 38 152 28 154V186C38 184 48 185 56 192C64 185 74 184 84 186V154C74 152 64 153 56 160V192";
-const TOP = 24;
-const BOTTOM = 258;
+// The bookmark: a card with rounded corners, and a teal ribbon through its
+// hole. A picture hides in the fill: a pile of books, then her line about them.
+const TOP = 40;
+const BOTTOM = 254;
+const CARD = { x: 2, y: TOP, width: 100, height: BOTTOM - TOP, rx: 13 };
+const LINES = ["It's not", "hoarding", "if it's", "books"];
+// Bottom book first: how far in it starts, its width, and its colour.
+const PILE: [number, number, string][] = [
+  [12, 80, "var(--spree)"],
+  [17, 72, "var(--accent-soft)"],
+  [11, 74, "var(--spine-paperback)"],
+  [20, 66, "var(--spine-audiobook)"],
+  [15, 70, "var(--surface)"],
+  [22, 60, "var(--spree)"],
+  [18, 62, "var(--spine-paperback)"],
+];
+const THICK = 12;
 
-// A ribbon that fills from the bottom toward the estimate, and stays full
-// once she's past it.
+// Fills from the bottom toward the estimate, and stays full once she's past it.
 function Bookmark({ earned, estimate }: { earned: number; estimate: number }) {
   const id = useId();
   const share = Math.min(1, Math.max(0, earned / estimate));
   const y = BOTTOM - share * (BOTTOM - TOP);
+  const pileTop = BOTTOM - 8 - PILE.length * THICK;
   return (
     <svg
-      viewBox="0 0 112 262"
+      viewBox="0 0 104 256"
       role="img"
       aria-label={`Bookmark: ${dollars(earned)} earned, filling toward an estimated ${dollars(estimate)}`}
-      className="h-56 w-24 shrink-0"
+      className="h-(--day) shrink-0"
     >
       <defs>
-        <clipPath id={`${id}-ribbon`}>
-          <path d={RIBBON} />
+        <clipPath id={`${id}-card`}>
+          <rect {...CARD} />
         </clipPath>
         <clipPath id={`${id}-full`}>
-          <rect x="0" y={y} width="112" height={BOTTOM - y} />
-        </clipPath>
-        <clipPath id={`${id}-empty`}>
-          <rect x="0" y="0" width="112" height={y} />
+          <rect x="0" y={y} width="104" height={BOTTOM - y} />
         </clipPath>
       </defs>
-      <path d="M56 42C56 18 76 8 98 6" fill="none" stroke="var(--muted)" strokeWidth="5" strokeLinecap="round" />
-      <path d={RIBBON} fill="var(--accent-soft)" />
-      <g clipPath={`url(#${id}-ribbon)`}>
-        <rect x="0" y={y} width="112" height={BOTTOM - y} fill="var(--accent)" />
-      </g>
-      {/* The quarter marks and the little book change colour where the fill reaches them. */}
-      {(["empty", "full"] as const).map((part) => (
-        <g key={part} clipPath={`url(#${id}-${part})`} fill="none" stroke={part === "full" ? "var(--on-accent)" : "var(--muted)"}>
-          <path d="M90 82H104M90 141H104M90 199H104" strokeWidth="2" />
-          <path d={BOOK} strokeWidth="4" strokeLinejoin="round" strokeLinecap="round" />
+      <rect {...CARD} fill="var(--accent-soft)" />
+      <path d="M94 93.5H102M94 147H102M94 200.5H102" stroke="var(--muted)" strokeWidth="1.5" />
+      <g clipPath={`url(#${id}-card)`}>
+        <g clipPath={`url(#${id}-full)`}>
+          <rect x="0" y={TOP} width="104" height={BOTTOM - TOP} fill="var(--accent)" />
+          <path d="M94 93.5H102M94 147H102M94 200.5H102" stroke="var(--on-accent)" strokeWidth="1.5" />
+          <g stroke="var(--on-accent)" strokeWidth="1.5">
+            {PILE.map(([x, width, fill], i) => {
+              const top = BOTTOM - 8 - (i + 1) * THICK;
+              return (
+                <g key={i}>
+                  <rect x={x} y={top} width={width} height={THICK} rx="2" fill={fill} />
+                  <path d={`M${x + 7} ${top}v${THICK}M${x + width - 7} ${top}v${THICK}`} strokeWidth="1" />
+                </g>
+              );
+            })}
+            {/* A cup of tea on top. */}
+            <path d={`M41 ${pileTop - 14}h18v8a6 6 0 0 1-6 6h-6a6 6 0 0 1-6-6zM59 ${pileTop - 11}h3a3 3 0 0 1 0 7h-3`} fill="var(--surface)" />
+          </g>
+          <text textAnchor="middle" fill="var(--on-accent)" className="font-serif font-semibold" fontSize="16.5">
+            {LINES.map((line, i) => (
+              <tspan key={line} x="52" y={83 + i * 17}>
+                {line}
+              </tspan>
+            ))}
+          </text>
         </g>
-      ))}
-      <circle cx="56" cy="43" r="6" fill="var(--surface)" />
+      </g>
+      <circle cx="52" cy="55" r="8" fill="var(--surface)" />
+      {/* The ribbon, up through the hole and over, with a chevron cut in its end. */}
+      <path d="M46 56C44 28 56 9 86 0.5L82 9.5L92 14C71 20 59 33 58 56A6 6 0 0 1 46 56Z" fill="var(--spree)" />
     </svg>
+  );
+}
+
+// Days without buying books, as a square page from a page-a-day calendar, as
+// tall as the bookmark beside it. Everything on it scales with the square, and
+// a longer number is set smaller so it always fits.
+function DayPage({ days }: { days: number }) {
+  const digits = String(days).length;
+  const size = digits <= 2 ? 56 : digits === 3 ? 46 : 35;
+  return (
+    <div role="img" aria-label={`${daysText(days)} without buying books`} className="relative size-(--day) shrink-0 text-center [container-type:inline-size]">
+      {/* The binding rings. */}
+      <div aria-hidden className="absolute inset-x-[14%] -top-1.5 z-10 flex justify-between">
+        {[0, 1, 2, 3].map((i) => (
+          <span key={i} className="h-[9cqw] w-[4cqw] rounded-full border border-surface bg-muted" />
+        ))}
+      </div>
+      <div className="relative flex h-full flex-col overflow-hidden rounded-2xl border-2 border-spree bg-background">
+        <p className="bg-spree pb-[2cqw] pt-[6cqw] text-[7cqw] font-semibold uppercase leading-tight tracking-widest text-on-spree">
+          {days === 1 ? "Day" : "Days"}
+        </p>
+        <p className="flex min-h-0 flex-1 items-center justify-center font-serif font-semibold leading-none" style={{ fontSize: `${size}cqw` }}>
+          {days}
+        </p>
+        <p className="pb-[5cqw] text-[7.5cqw] font-medium leading-tight">
+          without
+          <br />
+          buying books
+        </p>
+        {/* The next page, peeking out at the corner. */}
+        <span aria-hidden className="absolute bottom-0 right-0 size-[11cqw] bg-[linear-gradient(135deg,var(--spree)_50%,var(--surface)_50%)]" />
+      </div>
+    </div>
   );
 }
 
@@ -303,78 +374,156 @@ function Estimate({ cents, startsOn }: { cents: number; startsOn: string }) {
   );
 }
 
-// Each shelf row is this tall: books, a 7px board, then a gap. The boards are
-// one repeating background, so rows can wrap at any width.
-const ROW = 118;
-const BOARD = 7;
-const GAP = 12;
-const boards = `repeating-linear-gradient(to bottom, transparent 0 ${ROW - BOARD - GAP}px, var(--shelf) ${ROW - BOARD - GAP}px ${ROW - GAP}px, transparent ${ROW - GAP}px ${ROW}px)`;
-const BLANKS = [76, 92, 62, 76, 62];
+// One book: an outline until she finishes it, then filled in.
+function Spine({ format, thick = false, filled }: { format: FinishFormat; thick?: boolean; filled: boolean }) {
+  const s = spineOf(format);
+  const w = s.width + (thick ? 4 : 0);
+  return (
+    <svg aria-hidden width={w} height={s.height} viewBox={`0 0 ${w} ${s.height}`} className="block shrink-0">
+      <path
+        d={`M0.75 ${s.height}V3.75a3 3 0 0 1 3-3h${w - 7.5}a3 3 0 0 1 3 3V${s.height}`}
+        fill={filled ? s.color : "none"}
+        stroke={filled ? s.color : "var(--muted)"}
+        strokeWidth="1.5"
+      />
+    </svg>
+  );
+}
 
-function Shelf({ finishes }: { finishes: Finish[] }) {
+// A version that didn't count says which one did.
+const spineNote = ({ finish: f, counted }: ShelfSpine) =>
+  !f
+    ? "still to read"
+    : `finished ${dayText(f.finishedOn, false)} · ${counted ? dollars(f.amountCents) : `counted as the ${formatLabel(f.format).toLowerCase()}`}`;
+
+// Rows of books, each on a 5px board with a gap below. The boards are one
+// repeating background, so rows can wrap at any width.
+const BOARD = 5;
+const GAP = 9;
+
+function Rows({ label, spines, picked, onPick }: { label: string; spines: ShelfSpine[]; picked: string | null; onPick: (key: string | null) => void }) {
+  const row = Math.max(38, ...spines.map((s) => spineOf(s.format).height)) + 6 + BOARD + GAP;
+  const boards = `repeating-linear-gradient(to bottom, transparent 0 ${row - BOARD - GAP}px, var(--shelf) ${row - BOARD - GAP}px ${row - GAP}px, transparent ${row - GAP}px ${row}px)`;
+  return (
+    <ul aria-label={label} className="flex flex-wrap px-1" style={{ backgroundImage: boards, minHeight: row }}>
+      {spines.map((s) => (
+        <li key={s.key}>
+          <button
+            type="button"
+            // Unread books are skipped by the Tab key: there are hundreds.
+            tabIndex={s.finish ? 0 : -1}
+            aria-pressed={picked === s.key}
+            aria-label={`${s.title}, ${formatLabel(s.format)}, ${spineNote(s)}`}
+            title={s.title}
+            onClick={() => onPick(picked === s.key ? null : s.key)}
+            className="flex items-end px-px"
+            style={{ height: row, paddingBottom: BOARD + GAP }}
+          >
+            <span className={`transition-transform motion-reduce:transition-none ${picked === s.key ? "-translate-y-1.5" : ""}`}>
+              <Spine format={s.format} thick={s.long} filled={!!s.finish} />
+            </span>
+          </button>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+const earnedOn = (spines: ShelfSpine[]) => spines.reduce((sum, s) => sum + (s.finish && s.counted ? s.finish.amountCents : 0), 0);
+
+function ShelfHeading({ name, spines }: { name: string; spines: ShelfSpine[] }) {
+  return (
+    <div className="mb-2 flex items-baseline justify-between gap-3 text-sm">
+      <h3 className="font-medium">{name}</h3>
+      <p className="text-muted">
+        {spines.filter((s) => s.finish).length} of {spines.length} · <strong className="text-foreground">{dollars(earnedOn(spines))}</strong>
+      </p>
+    </div>
+  );
+}
+
+function Shelf({ spines }: { spines: ShelfSpine[] }) {
   const [picked, setPicked] = useState<string | null>(null);
-  const shown = finishes.find((f) => f.id === picked);
+  const shown = spines.find((s) => s.key === picked);
+  const print = spines.filter((s) => !isDigital(s.format));
+  const ebooks = spines.filter((s) => s.format === "ebook");
+  const audiobooks = spines.filter((s) => s.format === "audiobook");
+  // Books, not spines: a book in two formats is one book.
+  const finished = new Set(spines.flatMap((s) => (s.finish ? [s.finish.id] : []))).size;
+  const toRead = new Set(spines.flatMap((s) => (s.finish ? [] : [s.bookId]))).size;
   return (
     <section aria-labelledby="shelf" className="mt-4 rounded-3xl border border-border bg-surface p-4 sm:p-6">
       <div className="flex items-baseline justify-between gap-3">
         <h2 id="shelf" className="font-serif text-xl font-semibold">
           Your shelf
         </h2>
-        <p className="text-sm text-muted">{finishes.length} finished</p>
+        <p className="text-sm text-muted">
+          {finished} finished, {toRead} to read
+        </p>
       </div>
 
-      <ul className="mt-3 flex flex-wrap px-2" style={{ backgroundImage: boards }}>
-        {finishes.map((f) => {
-          const s = spineOf(f.format);
-          return (
-            <li key={f.id}>
-              <button
-                type="button"
-                aria-pressed={picked === f.id}
-                aria-label={`${f.bookTitle}, ${formatLabel(f.format)}, ${dollars(f.amountCents)}`}
-                title={f.bookTitle}
-                onClick={() => setPicked(picked === f.id ? null : f.id)}
-                className="flex items-end px-[1.5px]"
-                style={{ height: ROW, paddingBottom: BOARD + GAP }}
-              >
-                <span
-                  className={`block rounded-t-[5px] transition-transform motion-reduce:transition-none ${picked === f.id ? "-translate-y-1.5" : ""}`}
-                  style={{ width: f.pages > 500 ? 27 : 18, height: s.height, backgroundColor: s.color }}
-                />
-              </button>
-            </li>
-          );
-        })}
-        {BLANKS.map((height, i) => (
-          <li key={`blank-${i}`} aria-hidden className="flex items-end px-[1.5px]" style={{ height: ROW, paddingBottom: BOARD + GAP }}>
-            <span className="block w-[18px] rounded-t-[5px] border-2 border-b-0 border-muted opacity-60" style={{ height }} />
-          </li>
-        ))}
-      </ul>
-
-      <p aria-live="polite" className="min-h-10 text-sm">
+      {/* Above the books and always in view: the shelf is longer than a phone. */}
+      <p aria-live="polite" className="sticky top-0 z-20 -mx-1 flex min-h-12 items-center bg-surface px-1 py-1 text-sm">
         {shown ? (
-          <>
-            <strong>{shown.bookTitle}</strong>
+          <span>
+            {shown.bookId ? (
+              <Link href={`/books/${shown.bookId}`} className="font-semibold underline decoration-border underline-offset-4">
+                {shown.title}
+              </Link>
+            ) : (
+              <strong>{shown.title}</strong>
+            )}
             <span className="text-muted">
-              {" "}
-              · {dayText(shown.finishedOn, false)} · {formatLabel(shown.format)} · {dollars(shown.amountCents)}
+              {shown.author && ` by ${shown.author}`} · {formatLabel(shown.format)} ·{" "}
+              {spineNote(shown)}
             </span>
-          </>
+          </span>
         ) : (
-          <span className="text-muted">{finishes.length ? "Tap a spine to see which book it is." : "The first book you finish goes here."}</span>
+          <span className="text-muted">Every book you finish gets coloured in. Tap one to see what it is.</span>
         )}
       </p>
 
-      <ul aria-label="Earned from each format" className="mt-2 grid grid-cols-2 gap-x-6 gap-y-2 text-sm">
-        {SPINES.map((s) => (
-          <li key={s.key} className="flex items-center gap-2">
-            <span aria-hidden className="h-4.5 w-3 shrink-0 rounded-[3px]" style={{ backgroundColor: s.color }} />
-            <span className="flex-1">{s.label}</span>
-            <strong>{dollars(finishes.filter((f) => spineOf(f.format).key === s.key).reduce((sum, f) => sum + f.amountCents, 0))}</strong>
-          </li>
-        ))}
-      </ul>
+      <div className="mt-2">
+        <ShelfHeading name="Print" spines={print} />
+        <Rows label="Print books" spines={print} picked={picked} onPick={setPicked} />
+        <ul aria-label="Earned from each kind of print book" className="mt-1 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+          {SPINES.filter((s) => !isDigital(s.formats[0])).map((s) => (
+            <li key={s.key} className="flex items-center gap-2">
+              <span aria-hidden className="w-2.5 rounded-t-[3px]" style={{ height: s.height / 2.4, backgroundColor: s.color }} />
+              {s.label} <strong>{dollars(earnedOn(print.filter((x) => spineOf(x.format).key === s.key)))}</strong>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div className="mt-8 grid items-end gap-8 sm:grid-cols-[1fr_15rem] sm:gap-6">
+        <div>
+          <ShelfHeading name="Ebooks" spines={ebooks} />
+          {/* An ereader, with its shelf on the screen. */}
+          <div className="rounded-3xl border-2 border-muted px-4 pt-4">
+            <div className="rounded-md border border-border bg-background px-2 pb-1 pt-3">
+              <Rows label="Ebooks" spines={ebooks} picked={picked} onPick={setPicked} />
+            </div>
+            <span aria-hidden className="mx-auto my-3 block size-5 rounded-full border-2 border-muted" />
+          </div>
+        </div>
+        <div>
+          <ShelfHeading name="Audiobooks" spines={audiobooks} />
+          {/* A phone wearing headphones, with its shelf on the screen. */}
+          <div className="relative mx-auto w-60 px-4 pt-9">
+            <span aria-hidden className="absolute inset-x-1.5 top-0 h-40 rounded-t-full border-[6px] border-b-0 border-spine-audiobook" />
+            <span aria-hidden className="absolute left-0 top-32 z-10 h-20 w-6 rounded-full bg-spine-audiobook" />
+            <span aria-hidden className="absolute right-0 top-32 z-10 h-20 w-6 rounded-full bg-spine-audiobook" />
+            <div className="relative rounded-[2rem] border-2 border-muted bg-surface px-3 pb-3">
+              <span aria-hidden className="mx-auto my-3 block h-1.5 w-12 rounded-full bg-muted" />
+              <div className="rounded-xl border border-border bg-background px-2 pb-1 pt-3">
+                <Rows label="Audiobooks" spines={audiobooks} picked={picked} onPick={setPicked} />
+              </div>
+              <span aria-hidden className="mx-auto mt-3 block h-1 w-16 rounded-full bg-muted" />
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
   );
 }

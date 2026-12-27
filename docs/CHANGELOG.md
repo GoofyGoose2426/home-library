@@ -2,6 +2,21 @@
 
 What's been built, in plain language. Newest first.
 
+## 2026-12-26 · Spree Reading (Book money, renamed and bigger)
+
+- **New names.** Book money is now **Spree Reading**, and the money you earn is **The End Fund**. Nothing you'd saved changed, and old links still work.
+- **A teal Spree Reading button** sits beside **Do I own it?**, **+ Add** and **Wishlist**.
+- **Days without buying books:** a calendar page that counts up from December 27, 2026 and goes back to 0 whenever you buy a book, spree day or not. It remembers your best. Libro.fm credits, gifts, free books and books you already had don't reset it.
+- **How did you get it?** Adding a book now asks this, and when. You can add or change the answer on the book's page. Only you can see it.
+- **Books left to read,** with how far it's gone down this round.
+- **A new bookmark** with a teal ribbon and a picture that appears as The End Fund fills up.
+- **Your shelf has a spine for every unread book:** print together, ebooks inside an ereader, audiobooks inside a phone with headphones. Finishing a book colours in every version you own. The shelf starts over each June 4 and December 27, first on June 4, 2027.
+- **Rereads:** a print reread earns half; an ebook or audiobook reread earns nothing, but still goes on your shelf.
+- **Audiobooks go by length** instead of pages: $2 under 12 hours, $3 from 12 hours, $4 from 18 and $6 from 25.
+- **More than one format?** "I finished a book" asks which one you read, and that sets what you earn.
+- **Backups** include how you got each book.
+- Additions to the database for rereads, audiobook lengths, how you got each book, and the two counters, locked so only you can see or change them. Your existing books weren't changed.
+
 ## 2026-12-26 · Book money
 
 - **Finish a book, earn book money.** Hardcovers earn $10, paperbacks $5, ebooks and audiobooks $2, with $2 to $5 extra for books over 500 pages. A book counts once per round, and rereads count.

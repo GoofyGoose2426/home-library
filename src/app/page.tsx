@@ -21,7 +21,7 @@ export default function Home() {
   );
 }
 
-// Book money's cash-out reminder, shown until she enters what she took. If it
+// Spree Reading's cash-out reminder, shown until she enters what she took. If it
 // can't load, the library still opens.
 async function CashReminders() {
   const today = await todayInHalifax();
@@ -30,12 +30,12 @@ async function CashReminders() {
   return reminders.map((r) => (
     <Link
       key={r.day}
-      href="/book-money"
+      href="/spree-reading"
       className="mt-3 mb-1 flex items-center justify-between gap-3 rounded-2xl bg-accent-soft px-4 py-3 text-sm"
     >
       <span>
-        <strong>{r.day === today ? "It's cash-out day!" : `Your ${dayText(r.day, false)} cash-out:`}</strong> Take out {dollars(r.dueCents)} of book
-        money.
+        <strong>{r.day === today ? "It's cash-out day!" : `Your ${dayText(r.day, false)} cash-out:`}</strong> Take out {dollars(r.dueCents)} from
+        The End Fund.
       </span>
       <span className="shrink-0 font-medium text-accent">Enter it →</span>
     </Link>

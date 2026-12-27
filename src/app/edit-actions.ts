@@ -18,6 +18,7 @@ import {
 import { isQuarterStar, type Recommendation } from "@/lib/ratings";
 import { isMood } from "@/lib/moods";
 import { chartType, parseLookup } from "@/lib/ask";
+import { isGotHow, type Got, type Streak } from "@/lib/got-how";
 
 // Quick edits. Each one records Alexandra as the source of the value, which
 // stops any later prefill from overwriting it (see field_sources_protect).
@@ -48,6 +49,8 @@ async function markMine(supabase: SupabaseClient, table: "titles" | "copies", id
 
 function refresh(titleId?: string) {
   revalidatePath("/");
+  // The count of books left to read is there.
+  revalidatePath("/spree-reading", "layout");
   if (titleId) revalidatePath(`/books/${titleId}`);
 }
 
@@ -391,12 +394,14 @@ export type NewBook = {
 };
 
 // Adds a new book with its first copy, or (with titleId) a copy of a book
-// she already has. Returns the book's id to open its page.
+// she already has. Returns the book's id to open its page, and her days
+// without buying books now (null if they couldn't be read).
 export async function addBook(
   titleId: string | null,
   book: NewBook | null,
   copy: NewCopy,
-): Promise<{ ok: true; titleId: string } | { ok: false; error: string }> {
+  got: Got,
+): Promise<{ ok: true; titleId: string; streak: Streak | null } | { ok: false; error: string }> {
   try {
     const short = (s: unknown, max: number) => typeof s === "string" && s.length <= max;
     check(
@@ -412,6 +417,7 @@ export async function addBook(
         sourcesOk(copy.sources, ["publisher", "pages", "est_words"]),
       "Some of the copy's details aren't valid. Check the ISBN (13 digits) and page count.",
     );
+    checkGot(got);
     if (titleId) {
       check(UUID.test(titleId));
     } else {
@@ -433,7 +439,7 @@ export async function addBook(
       );
     }
     const { supabase } = await ownerClient();
-    const { data, error } = await supabase.rpc("add_book", {
+    const { data, error } = await supabase.rpc("add_book_got", {
       p_title_id: titleId,
       p_book: book && {
         title: book.title,
@@ -462,14 +468,37 @@ export async function addBook(
         est_words: copy.estWords ?? null,
         sources: copy.sources ?? {},
       },
+      p_how: got.how,
+      p_got_on: got.gotOn,
     });
     if (error) {
       throw new Error(/copies_isbn13_key/.test(error.message) ? "A copy with that ISBN is already in your library." : error.message);
     }
     refresh(data as string);
-    return { ok: true, titleId: data as string };
+    const { data: s } = await supabase.rpc("days_without_buying").single<{ days: number; best: number; last_bought: string | null }>();
+    return { ok: true, titleId: data as string, streak: s && { days: s.days, best: s.best, lastBought: s.last_bought } };
   } catch (e) {
     return { ok: false, error: e instanceof Error ? e.message : "Couldn't add the book." };
+  }
+}
+
+function checkGot(got: Got) {
+  check(!!got && isGotHow(got.how), "Say how you got this book.");
+  check(got.gotOn === null ? got.how === "had_it" : /^\d{4}-\d{2}-\d{2}$/.test(got.gotOn), "Enter the date you got it.");
+}
+
+// How she got a copy, or null to clear her answer.
+export async function setCopyGot(copyId: string, got: Got | null): Promise<{ ok: true } | { ok: false; error: string }> {
+  try {
+    check(UUID.test(copyId));
+    if (got) checkGot(got);
+    const { supabase } = await ownerClient();
+    const titleId = await titleOfCopy(supabase, copyId);
+    await must(supabase.rpc("set_acquisition", { p_copy_id: copyId, p_how: got?.how ?? null, p_got_on: got?.gotOn ?? null }));
+    refresh(titleId);
+    return { ok: true };
+  } catch (e) {
+    return { ok: false, error: e instanceof Error ? e.message : "Couldn't save that." };
   }
 }
 

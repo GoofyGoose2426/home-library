@@ -120,8 +120,8 @@ export function QuickFilters({
 
 export function OwnerNav() {
   return (
-    <nav className="flex items-center gap-1.5 text-xs lg:flex-col lg:items-stretch lg:gap-2 lg:text-sm" aria-label="Main">
-      <Link href="/lookup" className="rounded-full bg-accent px-3 py-1.5 text-center font-medium text-on-accent lg:py-2">
+    <nav className="flex items-stretch gap-1.5 whitespace-nowrap text-xs *:flex-auto *:px-2 lg:flex-col lg:items-stretch lg:gap-2 lg:text-sm" aria-label="Main">
+      <Link href="/lookup" className="rounded-full border border-accent bg-accent px-3 py-1.5 text-center font-medium text-on-accent lg:py-2">
         Do I own it?
       </Link>
       <Link href="/add" className="rounded-full border border-accent px-3 py-1.5 text-center font-medium text-accent lg:py-2">
@@ -130,12 +130,15 @@ export function OwnerNav() {
       <Link href="/wishlist" className="rounded-full border border-accent px-3 py-1.5 text-center font-medium text-accent lg:py-2">
         Wishlist
       </Link>
+      <Link href="/spree-reading" className="rounded-full border border-spree bg-spree px-3 py-1.5 text-center font-medium text-on-spree lg:py-2">
+        Spree Reading
+      </Link>
     </nav>
   );
 }
 
 const TOOLS: [string, string][] = [
-  ["/book-money", "Book money"],
+  ["/spree-reading", "Spree Reading"],
   ["/stats", "Stats"],
   ["/series", "Series"],
   ["/check", "To check"],

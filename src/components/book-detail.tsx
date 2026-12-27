@@ -9,8 +9,11 @@ import { ClassificationEditor } from "@/components/classification-editor";
 import { EditDetails } from "@/components/edit-details";
 import { MergeEntry } from "@/components/merge-entry";
 import { QuickEdit } from "@/components/quick-edit";
+import { CopyGot } from "@/components/got-how";
+import type { Got } from "@/lib/got-how";
 import { RemoveCopy, UndoGone } from "@/components/remove-copy";
 import { OwnVoices, RepresentationPanel } from "@/components/representation-panel";
+import { audioLength } from "@/lib/book-money";
 import { GONE_LABEL } from "@/lib/gone";
 import { AUDIO, RECOMMEND, STARS, WRITING, find, starText } from "@/lib/ratings";
 import type { Book, BookCopy, FieldSource } from "@/lib/book";
@@ -87,11 +90,6 @@ function largeCover(url: string) {
   return url.replace(/-M\.jpg$/, "-L.jpg");
 }
 
-function audioLength(minutes: number) {
-  const h = Math.floor(minutes / 60);
-  return h ? `${h} h ${minutes % 60} min` : `${minutes} min`;
-}
-
 // Where the big cover came from, in a few words.
 function coverNote(c: BookCopy) {
   if (c.coverKind === "photo") return "Your photo";
@@ -108,7 +106,8 @@ function seriesNumber(n: number | null) {
 
 // readOnly: the view-only link. No editing, no sources or review notes, and
 // links stay under its address (base).
-export function BookDetail({ book, readOnly = false, base = "" }: { book: Book; readOnly?: boolean; base?: string }) {
+// got (how she got each copy) is hers alone, so the link's page never has it.
+export function BookDetail({ book, readOnly = false, base = "", got }: { book: Book; readOnly?: boolean; base?: string; got?: OwnerGot }) {
   const cover = [...book.copies, ...book.goneCopies].find((c) => c.coverKind === "photo" && c.coverUrl) ?? [...book.copies, ...book.goneCopies].find((c) => c.coverUrl);
   const authors = book.credits.filter((c) => c.role !== "narrator");
   // The owned copy whose cover the page shows, for the buttons under it.
@@ -293,7 +292,7 @@ export function BookDetail({ book, readOnly = false, base = "" }: { book: Book; 
         <ul className="grid gap-3 sm:grid-cols-2">
           {book.copies.map((c) => (
             <li key={c.id}>
-              <CopyCard copy={c} title={book.title} author={authors[0]?.name ?? ""} isLastCopy={book.copies.length === 1} onlyCopy={book.copies.length === 1} readOnly={readOnly} />
+              <CopyCard copy={c} title={book.title} author={authors[0]?.name ?? ""} isLastCopy={book.copies.length === 1} onlyCopy={book.copies.length === 1} readOnly={readOnly} got={got} />
             </li>
           ))}
         </ul>
@@ -415,6 +414,8 @@ function sourceNote(s: FieldSource | undefined) {
   return ` (${name}, not confirmed)`;
 }
 
+type OwnerGot = { today: string; byCopy: Record<string, Got> };
+
 function CopyCard({
   copy: c,
   title,
@@ -422,6 +423,7 @@ function CopyCard({
   isLastCopy,
   onlyCopy,
   readOnly,
+  got,
 }: {
   copy: BookCopy;
   title: string;
@@ -430,6 +432,7 @@ function CopyCard({
   // The cover buttons sit under the big cover when there's just one copy.
   onlyCopy: boolean;
   readOnly: boolean;
+  got?: OwnerGot;
 }) {
   const from = readOnly ? () => "" : sourceNote;
   const details = [
@@ -472,6 +475,7 @@ function CopyCard({
       )}
       {!readOnly && (
         <>
+          {got && <CopyGot copyId={c.id} got={got.byCopy[c.id] ?? null} librofm={c.source === "librofm"} today={got.today} />}
           {ADDED_FROM[c.source] && <p className="mt-3 text-[11px] text-muted">Added from {ADDED_FROM[c.source]}</p>}
           {!onlyCopy && <CoverPicker copyId={c.id} title={title} author={author} hasCover={!!c.coverUrl} isPhoto={c.coverKind === "photo"} />}
           <RemoveCopy
